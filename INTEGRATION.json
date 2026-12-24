@@ -12,11 +12,12 @@
       "branch": "gusta-session-start-mvp1-f1e57d49",
       "head": "6a32a3becb21d57195950662b196b4e0631059f3",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-24T12:21:48.506Z",
+      "status": "paused",
+      "at": "2026-12-24T12:21:50.107Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "landed": "b5f16805a1cac8e7330d82168ca1efc58b0e8223"
+      "landed": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
+      "reason": "session-ended"
     }
   },
   "gate": null,
