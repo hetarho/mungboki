@@ -29,7 +29,6 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T003 | Walk logic: distance, session state, pace | ARCH WALK | T002 | doing@261224.mvp1 |
 | T004 | Motivation logic: stamps, streak, goal progress, greeting | ARCH MOTIVE DOG DESIGN | T002 | todo |
 | T005 | Dog setup and My dog screen | ARCH DOG DESIGN | T002 | todo |
 | T006 | Walking screen: GPS, map, live stats | ARCH WALK DESIGN | T003 | todo |
@@ -38,6 +37,7 @@ gusta-registered: true
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 
 ## next
-- gusta-implement-task T003 T004 T005
+- gusta-implement-task T006
+- gusta-implement-task T004 T005
 - Decide WALK-11 (deleting a walk record) with the owner.
 - T009 waits for the Codex CLI on this machine.
