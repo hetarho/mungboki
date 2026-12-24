@@ -14,23 +14,32 @@ gusta-registered: true
 - lang: ko  # user's language — interviews, confirmations, reports
 - docs: en  # doc language
 - brief: cited  # task brief scope: domain = whole cited domains, cited = cited decisions and what they require (both carry referrers, always, flow·constraints)
-- always: ARCH-1 ARCH-7 ARCH-8 ARCH-9 ARCH-10 # global rules every task brief includes: decision IDs or domains, - = none
-
-## ideation
-| id | st |
-|---|---|
-| walk-design-concept | open@261224 |
+- always: ARCH-1 ARCH-7 ARCH-8 ARCH-9 ARCH-10 ARCH-13 # global rules every task brief includes: decision IDs or domains, - = none
 
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | VISION | 1 | 1 | - | 0 |
-| ARCH | 2 | 0 | all | 1 |
+| ARCH | 3 | 3 | - | 0 |
+| DESIGN | 1 | 1 | - | 0 |
+| WALK | 1 | 1 | - | 1 |
+| DOG | 1 | 1 | - | 0 |
+| MOTIVE | 1 | 1 | - | 0 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T001 | App foundation: tokens, shell, routing, test runner | ARCH DESIGN | - | todo |
+| T002 | Domain types, repository interfaces and device storage | ARCH WALK DOG | T001 | todo |
+| T003 | Walk logic: distance, session state, pace | ARCH WALK | T002 | todo |
+| T004 | Motivation logic: stamps, streak, goal progress, greeting | ARCH MOTIVE DOG DESIGN | T002 | todo |
+| T005 | Dog setup and My dog screen | ARCH DOG DESIGN | T002 | todo |
+| T006 | Walking screen: GPS, map, live stats | ARCH WALK DESIGN | T003 | todo |
+| T007 | Walk result and History screens | ARCH WALK MOTIVE DESIGN | T004 T006 | todo |
+| T008 | Home screen | ARCH MOTIVE DOG DESIGN | T004 T005 T007 | todo |
+| T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 
 ## next
-- Decide ARCH-5 storage and sign-in with the owner.
-- Continue sketch walk-design-concept at stage 4: gusta-create-ssot (DESIGN, WALK), then gusta-create-task.
+- gusta-implement-task T001
+- Decide WALK-11 (deleting a walk record) with the owner.
+- T009 waits for the Codex CLI on this machine.
