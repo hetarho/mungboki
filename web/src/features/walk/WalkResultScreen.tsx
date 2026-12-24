@@ -10,7 +10,7 @@ import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Screen } from '../../ui/Screen.tsx'
 import { Stats } from '../../ui/Stats.tsx'
-import { GoalProgress } from './GoalProgress.tsx'
+import { GoalProgress } from '../../ui/GoalProgress.tsx'
 import { useWalkResult } from './useWalkResult.ts'
 import styles from './WalkResultScreen.module.css'
 

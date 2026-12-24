@@ -1,8 +1,8 @@
 import type { RouteObject } from 'react-router-dom'
 import { DogSetupRoute } from './DogSetupRoute.tsx'
 import { HistoryRoute } from './HistoryRoute.tsx'
+import { HomeRoute } from './HomeRoute.tsx'
 import { MyDogRoute } from './MyDogRoute.tsx'
-import { HomePlaceholder } from './placeholders/placeholders.tsx'
 import { RequireDogRoute } from './RequireDogRoute.tsx'
 import { ROUTE_PATHS } from './routePaths.ts'
 import { TabLayout } from './TabLayout.tsx'
@@ -18,7 +18,7 @@ export const appRoutes: RouteObject[] = [
       {
         Component: TabLayout,
         children: [
-          { path: ROUTE_PATHS.home, Component: HomePlaceholder },
+          { path: ROUTE_PATHS.home, Component: HomeRoute },
           { path: ROUTE_PATHS.history, Component: HistoryRoute },
           { path: ROUTE_PATHS.walkDetail, Component: WalkDetailRoute },
           { path: ROUTE_PATHS.dog, Component: MyDogRoute },

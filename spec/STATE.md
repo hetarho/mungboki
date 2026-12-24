@@ -29,7 +29,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T008 | Home screen | ARCH MOTIVE DOG DESIGN | T004 T005 T007 | todo |
+| T008 | Home screen | ARCH MOTIVE DOG DESIGN | T004 T005 T007 | doing@261224.mvp1 |
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 
 ## next

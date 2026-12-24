@@ -91,15 +91,15 @@ describe('first visit (DESIGN-6)', () => {
 
     await type('이름', '  뭉치 ')
     await tap('시작하기')
-    expect(heading()).toBe('홈')
+    expect(screen.getByRole('button', { name: '산책 시작하기' })).toBeDefined()
     expect(await savedDog(dogs)).toEqual({ name: '뭉치', dailyGoalKm: 2 })
 
     cleanup()
     await openApp(dogs)
-    expect(heading()).toBe('홈')
+    expect(screen.getByRole('button', { name: '산책 시작하기' })).toBeDefined()
     cleanup()
     await openApp(dogs, ROUTE_PATHS.dogSetup)
-    expect(heading()).toBe('홈')
+    expect(screen.getByRole('button', { name: '산책 시작하기' })).toBeDefined()
   })
 })
 

@@ -6,7 +6,8 @@
   height: var(--space-sm);
   margin-top: var(--space-sm);
   border-radius: var(--radius-pill);
-  background: var(--color-soft);
+  /* A soft-coloured card overrides this so the track stays visible. */
+  background: var(--goal-track, var(--color-soft));
   overflow: hidden;
 }
 

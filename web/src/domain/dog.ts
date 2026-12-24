@@ -20,6 +20,12 @@ export interface DogRepository {
 /** Turns a picked picture into the small data URL that is saved. */
 export type PhotoResizer = (photo: Blob) => Promise<Result<string, 'unreadable'>>
 
+/** The daily goal in force now. Without a readable profile the default applies (DOG-2). */
+export function dailyGoalMetersOf(loaded: Result<Dog | null, StorageError>): number {
+  const goalKm = loaded.ok && loaded.value ? loaded.value.dailyGoalKm : DOG_CONFIG.goalDefaultKm
+  return goalKm * 1000
+}
+
 /** The name to call the dog by, also when no profile is saved or it cannot be read. */
 export function dogNameOf(loaded: Result<Dog | null, StorageError>): string {
   return loaded.ok && loaded.value ? loaded.value.name : DOG_CONFIG.unnamedName

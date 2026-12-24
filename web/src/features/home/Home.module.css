@@ -1,0 +1,96 @@
+.dog {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  object-fit: cover;
+}
+
+.name {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.today {
+  --goal-track: var(--color-card);
+
+  margin-top: var(--space-md);
+}
+
+.line {
+  margin: 0;
+}
+
+.goalMet {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.statCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.label {
+  margin: 0;
+  color: var(--color-sub);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.value {
+  margin: var(--space-sm) 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.week {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 4px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+}
+
+.todayMark {
+  border-color: var(--color-accent);
+  font-weight: 700;
+}
+
+.stamp {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-soft);
+}
+
+.earned {
+  background: var(--color-leaf);
+}
+
+.actions {
+  margin-top: auto;
+}

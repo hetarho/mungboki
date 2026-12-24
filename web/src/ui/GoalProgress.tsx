@@ -1,5 +1,5 @@
-import { goalPercent } from '../../domain/walk/dayProgress.ts'
-import { formatKm } from '../../ui/format.ts'
+import { goalPercent } from '../domain/walk/dayProgress.ts'
+import { formatKm } from './format.ts'
 import styles from './GoalProgress.module.css'
 
 type GoalProgressProps = {

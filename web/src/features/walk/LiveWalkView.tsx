@@ -6,7 +6,7 @@ import { Card } from '../../ui/Card.tsx'
 import { formatDuration, formatKm, formatPace } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Stats } from '../../ui/Stats.tsx'
-import { GoalProgress } from './GoalProgress.tsx'
+import { GoalProgress } from '../../ui/GoalProgress.tsx'
 import styles from './WalkingScreen.module.css'
 
 const SIGNAL_LABELS: Record<SignalState, string> = {
