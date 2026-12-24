@@ -22,20 +22,6 @@ gusta-kind: sessions
 - 261224 decided T005: 강아지 등록 관문을 어디에 둘지 → 탭 화면만 막고 산책·결과 화면은 열어 둠. 대안: 전 화면 차단. 이유: 끝내지 않은 산책 복구가 등록 화면에 가로막히지 않게.
 - 261224 decided T008: T008의 홈 화면 배치 확인(위에서부터 인사말, 강아지 카드, 통계 카드 2개, 주간 도장, 시작 버튼)을 어떻게 닫나? 선택: 반영 후 사람이 확인하는 항목으로 인계(미확인 상태). 대안: 태스크를 열어 둠. 이유: 이 세션은 브라우저를 띄우지 않으며 원래 post-land 항목임. 미리보기에서 직접 확인해 주세요
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T001 | mvp1 | gusta-session-start-mvp1-f1e57d49 | dc79119df444 | 2026-12-24T11:00Z |
-| T002 | mvp1 | gusta-session-start-mvp1-f1e57d49 | 12151379db30 | 2026-12-24T11:04Z |
-| T003 | mvp1 | gusta-session-start-mvp1-f1e57d49 | dcb4ebfa75c2 | 2026-12-24T11:08Z |
-| T010 | mvp1 | gusta-session-start-mvp1-f1e57d49 | 77ef7577eaa1 | 2026-12-24T11:10Z |
-| T006 | mvp1 | gusta-session-start-mvp1-f1e57d49 | b771a4f7d753 | 2026-12-24T11:20Z |
-| T011 | mvp1 | gusta-session-start-mvp1-f1e57d49 | 0a740ded3773 | 2026-12-24T11:26Z |
-| T004 | mvp1 | gusta-session-start-mvp1-f1e57d49 | aeb7862f76f4 | 2026-12-24T11:29Z |
-| T007 | mvp1 | gusta-session-start-mvp1-f1e57d49 | 1a4ef1c1e225 | 2026-12-24T11:34Z |
-| T005 | mvp1 | gusta-session-start-mvp1-f1e57d49 | a53653395c5b | 2026-12-24T12:15Z |
-| T008 | mvp1 | gusta-session-start-mvp1-f1e57d49 | 626a8d634095 | 2026-12-24T12:19Z |
-
 ## log
 - 261224 T008 done
 - 261224 T005 done
