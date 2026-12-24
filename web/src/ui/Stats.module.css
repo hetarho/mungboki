@@ -1,0 +1,19 @@
+.stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  text-align: center;
+}
+
+.label {
+  color: var(--color-sub);
+  font-size: 0.75rem;
+}
+
+.value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

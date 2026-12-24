@@ -1,11 +1,12 @@
-import { goalPercent } from '../../domain/walk/dayProgress.ts'
 import { paceMinutesPerKm } from '../../domain/walk/pace.ts'
 import { signalState, type SignalState } from '../../domain/walk/signalState.ts'
 import type { LiveWalkSession } from '../../domain/walk/walkSession.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { RouteMap } from './RouteMap.tsx'
-import { formatDuration, formatKm, formatPace } from './walkFormat.ts'
+import { formatDuration, formatKm, formatPace } from '../../ui/format.ts'
+import { RouteMap } from '../../ui/RouteMap.tsx'
+import { Stats } from '../../ui/Stats.tsx'
+import { GoalProgress } from './GoalProgress.tsx'
 import styles from './WalkingScreen.module.css'
 
 const SIGNAL_LABELS: Record<SignalState, string> = {
@@ -35,7 +36,6 @@ export function LiveWalkView({
 }: LiveWalkViewProps) {
   const signal = signalState(session.lastReading, clock)
   const isPaused = session.status === 'paused'
-  const percent = today ? goalPercent(today.distanceMeters, today.goalMeters) : 0
   const stats = [
     { label: '거리 (km)', value: formatKm(session.distanceMeters) },
     { label: '시간', value: formatDuration(session.durationMs) },
@@ -52,30 +52,11 @@ export function LiveWalkView({
       </p>
       <RouteMap route={session.route} position={session.lastReading} />
       <Card>
-        <dl className={styles.stats}>
-          {stats.map(({ label, value }) => (
-            <div key={label}>
-              <dt className={styles.label}>{label}</dt>
-              <dd className={styles.value}>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Stats items={stats} />
       </Card>
       {today && (
         <Card>
-          <p className={styles.line}>
-            오늘 목표 {formatKm(today.distanceMeters)} / {formatKm(today.goalMeters)} km · {percent}%
-          </p>
-          <div
-            className={styles.track}
-            role="progressbar"
-            aria-label="오늘 목표"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.min(percent, 100)}
-          >
-            <div className={styles.fill} style={{ width: `${Math.min(percent, 100)}%` }} />
-          </div>
+          <GoalProgress label="오늘 목표" {...today} />
         </Card>
       )}
       <div className={styles.actions}>

@@ -1,3 +1,4 @@
+import { DOG_CONFIG } from './dogConfig.ts'
 import type { Result } from './result.ts'
 import type { StorageError } from './storageError.ts'
 
@@ -14,4 +15,9 @@ export interface DogRepository {
   /** `null` when no dog has been saved. */
   load(): Promise<Result<Dog | null, StorageError>>
   save(dog: Dog): Promise<Result<void, StorageError>>
+}
+
+/** The name to call the dog by, also when no profile is saved or it cannot be read. */
+export function dogNameOf(loaded: Result<Dog | null, StorageError>): string {
+  return loaded.ok && loaded.value ? loaded.value.name : DOG_CONFIG.unnamedName
 }

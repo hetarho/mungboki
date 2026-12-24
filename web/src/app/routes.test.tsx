@@ -14,7 +14,12 @@ function renderAt(path: string): string {
   )
 }
 
-const TABBED = [ROUTE_PATHS.home, ROUTE_PATHS.history, ROUTE_PATHS.dog]
+const TABBED = [
+  ROUTE_PATHS.home,
+  ROUTE_PATHS.history,
+  ROUTE_PATHS.walkDetail,
+  ROUTE_PATHS.dog,
+]
 const FULL_SCREEN = [ROUTE_PATHS.walking, ROUTE_PATHS.walkResult, ROUTE_PATHS.dogSetup]
 
 describe('route table', () => {

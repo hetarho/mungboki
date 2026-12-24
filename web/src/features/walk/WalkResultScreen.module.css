@@ -1,0 +1,33 @@
+.date {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-sub);
+  text-align: center;
+}
+
+.goalMet {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.stamp {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.stampMark {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--color-leaf);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-sub);
+}
+
+.actions {
+  margin-top: auto;
+}

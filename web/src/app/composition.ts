@@ -8,6 +8,7 @@ import { storageScreenNoticeRepository } from '../data/storageScreenNoticeReposi
 import { storageWalkRepository } from '../data/storageWalkRepository.ts'
 import { keepScreenAwake } from '../data/wakeLock.ts'
 import type { DogRepository } from '../domain/dog.ts'
+import type { TimezoneOffsetAt } from '../domain/motivation/localDay.ts'
 import type { ActiveWalkRepository } from '../domain/walk/activeWalk.ts'
 import type { PositionSource } from '../domain/walk/positionSource.ts'
 import type { ScreenNoticeRepository } from '../domain/walk/screenNotice.ts'
@@ -37,6 +38,7 @@ export type Devices = {
   positions: PositionSource
   keepScreenAwake: () => () => void
   now: () => number
+  timezoneOffsetAt: TimezoneOffsetAt
 }
 
 /** Defaults to the browser; a test provides its own devices. */
@@ -44,6 +46,7 @@ export const DevicesContext = createContext<Devices>({
   positions: geolocationSource,
   keepScreenAwake,
   now: () => Date.now(),
+  timezoneOffsetAt: (at) => new Date(at).getTimezoneOffset(),
 })
 
 export function useDevices(): Devices {

@@ -30,7 +30,7 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T005 | Dog setup and My dog screen | ARCH DOG DESIGN | T002 | todo |
-| T007 | Walk result and History screens | ARCH WALK MOTIVE DESIGN | T004 T006 | todo |
+| T007 | Walk result and History screens | ARCH WALK MOTIVE DESIGN | T004 T006 | doing@261224.mvp1 |
 | T008 | Home screen | ARCH MOTIVE DOG DESIGN | T004 T005 T007 | todo |
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 

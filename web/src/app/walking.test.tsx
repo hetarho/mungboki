@@ -27,6 +27,7 @@ async function openApp(memory: ReturnType<typeof memoryRepositories>, path: stri
     positions: fakePositions().source,
     keepScreenAwake: () => () => {},
     now: () => 90_000,
+    timezoneOffsetAt: () => 0,
   }
   await act(async () => {
     render(
@@ -57,6 +58,8 @@ describe('opening the app with an unfinished walk (WALK-7)', () => {
 
     await tap('여기까지 저장하기')
     expect(address()).toBe(walkResultPath('1000'))
+    expect(screen.getByRole('heading', { name: '산책 결과' })).toBeDefined()
+    expect(screen.getByText('0.12')).toBeDefined()
     expect(memory.savedWalks()).toMatchObject([{ id: '1000', distanceMeters: 120 }])
     expect(memory.savedActiveWalk()).toBeNull()
   })

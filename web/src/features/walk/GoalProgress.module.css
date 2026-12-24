@@ -1,0 +1,16 @@
+.line {
+  margin: 0;
+}
+
+.track {
+  height: var(--space-sm);
+  margin-top: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-soft);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--color-accent);
+}

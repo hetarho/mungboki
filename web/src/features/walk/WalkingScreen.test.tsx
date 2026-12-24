@@ -8,7 +8,7 @@ import type { Walk } from '../../domain/walk/walk.ts'
 import { fakePositions, memoryRepositories } from './walkFakes.ts'
 import { WalkingScreen } from './WalkingScreen.tsx'
 
-vi.mock('./RouteMap.tsx', () => ({
+vi.mock('../../ui/RouteMap.tsx', () => ({
   RouteMap: ({ route }: { route: TrackPoint[] }) => <p>지도 점 {route.length}개</p>,
 }))
 

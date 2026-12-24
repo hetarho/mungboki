@@ -19,4 +19,6 @@ export const WALK_CONFIG = {
   mapZoom: 17,
   /** Radius of the dot that marks where the phone is on the map. */
   mapPositionRadiusPx: 8,
+  /** Space kept around a finished route that is fitted to the map. */
+  mapFitPaddingPx: 24,
 } as const

@@ -4,7 +4,7 @@ const LAST_HANGUL_SYLLABLE = 0xd7a3
 const FINAL_CONSONANT_COUNT = 28
 
 /** The name with "랑" (with), or "이랑" after a final consonant. */
-function withName(name: string): string {
+export function withName(name: string): string {
   const last = name.charCodeAt(name.length - 1)
   const endsInConsonant =
     last >= FIRST_HANGUL_SYLLABLE &&

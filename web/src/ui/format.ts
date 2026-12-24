@@ -21,3 +21,15 @@ export function formatPace(minutesPerKm: number | undefined): string {
   const totalSeconds = Math.round(minutesPerKm * 60)
   return `${Math.floor(totalSeconds / 60)}'${twoDigits(totalSeconds % 60)}"`
 }
+
+const DATE_FORMAT = new Intl.DateTimeFormat('ko-KR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
+const WEEKDAY_FORMAT = new Intl.DateTimeFormat('ko-KR', { weekday: 'short' })
+
+/** The phone's local date in Korean with its weekday. */
+export function formatDate(at: number): string {
+  return `${DATE_FORMAT.format(at)} (${WEEKDAY_FORMAT.format(at)})`
+}

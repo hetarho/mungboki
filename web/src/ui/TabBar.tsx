@@ -15,7 +15,6 @@ export function TabBar({ tabs }: { tabs: readonly Tab[] }) {
         <NavLink
           key={to}
           to={to}
-          end
           className={({ isActive }) => (isActive ? `${styles.tab} ${styles.active}` : styles.tab)}
         >
           <Icon aria-hidden />
