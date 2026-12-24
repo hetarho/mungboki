@@ -12,134 +12,137 @@
       "branch": "gusta-session-start-mvp1-f1e57d49",
       "head": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
       "land": "main",
-      "status": "ready",
+      "status": "landed",
       "at": "2026-12-24T12:21:19.789Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "b5f16805a1cac8e7330d82168ca1efc58b0e8223"
     }
   },
-  "gate": {
-    "token": "f2bf8d50-fa7d-497f-8357-585d5c946f6d",
-    "owner": "mvp1",
-    "ownerId": "a9c2b3a13a1a441c6b359cc9",
-    "agentExpiry": "exclude",
-    "via": "merge",
-    "executor": {
-      "host": "srv2304254",
-      "pid": 1231495
-    },
-    "phase": "verified",
-    "land": "main",
-    "base": "452dd6f91dd971bb72de82b88968f33bc9ad0904",
-    "cohort": [
-      {
-        "id": "a9c2b3a13a1a441c6b359cc9",
-        "tag": "mvp1",
+  "gate": null,
+  "history": [
+    {
+      "token": "f2bf8d50-fa7d-497f-8357-585d5c946f6d",
+      "owner": "mvp1",
+      "ownerId": "a9c2b3a13a1a441c6b359cc9",
+      "agentExpiry": "exclude",
+      "via": "merge",
+      "executor": {
         "host": "srv2304254",
-        "device": "srv2304254",
-        "branch": "gusta-session-start-mvp1-f1e57d49",
-        "head": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
-        "agentChecks": [],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "at": "2026-12-24T12:21:22.095Z",
-    "deadline": "2026-12-24T18:58:43Z",
-    "candidate": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
-    "checks": [
-      {
-        "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 5055,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "452dd6f91dd971bb72de82b88968f33bc9ad0904",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "stage": "prototype",
-        "commit": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
-        "tree": "f17daf3f52838d19b0a5cdd2bfa9739b8cedfded",
-        "log": "/srv/gusta/mungboki/.git/gusta/v1/logs/check-43868c1e-8743-4084-97c2-b5897075d2dc.log",
-        "tail": [
-          "",
-          " Test Files  21 passed (21)",
-          "      Tests  161 passed (161)",
-          "   Start at  12:21:34",
-          "   Duration  3.33s (environment 42%, import 20%, transform 19%, tests 17%, worker 1%)",
-          "",
-          "    Isolate  21 workers spawned · ~500ms startup each (spawn + environment, per file)",
-          "             at least ~1.00s faster with isolate: false — reuses workers across files instead of one per file"
-        ],
-        "failedTests": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
+        "pid": 1231495
+      },
+      "phase": "landed",
+      "land": "main",
+      "base": "452dd6f91dd971bb72de82b88968f33bc9ad0904",
+      "cohort": [
+        {
+          "id": "a9c2b3a13a1a441c6b359cc9",
+          "tag": "mvp1",
+          "host": "srv2304254",
+          "device": "srv2304254",
+          "branch": "gusta-session-start-mvp1-f1e57d49",
+          "head": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
+          "agentChecks": [],
+          "verificationCommands": [],
+          "publication": "merge"
         }
-      }
-    ],
-    "agentChecks": [],
-    "rounds": [
-      {
-        "candidate": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
-        "checks": [
-          {
-            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 5055,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "452dd6f91dd971bb72de82b88968f33bc9ad0904",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "stage": "prototype",
-            "commit": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
-            "tree": "f17daf3f52838d19b0a5cdd2bfa9739b8cedfded",
-            "log": "/srv/gusta/mungboki/.git/gusta/v1/logs/check-43868c1e-8743-4084-97c2-b5897075d2dc.log",
-            "tail": [
-              "",
-              " Test Files  21 passed (21)",
-              "      Tests  161 passed (161)",
-              "   Start at  12:21:34",
-              "   Duration  3.33s (environment 42%, import 20%, transform 19%, tests 17%, worker 1%)",
-              "",
-              "    Isolate  21 workers spawned · ~500ms startup each (spawn + environment, per file)",
-              "             at least ~1.00s faster with isolate: false — reuses workers across files instead of one per file"
-            ],
-            "failedTests": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
+      ],
+      "at": "2026-12-24T12:21:39.949Z",
+      "deadline": "2026-12-24T18:58:43Z",
+      "candidate": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
+      "checks": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 5055,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "452dd6f91dd971bb72de82b88968f33bc9ad0904",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "stage": "prototype",
+          "commit": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
+          "tree": "f17daf3f52838d19b0a5cdd2bfa9739b8cedfded",
+          "log": "/srv/gusta/mungboki/.git/gusta/v1/logs/check-43868c1e-8743-4084-97c2-b5897075d2dc.log",
+          "tail": [
+            "",
+            " Test Files  21 passed (21)",
+            "      Tests  161 passed (161)",
+            "   Start at  12:21:34",
+            "   Duration  3.33s (environment 42%, import 20%, transform 19%, tests 17%, worker 1%)",
+            "",
+            "    Isolate  21 workers spawned · ~500ms startup each (spawn + environment, per file)",
+            "             at least ~1.00s faster with isolate: false — reuses workers across files instead of one per file"
+          ],
+          "failedTests": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
           }
-        ],
-        "at": "2026-12-24T12:21:37.855Z"
-      }
-    ],
-    "path": "/srv/gusta/.gusta-worktrees/mungboki-a323a111/integration-f2bf8d50-fa7d-497f-8357-585d5c946f6d",
-    "branch": "integration/f2bf8d50-fa7d-497f-8357-585d5c946f6d",
-    "version": {
-      "skipped": "off"
-    },
-    "ciCommands": []
-  },
-  "history": [],
+        }
+      ],
+      "agentChecks": [],
+      "rounds": [
+        {
+          "candidate": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
+          "checks": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 5055,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "452dd6f91dd971bb72de82b88968f33bc9ad0904",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "stage": "prototype",
+              "commit": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
+              "tree": "f17daf3f52838d19b0a5cdd2bfa9739b8cedfded",
+              "log": "/srv/gusta/mungboki/.git/gusta/v1/logs/check-43868c1e-8743-4084-97c2-b5897075d2dc.log",
+              "tail": [
+                "",
+                " Test Files  21 passed (21)",
+                "      Tests  161 passed (161)",
+                "   Start at  12:21:34",
+                "   Duration  3.33s (environment 42%, import 20%, transform 19%, tests 17%, worker 1%)",
+                "",
+                "    Isolate  21 workers spawned · ~500ms startup each (spawn + environment, per file)",
+                "             at least ~1.00s faster with isolate: false — reuses workers across files instead of one per file"
+              ],
+              "failedTests": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-12-24T12:21:37.855Z"
+        }
+      ],
+      "path": "/srv/gusta/.gusta-worktrees/mungboki-a323a111/integration-f2bf8d50-fa7d-497f-8357-585d5c946f6d",
+      "branch": "integration/f2bf8d50-fa7d-497f-8357-585d5c946f6d",
+      "version": {
+        "skipped": "off"
+      },
+      "ciCommands": []
+    }
+  ],
   "lastPlanning": {
     "land": "main",
     "base": "cdc84ddf315c9f7f3f56f6544f184994440474e0",
