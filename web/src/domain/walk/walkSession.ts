@@ -48,8 +48,17 @@ function receivePosition(session: LiveWalkSession, point: TrackPoint): LiveWalkS
     previous,
     lastReading: point,
     distanceMeters: session.distanceMeters + addedMeters,
-    route: anchor === session.anchor ? session.route : [...session.route, point],
+    route: addedMeters > 0 ? extendRoute(session, point) : session.route,
   }
+}
+
+/**
+ * The route grows only when distance is counted, so a point counting merely restarted from
+ * (a first fix, a jump) is drawn once the walk really continued from it.
+ */
+function extendRoute({ route, anchor }: LiveWalkSession, point: TrackPoint): TrackPoint[] {
+  if (anchor === null || route.at(-1) === anchor) return [...route, point]
+  return [...route, anchor, point]
 }
 
 /** Continues a saved walk. The time and movement while the app was closed are not counted. */

@@ -76,8 +76,29 @@ describe('walk distance (WALK-2)', () => {
   })
 
   it('records a reading delivered twice only once', () => {
-    const reading = at(0, 0)
-    expect(live(run([started, reading, reading])).route).toHaveLength(1)
+    const reading = at(5, 4)
+    expect(live(run([started, at(0, 0), reading, reading])).route).toHaveLength(2)
+  })
+
+  it('keeps a point it only restarted from out of the route', () => {
+    const cases: [[number, number][], number[]][] = [
+      [[[0, 0], [5, 4], [300, 5], [300, 6], [6, 7], [6, 8], [10, 11]], [0, 5, 6, 10]],
+      [[[200, 0], [0, 1], [0, 2], [5, 6]], [0, 5]],
+      [[[0, 0], [1, 1]], []],
+    ]
+    for (const [readings, northMeters] of cases) {
+      const session = live(run([started, ...readings.map((reading) => at(...reading))]))
+      expect(session.route).toEqual(northMeters.map((north) => expect.objectContaining({
+        latitude: pointAt(north, 0).latitude,
+      })))
+    }
+  })
+
+  it('starts the route again from the first counted point after a pause', () => {
+    const session = live(
+      run([started, at(0, 0), at(10, 5), paused(6), at(40, 20), resumed(60), at(80, 61), at(85, 64)]),
+    )
+    expect(session.route.map((point) => point.timestamp)).toEqual([0, 5000, 61_000, 64_000])
   })
 
   it('ignores a reading that is too inaccurate', () => {
