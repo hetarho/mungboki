@@ -1,0 +1,21 @@
+:root {
+  /* DESIGN-2 colors */
+  --color-bg: #fbf5ec;
+  --color-ink: #3b2a20;
+  --color-sub: #9a8676;
+  --color-card: #ffffff;
+  --color-accent: #e9773a;
+  --color-soft: #fde6d3;
+  --color-leaf: #7fa66a;
+
+  /* DESIGN-3 shape */
+  --radius-card: 22px;
+  --radius-pill: 999px;
+
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+
+  /* DESIGN-5 phone column */
+  --column-max-width: 430px;
+}

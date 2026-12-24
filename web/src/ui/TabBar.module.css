@@ -1,0 +1,24 @@
+.bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  background: var(--color-card);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-sm);
+  color: var(--color-sub);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.active {
+  color: var(--color-accent);
+  font-weight: 700;
+}

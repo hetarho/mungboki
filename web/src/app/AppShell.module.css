@@ -1,0 +1,7 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--column-max-width);
+  min-height: 100svh;
+  margin: 0 auto;
+}

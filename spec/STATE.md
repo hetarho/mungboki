@@ -29,7 +29,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T001 | App foundation: tokens, shell, routing, test runner | ARCH DESIGN | - | todo |
+| T001 | App foundation: tokens, shell, routing, test runner | ARCH DESIGN | - | doing@261224.mvp1 |
 | T002 | Domain types, repository interfaces and device storage | ARCH WALK DOG | T001 | todo |
 | T003 | Walk logic: distance, session state, pace | ARCH WALK | T002 | todo |
 | T004 | Motivation logic: stamps, streak, goal progress, greeting | ARCH MOTIVE DOG DESIGN | T002 | todo |

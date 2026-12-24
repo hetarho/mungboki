@@ -1,0 +1,9 @@
+.card {
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.highlighted {
+  background: var(--color-soft);
+}
