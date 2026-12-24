@@ -25,12 +25,12 @@ gusta-registered: true
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | VISION | 1 | 1 | - | 0 |
-| ARCH | 1 | 0 | all | 3 |
+| ARCH | 2 | 0 | all | 1 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 
 ## next
-- Decide ARCH-1 browser, ARCH-5 storage and sign-in, ARCH-11 hosting with the owner.
+- Decide ARCH-5 storage and sign-in with the owner.
 - Continue sketch walk-design-concept at stage 4: gusta-create-ssot (DESIGN, WALK), then gusta-create-task.
