@@ -1,0 +1,9 @@
+export const SCHEMA_VERSION = 1
+
+export const STORAGE_KEYS = {
+  dog: 'mungboki.dog',
+  activeWalk: 'mungboki.activeWalk',
+  walkIndex: 'mungboki.walks',
+  /** Each walk is stored under this prefix followed by its id. */
+  walkPrefix: 'mungboki.walk.',
+} as const

@@ -1,0 +1,225 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { Dog } from '../domain/dog.ts'
+import type { ActiveWalk } from '../domain/walk/activeWalk.ts'
+import type { Walk } from '../domain/walk/walk.ts'
+import { browserStorage, type KeyValueStorage } from './browserStorage.ts'
+import { SCHEMA_VERSION, STORAGE_KEYS } from './storageConfig.ts'
+import { storageActiveWalkRepository } from './storageActiveWalkRepository.ts'
+import { storageDogRepository } from './storageDogRepository.ts'
+import { storageWalkRepository } from './storageWalkRepository.ts'
+
+function memoryStorage() {
+  const items = new Map<string, string>()
+  return {
+    items,
+    getItem: (key: string) => items.get(key) ?? null,
+    setItem: (key: string, value: string) => void items.set(key, value),
+    removeItem: (key: string) => void items.delete(key),
+    key: (index: number) => [...items.keys()][index] ?? null,
+    get length() {
+      return items.size
+    },
+  }
+}
+
+/** Refuses writes to the keys `isFull` picks, as a browser does when its quota is used up. */
+function fullStorage(isFull: (key: string) => boolean = () => true) {
+  const storage = memoryStorage()
+  return {
+    ...storage,
+    setItem: (key: string, value: string) => {
+      if (isFull(key)) throw new DOMException('no room', 'QuotaExceededError')
+      storage.setItem(key, value)
+    },
+    get length() {
+      return storage.length
+    },
+  }
+}
+
+const envelope = (data: unknown, version = SCHEMA_VERSION) => JSON.stringify({ version, data })
+
+const point = { latitude: 37.5, longitude: 127, accuracyMeters: 8, timestamp: 1_000 }
+const dog: Dog = {
+  name: '뭉치',
+  breed: '푸들',
+  birthYear: 2020,
+  photoDataUrl: 'data:image/jpeg;base64,AA==',
+  dailyGoalKm: 2,
+}
+const walk: Walk = {
+  id: 'first',
+  startedAt: 1_000,
+  durationMs: 600_000,
+  distanceMeters: 812.5,
+  route: [point],
+  goalMetersAtFinish: 2_000,
+}
+const later: Walk = { ...walk, id: 'second', startedAt: 2_000 }
+const activeWalk: ActiveWalk = {
+  status: 'walking',
+  startedAt: 1_000,
+  durationMs: 5_000,
+  countedUntil: 6_000,
+  distanceMeters: 12,
+  route: [point],
+}
+
+/** Each single-value kind behind one shape, so the storage rules run against all of them. */
+const kinds = [
+  {
+    kind: 'dog',
+    key: STORAGE_KEYS.dog,
+    sample: dog,
+    broken: { ...dog, name: ' ' },
+    open: (storage: KeyValueStorage) => {
+      const repository = storageDogRepository(storage)
+      return { load: () => repository.load(), save: () => repository.save(dog) }
+    },
+  },
+  {
+    kind: 'walk',
+    key: STORAGE_KEYS.walkPrefix + walk.id,
+    sample: walk,
+    broken: { ...walk, route: [{ ...point, latitude: 'north' }] },
+    open: (storage: KeyValueStorage) => {
+      const repository = storageWalkRepository(storage)
+      return { load: () => repository.find(walk.id), save: () => repository.save(walk) }
+    },
+  },
+  {
+    kind: 'active walk',
+    key: STORAGE_KEYS.activeWalk,
+    sample: activeWalk,
+    broken: { ...activeWalk, status: 'finished' },
+    open: (storage: KeyValueStorage) => {
+      const repository = storageActiveWalkRepository(storage)
+      return { load: () => repository.load(), save: () => repository.save(activeWalk) }
+    },
+  },
+]
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe.each(kinds)('stored $kind', ({ key, sample, broken, open }) => {
+  it('is null before anything is saved, then round-trips', async () => {
+    const repository = open(memoryStorage())
+    expect(await repository.load()).toEqual({ ok: true, value: null })
+    expect(await repository.save()).toEqual({ ok: true, value: undefined })
+    expect(await repository.load()).toEqual({ ok: true, value: sample })
+  })
+
+  it('carries the schema version', async () => {
+    const storage = memoryStorage()
+    await open(storage).save()
+    expect(JSON.parse(storage.items.get(key) ?? 'null')).toEqual({ version: SCHEMA_VERSION, data: sample })
+  })
+
+  it.each([
+    ['not JSON', '{'],
+    ['without a version', JSON.stringify(sample)],
+    ['of a wrong shape', envelope(broken)],
+    ['of an unknown older version', envelope(sample, 0)],
+  ])('rejects a value %s, and lets a save replace it', async (_, raw) => {
+    const storage = memoryStorage()
+    storage.items.set(key, raw)
+    const repository = open(storage)
+    expect(await repository.load()).toEqual({ ok: false, error: 'invalid' })
+    await repository.save()
+    expect(await repository.load()).toEqual({ ok: true, value: sample })
+  })
+
+  it('reports a newer version and does not overwrite it', async () => {
+    const storage = memoryStorage()
+    const newer = envelope({ unknown: true }, SCHEMA_VERSION + 1)
+    storage.items.set(key, newer)
+    const repository = open(storage)
+    expect(await repository.load()).toEqual({ ok: false, error: 'newerVersion' })
+    expect(await repository.save()).toEqual({ ok: false, error: 'newerVersion' })
+    expect(storage.items.get(key)).toBe(newer)
+  })
+
+  it('returns a failure when storage is full', async () => {
+    expect(await open(fullStorage()).save()).toEqual({ ok: false, error: 'full' })
+  })
+
+  it('returns a failure when the browser blocks storage', async () => {
+    vi.stubGlobal('window', {
+      get localStorage(): Storage {
+        throw new DOMException('blocked', 'SecurityError')
+      },
+    })
+    const repository = open(browserStorage)
+    expect(await repository.load()).toEqual({ ok: false, error: 'unavailable' })
+    expect(await repository.save()).toEqual({ ok: false, error: 'unavailable' })
+  })
+})
+
+describe('active walk', () => {
+  it('is gone after clear', async () => {
+    const repository = storageActiveWalkRepository(memoryStorage())
+    await repository.save(activeWalk)
+    expect(await repository.clear()).toEqual({ ok: true, value: undefined })
+    expect(await repository.load()).toEqual({ ok: true, value: null })
+  })
+
+  it('is not cleared when a newer app wrote it', async () => {
+    const storage = memoryStorage()
+    storage.items.set(STORAGE_KEYS.activeWalk, envelope(activeWalk, SCHEMA_VERSION + 1))
+    const repository = storageActiveWalkRepository(storage)
+    expect(await repository.clear()).toEqual({ ok: false, error: 'newerVersion' })
+    expect(storage.items.has(STORAGE_KEYS.activeWalk)).toBe(true)
+  })
+})
+
+describe('walk list', () => {
+  async function savedTwice(storage = memoryStorage()) {
+    const repository = storageWalkRepository(storage)
+    await repository.save(walk)
+    await repository.save(later)
+    return { storage, repository }
+  }
+
+  it('lists newest first and replaces a walk saved again', async () => {
+    const { repository } = await savedTwice()
+    const longer = { ...walk, distanceMeters: 900 }
+    await repository.save(longer)
+    expect(await repository.list()).toEqual({ ok: true, value: { walks: [later, longer], unreadable: [] } })
+  })
+
+  it.each([
+    ['{', 'invalid'],
+    [envelope(walk, SCHEMA_VERSION + 1), 'newerVersion'],
+  ])('keeps the other walks when one is %s', async (raw, error) => {
+    const { storage, repository } = await savedTwice()
+    storage.items.set(STORAGE_KEYS.walkPrefix + walk.id, raw)
+    expect(await repository.list()).toEqual({
+      ok: true,
+      value: { walks: [later], unreadable: [{ id: walk.id, error }] },
+    })
+  })
+
+  it('rebuilds a broken index from the stored walks', async () => {
+    const { storage, repository } = await savedTwice()
+    storage.items.set(STORAGE_KEYS.walkIndex, '{')
+    const third = { ...walk, id: 'third', startedAt: 3_000 }
+    await repository.save(third)
+    expect(await repository.list()).toEqual({ ok: true, value: { walks: [third, later, walk], unreadable: [] } })
+  })
+
+  it('writes nothing over an index from a newer version', async () => {
+    const storage = memoryStorage()
+    const newer = envelope([], SCHEMA_VERSION + 1)
+    storage.items.set(STORAGE_KEYS.walkIndex, newer)
+    const repository = storageWalkRepository(storage)
+    expect(await repository.list()).toEqual({ ok: false, error: 'newerVersion' })
+    expect(await repository.save(walk)).toEqual({ ok: false, error: 'newerVersion' })
+    expect([...storage.items]).toEqual([[STORAGE_KEYS.walkIndex, newer]])
+  })
+
+  it('leaves no unlisted walk behind when the index does not fit', async () => {
+    const storage = fullStorage((key) => key === STORAGE_KEYS.walkIndex)
+    expect(await storageWalkRepository(storage).save(walk)).toEqual({ ok: false, error: 'full' })
+    expect([...storage.items]).toEqual([])
+  })
+})
