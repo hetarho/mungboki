@@ -29,11 +29,10 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T005 | Dog setup and My dog screen | ARCH DOG DESIGN | T002 | todo |
 | T008 | Home screen | ARCH MOTIVE DOG DESIGN | T004 T005 T007 | todo |
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 
 ## next
-- gusta-implement-task T005
+- gusta-implement-task T008
 - Decide WALK-11 (deleting a walk record) with the owner.
 - T009 waits for the Codex CLI on this machine.
