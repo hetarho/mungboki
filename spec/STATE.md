@@ -29,7 +29,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T004 | Motivation logic: stamps, streak, goal progress, greeting | ARCH MOTIVE DOG DESIGN | T002 | todo |
+| T004 | Motivation logic: stamps, streak, goal progress, greeting | ARCH MOTIVE DOG DESIGN | T002 | doing@261224.mvp1 |
 | T005 | Dog setup and My dog screen | ARCH DOG DESIGN | T002 | todo |
 | T007 | Walk result and History screens | ARCH WALK MOTIVE DESIGN | T004 T006 | todo |
 | T008 | Home screen | ARCH MOTIVE DOG DESIGN | T004 T005 T007 | todo |
