@@ -26,7 +26,7 @@ const saved: Walk = {
 }
 
 async function openApp(path: string) {
-  const { repositories } = memoryRepositories({ walks: [saved] })
+  const { repositories } = memoryRepositories({ walks: [saved], dog: { name: '뭉치', dailyGoalKm: 2 } })
   await act(async () => {
     render(
       <RepositoriesContext value={repositories}>

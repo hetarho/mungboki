@@ -1,18 +1,40 @@
 // @vitest-environment jsdom
 // The walking route loads Leaflet, which needs a DOM as soon as it is imported.
-import { renderToStaticMarkup } from 'react-dom/server'
-import { StaticRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { act, cleanup, render } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import { fakePositions, memoryRepositories } from '../features/walk/walkFakes.ts'
 import { AppShell } from './AppShell.tsx'
+import { DevicesContext, RepositoriesContext } from './composition.ts'
 import { ROUTE_PATHS } from './routePaths.ts'
 
-function renderAt(path: string): string {
-  return renderToStaticMarkup(
-    <StaticRouter location={path}>
-      <AppShell />
-    </StaticRouter>,
-  )
+/** Setup opens only while no dog is saved; every other screen is read with one. */
+async function renderAt(path: string): Promise<HTMLElement> {
+  const dog = path === ROUTE_PATHS.dogSetup ? undefined : { name: '뭉치', dailyGoalKm: 2 }
+  const devices = {
+    positions: fakePositions().source,
+    keepScreenAwake: () => () => {},
+    now: () => 90_000,
+    timezoneOffsetAt: () => 0,
+    resizePhoto: async () => ({ ok: false as const, error: 'unreadable' as const }),
+  }
+  let container: HTMLElement | undefined
+  await act(async () => {
+    container = render(
+      <DevicesContext value={devices}>
+        <RepositoriesContext value={memoryRepositories({ dog }).repositories}>
+          <MemoryRouter initialEntries={[path]}>
+            <AppShell />
+          </MemoryRouter>
+        </RepositoriesContext>
+      </DevicesContext>,
+    ).container
+  })
+  if (!container) throw new Error('nothing was rendered')
+  return container
 }
+
+afterEach(cleanup)
 
 const TABBED = [
   ROUTE_PATHS.home,
@@ -23,20 +45,24 @@ const TABBED = [
 const FULL_SCREEN = [ROUTE_PATHS.walking, ROUTE_PATHS.walkResult, ROUTE_PATHS.dogSetup]
 
 describe('route table', () => {
-  it.each(TABBED)('%s renders a screen with the tab bar', (path) => {
-    const html = renderAt(path)
-    expect(html).toContain('<main')
-    expect(html).toContain('<nav')
+  it.each(TABBED)('%s renders a screen with the tab bar', async (path) => {
+    const page = await renderAt(path)
+    expect(page.querySelector('main')).not.toBeNull()
+    expect(page.querySelector('nav')).not.toBeNull()
   })
 
-  it.each(FULL_SCREEN)('%s renders a screen without the tab bar', (path) => {
-    const html = renderAt(path)
-    expect(html).toContain('<main')
-    expect(html).not.toContain('<nav')
+  it.each(FULL_SCREEN)('%s renders a screen without the tab bar', async (path) => {
+    const page = await renderAt(path)
+    expect(page.querySelector('main')).not.toBeNull()
+    expect(page.querySelector('nav')).toBeNull()
   })
 
-  it('gives every route its own screen', () => {
-    const titles = Object.values(ROUTE_PATHS).map((path) => /<h1[^>]*>(.*?)<\/h1>/.exec(renderAt(path))?.[1])
+  it('gives every route its own screen', async () => {
+    const titles = []
+    for (const path of Object.values(ROUTE_PATHS)) {
+      titles.push((await renderAt(path)).querySelector('h1')?.textContent)
+      cleanup()
+    }
     expect(titles).not.toContain(undefined)
     expect(new Set(titles).size).toBe(titles.length)
   })

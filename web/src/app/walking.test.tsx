@@ -8,6 +8,8 @@ import { AppShell } from './AppShell.tsx'
 import { DevicesContext, RepositoriesContext } from './composition.ts'
 import { ROUTE_PATHS, walkResultPath } from './routePaths.ts'
 
+const dog = { name: '뭉치', dailyGoalKm: 2 }
+
 const unfinished: ActiveWalk = {
   status: 'walking',
   startedAt: 1_000,
@@ -28,6 +30,7 @@ async function openApp(memory: ReturnType<typeof memoryRepositories>, path: stri
     keepScreenAwake: () => () => {},
     now: () => 90_000,
     timezoneOffsetAt: () => 0,
+    resizePhoto: async () => ({ ok: false as const, error: 'unreadable' as const }),
   }
   await act(async () => {
     render(
@@ -51,7 +54,7 @@ afterEach(cleanup)
 
 describe('opening the app with an unfinished walk (WALK-7)', () => {
   it('offers to continue or finish, and finishing opens the result route', async () => {
-    const memory = memoryRepositories({ activeWalk: unfinished })
+    const memory = memoryRepositories({ dog, activeWalk: unfinished })
     await openApp(memory, ROUTE_PATHS.home)
     expect(address()).toBe(ROUTE_PATHS.walking)
     expect(screen.getByRole('button', { name: '이어서 걷기' })).toBeDefined()
@@ -65,7 +68,7 @@ describe('opening the app with an unfinished walk (WALK-7)', () => {
   })
 
   it('stays where it was opened when there is no unfinished walk', async () => {
-    await openApp(memoryRepositories(), ROUTE_PATHS.home)
+    await openApp(memoryRepositories({ dog }), ROUTE_PATHS.home)
     expect(address()).toBe(ROUTE_PATHS.home)
   })
 })

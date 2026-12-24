@@ -2,12 +2,13 @@
 import { createContext, useContext } from 'react'
 import { browserStorage } from '../data/browserStorage.ts'
 import { geolocationSource } from '../data/geolocationSource.ts'
+import { resizePhoto } from '../data/imageResize.ts'
 import { storageActiveWalkRepository } from '../data/storageActiveWalkRepository.ts'
 import { storageDogRepository } from '../data/storageDogRepository.ts'
 import { storageScreenNoticeRepository } from '../data/storageScreenNoticeRepository.ts'
 import { storageWalkRepository } from '../data/storageWalkRepository.ts'
 import { keepScreenAwake } from '../data/wakeLock.ts'
-import type { DogRepository } from '../domain/dog.ts'
+import type { DogRepository, PhotoResizer } from '../domain/dog.ts'
 import type { TimezoneOffsetAt } from '../domain/motivation/localDay.ts'
 import type { ActiveWalkRepository } from '../domain/walk/activeWalk.ts'
 import type { PositionSource } from '../domain/walk/positionSource.ts'
@@ -39,6 +40,7 @@ export type Devices = {
   keepScreenAwake: () => () => void
   now: () => number
   timezoneOffsetAt: TimezoneOffsetAt
+  resizePhoto: PhotoResizer
 }
 
 /** Defaults to the browser; a test provides its own devices. */
@@ -47,6 +49,7 @@ export const DevicesContext = createContext<Devices>({
   keepScreenAwake,
   now: () => Date.now(),
   timezoneOffsetAt: (at) => new Date(at).getTimezoneOffset(),
+  resizePhoto,
 })
 
 export function useDevices(): Devices {

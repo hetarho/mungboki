@@ -1,0 +1,110 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.photoField {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.photo {
+  width: 128px;
+  height: 128px;
+  border-radius: var(--radius-pill);
+  background: var(--color-soft);
+  object-fit: cover;
+}
+
+.photoButton {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photoButton:focus-within {
+  outline: 2px solid var(--color-accent);
+}
+
+/* Out of sight but still focusable; the label around it is what is tapped. */
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-sub);
+  border-radius: var(--radius-pill);
+  color: inherit;
+  font: inherit;
+}
+
+.goal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goal legend {
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  font-weight: 700;
+}
+
+.step {
+  display: flex;
+  padding: var(--space-md);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-soft);
+  color: inherit;
+  cursor: pointer;
+}
+
+.step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.goalValue {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.message {
+  margin: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-align: center;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-sub);
+  text-align: center;
+}
