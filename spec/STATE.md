@@ -16,6 +16,11 @@ gusta-registered: true
 - brief: cited  # task brief scope: domain = whole cited domains, cited = cited decisions and what they require (both carry referrers, always, flow·constraints)
 - always: ARCH-1 ARCH-7 ARCH-8 ARCH-9 ARCH-10 # global rules every task brief includes: decision IDs or domains, - = none
 
+## ideation
+| id | st |
+|---|---|
+| walk-design-concept | open@261224 |
+
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
