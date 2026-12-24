@@ -7,7 +7,7 @@ gusta-kind: sessions
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| mvp1 | srv2304254 | autopilot | 2026-12-24T10:58Z | 2026-12-24T12:15Z | - | gusta-session-start-mvp1-f1e57d49 | a53653395c5b | a9c2b3a13a1a441c6b359cc9 |
+| mvp1 | srv2304254 | autopilot | 2026-12-24T10:58Z | 2026-12-24T12:17Z | T008 | gusta-session-start-mvp1-f1e57d49 | 8387f28df36b | a9c2b3a13a1a441c6b359cc9 |
 
 ## inbox
 - 261224 decided T001: 시작 파비콘 제거를 위해 touches 밖 web/index.html 수정 여부: 파비콘 링크 삭제, lang=ko, 제목 "강아지 산책"으로 결정(대안: 시작 로고 유지). 이유: 시작 콘텐츠 제거가 완료기준이며 UI가 한국어이고 쉽게 되돌릴 수 있음
