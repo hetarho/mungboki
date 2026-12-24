@@ -35,10 +35,8 @@ gusta-registered: true
 | T007 | Walk result and History screens | ARCH WALK MOTIVE DESIGN | T004 T006 | todo |
 | T008 | Home screen | ARCH MOTIVE DOG DESIGN | T004 T005 T007 | todo |
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
-| T010 | Fix review findings of T003 | ARCH | - | doing@261224.mvp1 |
 
 ## next
-- gusta-implement-task T010
 - gusta-implement-task T006
 - gusta-implement-task T004 T005
 - Decide WALK-11 (deleting a walk record) with the owner.
