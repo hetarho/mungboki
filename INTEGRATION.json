@@ -1,6 +1,23 @@
 {
   "schemaVersion": 1,
-  "participants": {},
+  "participants": {
+    "a9c2b3a13a1a441c6b359cc9": {
+      "id": "a9c2b3a13a1a441c6b359cc9",
+      "owner": "2502220d-b07f-4633-9f03-3e433965e1e8",
+      "tag": "mvp1",
+      "kind": "start",
+      "publication": "merge",
+      "host": "srv2304254",
+      "device": "srv2304254",
+      "branch": "gusta-session-start-mvp1-f1e57d49",
+      "head": "452dd6f91dd971bb72de82b88968f33bc9ad0904",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-24T10:58:33.346Z",
+      "agentChecks": [],
+      "verificationCommands": []
+    }
+  },
   "gate": null,
   "history": [],
   "lastPlanning": {
