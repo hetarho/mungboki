@@ -12,8 +12,8 @@
       "branch": "gusta-session-start-mvp1-f1e57d49",
       "head": "b5f16805a1cac8e7330d82168ca1efc58b0e8223",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-24T12:21:16.668Z",
+      "status": "ready",
+      "at": "2026-12-24T12:21:19.789Z",
       "agentChecks": [],
       "verificationCommands": []
     }
