@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+// The walking route loads Leaflet, which needs a DOM as soon as it is imported.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'

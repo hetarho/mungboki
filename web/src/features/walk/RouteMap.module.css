@@ -1,0 +1,19 @@
+.map {
+  /* Keeps Leaflet's own layer order inside the map. */
+  isolation: isolate;
+  height: 36svh;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-soft);
+}
+
+.route {
+  stroke: var(--color-accent);
+  stroke-width: 5px;
+}
+
+.position {
+  stroke: var(--color-card);
+  fill: var(--color-accent);
+  fill-opacity: 1;
+}

@@ -11,4 +11,12 @@ export const WALK_CONFIG = {
   weakAccuracyMeters: 20,
   /** No pace is shown for a distance shorter than this. */
   minPaceDistanceMeters: 50,
+  /** How often the elapsed time and the signal state are brought up to date. */
+  tickEveryMs: 1_000,
+  /** The walk in progress is saved at most this often, except when it pauses or resumes. */
+  persistEveryMs: 5_000,
+  /** Zoom level of the map that follows the walk. */
+  mapZoom: 17,
+  /** Radius of the dot that marks where the phone is on the map. */
+  mapPositionRadiusPx: 8,
 } as const

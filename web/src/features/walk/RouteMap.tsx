@@ -1,0 +1,46 @@
+import 'leaflet/dist/leaflet.css'
+import { useEffect } from 'react'
+import { CircleMarker, MapContainer, Polyline, TileLayer, useMap } from 'react-leaflet'
+import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
+import { WALK_CONFIG } from '../../domain/walk/walkConfig.ts'
+import styles from './RouteMap.module.css'
+
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+const ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+
+type RouteMapProps = {
+  route: readonly TrackPoint[]
+  /** Where the phone is now; the map follows it. */
+  position: TrackPoint | null
+}
+
+function Follow({ latitude, longitude }: { latitude: number; longitude: number }) {
+  const map = useMap()
+  useEffect(() => {
+    map.setView([latitude, longitude])
+  }, [map, latitude, longitude])
+  return null
+}
+
+export function RouteMap({ route, position }: RouteMapProps) {
+  const focus = position ?? route.at(-1)
+  // A plain tinted block until there is a place to show.
+  if (!focus) return <div className={styles.map} />
+  const center: [number, number] = [focus.latitude, focus.longitude]
+  return (
+    <MapContainer center={center} zoom={WALK_CONFIG.mapZoom} className={styles.map}>
+      <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
+      <Polyline
+        positions={route.map((point) => [point.latitude, point.longitude])}
+        className={styles.route}
+      />
+      <CircleMarker
+        center={center}
+        radius={WALK_CONFIG.mapPositionRadiusPx}
+        className={styles.position}
+      />
+      <Follow latitude={focus.latitude} longitude={focus.longitude} />
+    </MapContainer>
+  )
+}

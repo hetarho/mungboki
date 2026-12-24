@@ -1,17 +1,23 @@
-// The one place that constructs repository implementations (ARCH-5).
+// The one place that constructs repository implementations (ARCH-5) and picks the device adapters.
 import { createContext, useContext } from 'react'
 import { browserStorage } from '../data/browserStorage.ts'
+import { geolocationSource } from '../data/geolocationSource.ts'
 import { storageActiveWalkRepository } from '../data/storageActiveWalkRepository.ts'
 import { storageDogRepository } from '../data/storageDogRepository.ts'
+import { storageScreenNoticeRepository } from '../data/storageScreenNoticeRepository.ts'
 import { storageWalkRepository } from '../data/storageWalkRepository.ts'
+import { keepScreenAwake } from '../data/wakeLock.ts'
 import type { DogRepository } from '../domain/dog.ts'
 import type { ActiveWalkRepository } from '../domain/walk/activeWalk.ts'
+import type { PositionSource } from '../domain/walk/positionSource.ts'
+import type { ScreenNoticeRepository } from '../domain/walk/screenNotice.ts'
 import type { WalkRepository } from '../domain/walk/walk.ts'
 
 export type Repositories = {
   dog: DogRepository
   walks: WalkRepository
   activeWalk: ActiveWalkRepository
+  screenNotice: ScreenNoticeRepository
 }
 
 /** Defaults to device storage; a test provides its own repositories. */
@@ -19,8 +25,27 @@ export const RepositoriesContext = createContext<Repositories>({
   dog: storageDogRepository(browserStorage),
   walks: storageWalkRepository(browserStorage),
   activeWalk: storageActiveWalkRepository(browserStorage),
+  screenNotice: storageScreenNoticeRepository(browserStorage),
 })
 
 export function useRepositories(): Repositories {
   return useContext(RepositoriesContext)
+}
+
+/** The parts of the phone the app reaches, other than storage. */
+export type Devices = {
+  positions: PositionSource
+  keepScreenAwake: () => () => void
+  now: () => number
+}
+
+/** Defaults to the browser; a test provides its own devices. */
+export const DevicesContext = createContext<Devices>({
+  positions: geolocationSource,
+  keepScreenAwake,
+  now: () => Date.now(),
+})
+
+export function useDevices(): Devices {
+  return useContext(DevicesContext)
 }

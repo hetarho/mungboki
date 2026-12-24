@@ -1,0 +1,68 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter, useLocation } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import type { ActiveWalk } from '../domain/walk/activeWalk.ts'
+import { fakePositions, memoryRepositories } from '../features/walk/walkFakes.ts'
+import { AppShell } from './AppShell.tsx'
+import { DevicesContext, RepositoriesContext } from './composition.ts'
+import { ROUTE_PATHS, walkResultPath } from './routePaths.ts'
+
+const unfinished: ActiveWalk = {
+  status: 'walking',
+  startedAt: 1_000,
+  durationMs: 60_000,
+  countedUntil: 61_000,
+  distanceMeters: 120,
+  route: [],
+}
+
+function Address() {
+  const { pathname, search } = useLocation()
+  return <output>{pathname + search}</output>
+}
+
+async function openApp(memory: ReturnType<typeof memoryRepositories>, path: string) {
+  const devices = {
+    positions: fakePositions().source,
+    keepScreenAwake: () => () => {},
+    now: () => 90_000,
+  }
+  await act(async () => {
+    render(
+      <DevicesContext value={devices}>
+        <RepositoriesContext value={memory.repositories}>
+          <MemoryRouter initialEntries={[path]}>
+            <AppShell />
+            <Address />
+          </MemoryRouter>
+        </RepositoriesContext>
+      </DevicesContext>,
+    )
+  })
+}
+
+const tap = (name: string) =>
+  act(async () => void fireEvent.click(screen.getByRole('button', { name })))
+const address = () => screen.getByRole('status').textContent
+
+afterEach(cleanup)
+
+describe('opening the app with an unfinished walk (WALK-7)', () => {
+  it('offers to continue or finish, and finishing opens the result route', async () => {
+    const memory = memoryRepositories({ activeWalk: unfinished })
+    await openApp(memory, ROUTE_PATHS.home)
+    expect(address()).toBe(ROUTE_PATHS.walking)
+    expect(screen.getByRole('button', { name: '이어서 걷기' })).toBeDefined()
+
+    await tap('여기까지 저장하기')
+    expect(address()).toBe(walkResultPath('1000'))
+    expect(memory.savedWalks()).toMatchObject([{ id: '1000', distanceMeters: 120 }])
+    expect(memory.savedActiveWalk()).toBeNull()
+  })
+
+  it('stays where it was opened when there is no unfinished walk', async () => {
+    await openApp(memoryRepositories(), ROUTE_PATHS.home)
+    expect(address()).toBe(ROUTE_PATHS.home)
+  })
+})
