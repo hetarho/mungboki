@@ -8,6 +8,8 @@ export type LiveWalkSession = ActiveWalk &
   PositionTrack & {
     /** The latest reading of any accuracy, for the signal state. */
     lastReading: TrackPoint | null
+    /** The page is hidden: neither time nor movement is counted until it is shown again. */
+    suspended: boolean
   }
 
 export type FinishedWalkSession = { status: 'finished' } & Pick<
@@ -25,13 +27,16 @@ export type WalkSessionEvent =
   | { type: 'resumed'; at: number }
   | { type: 'finished'; at: number }
   | { type: 'tick'; at: number }
+  | { type: 'hidden'; at: number }
+  | { type: 'shown'; at: number }
 
 export const IDLE_WALK_SESSION: WalkSession = { status: 'idle' }
 
 const NO_TRACK: PositionTrack = { anchor: null, previous: null }
 
 function countTime(session: LiveWalkSession, at: number): LiveWalkSession {
-  if (session.status !== 'walking' || at <= session.countedUntil) return session
+  if (session.status !== 'walking' || session.suspended) return session
+  if (at <= session.countedUntil) return session
   return {
     ...session,
     durationMs: session.durationMs + (at - session.countedUntil),
@@ -40,7 +45,7 @@ function countTime(session: LiveWalkSession, at: number): LiveWalkSession {
 }
 
 function receivePosition(session: LiveWalkSession, point: TrackPoint): LiveWalkSession {
-  if (session.status === 'paused') return { ...session, lastReading: point }
+  if (session.status === 'paused' || session.suspended) return { ...session, lastReading: point }
   const { anchor, previous, addedMeters } = followPosition(session, point)
   return {
     ...session,
@@ -63,7 +68,7 @@ function extendRoute({ route, anchor }: LiveWalkSession, point: TrackPoint): Tra
 
 /** Continues a saved walk. The time and movement while the app was closed are not counted. */
 export function restoreWalkSession(activeWalk: ActiveWalk, at: number): LiveWalkSession {
-  return { ...activeWalk, ...NO_TRACK, countedUntil: at, lastReading: null }
+  return { ...activeWalk, ...NO_TRACK, countedUntil: at, lastReading: null, suspended: false }
 }
 
 /** An event that does not apply to the current state returns that state unchanged. */
@@ -80,6 +85,7 @@ export function walkSessionReducer(state: WalkSession, event: WalkSessionEvent):
       distanceMeters: 0,
       route: [],
       lastReading: null,
+      suspended: false,
     }
   }
   switch (event.type) {
@@ -96,6 +102,13 @@ export function walkSessionReducer(state: WalkSession, event: WalkSessionEvent):
       if (state.status !== 'paused') return state
       // Movement during the pause is not walked distance.
       return { ...state, ...NO_TRACK, status: 'walking', countedUntil: event.at }
+    case 'hidden':
+      // Marked here, not on return: a late tick can arrive before the page is shown again.
+      return { ...countTime(state, event.at), suspended: true }
+    case 'shown':
+      if (!state.suspended) return state
+      // What happened while hidden (ARCH-3: no background tracking) is not walked.
+      return { ...state, ...NO_TRACK, suspended: false, countedUntil: event.at }
     case 'finished': {
       const { startedAt, durationMs, distanceMeters, route } = countTime(state, event.at)
       return { status: 'finished', startedAt, durationMs, distanceMeters, route }

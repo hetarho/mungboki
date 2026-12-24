@@ -69,6 +69,19 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
     return () => clearInterval(timer)
   }, [isLive, now])
 
+  // Recording stops while the page is hidden (WALK-6), the same as across a reload.
+  useEffect(() => {
+    if (!isLive) return
+    const followVisibility = () => {
+      const type = document.visibilityState === 'hidden' ? 'hidden' : 'shown'
+      const at = now()
+      setClock(at)
+      setSession((current) => walkSessionReducer(current, { type, at }))
+    }
+    document.addEventListener('visibilitychange', followVisibility)
+    return () => document.removeEventListener('visibilitychange', followVisibility)
+  }, [isLive, now])
+
   const isWalking = session.status === 'walking'
   useEffect(() => (isWalking ? keepScreenAwake() : undefined), [isWalking, keepScreenAwake])
 

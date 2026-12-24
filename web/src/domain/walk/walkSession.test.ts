@@ -24,6 +24,8 @@ const paused = (seconds: number): WalkSessionEvent => ({ type: 'paused', at: sec
 const resumed = (seconds: number): WalkSessionEvent => ({ type: 'resumed', at: seconds * 1000 })
 const finished = (seconds: number): WalkSessionEvent => ({ type: 'finished', at: seconds * 1000 })
 const tick = (seconds: number): WalkSessionEvent => ({ type: 'tick', at: seconds * 1000 })
+const hidden = (seconds: number): WalkSessionEvent => ({ type: 'hidden', at: seconds * 1000 })
+const shown = (seconds: number): WalkSessionEvent => ({ type: 'shown', at: seconds * 1000 })
 const at = (northMeters: number, seconds: number, accuracyMeters?: number): WalkSessionEvent => ({
   type: 'positionReceived',
   point: pointAt(northMeters, seconds, accuracyMeters),
@@ -157,6 +159,27 @@ describe('walk time and pauses', () => {
   it('keeps the latest reading for the signal state, paused or inaccurate', () => {
     expect(live(run([started, at(0, 1, 90)])).lastReading?.accuracyMeters).toBe(90)
     expect(live(run([started, paused(1), at(0, 2)])).lastReading?.timestamp).toBe(2000)
+  })
+
+  it('counts neither time nor movement while the page is hidden', () => {
+    const before = [started, at(0, 0), at(50, 10), tick(10), hidden(12)]
+    // The tick and the reading of the return arrive before the page reports being shown.
+    const away = live(run([...before, tick(3612), at(5050, 3612)]))
+    expect(away).toMatchObject({ durationMs: 12_000, route: [pointAt(0, 0), pointAt(50, 10)] })
+    expect(away.distanceMeters).toBeCloseTo(50, 1)
+    expect(away.lastReading?.timestamp).toBe(3_612_000)
+
+    const back = live(run([shown(3613), at(5052, 3614), at(5057, 3617), tick(3618)], away))
+    expect(back.durationMs).toBe(17_000)
+    expect(back.distanceMeters).toBeCloseTo(55, 1)
+    expect(run([hidden(3620), finished(9000)], back)).toMatchObject({ durationMs: 19_000 })
+  })
+
+  it('stays paused through a hidden page and ignores a stray shown', () => {
+    const walking = run([started, tick(5)])
+    expect(run([shown(60)], walking)).toBe(walking)
+    const session = live(run([paused(6), hidden(7), shown(100), tick(101)], walking))
+    expect(session).toMatchObject({ status: 'paused', durationMs: 6_000, suspended: false })
   })
 
   it('restores a saved walk without the closed time or movement', () => {

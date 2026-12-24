@@ -34,6 +34,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  vi.restoreAllMocks()
   vi.useRealTimers()
 })
 
@@ -43,6 +44,11 @@ const tap = (name: string) =>
 const shows = (text: string | RegExp) => screen.queryByText(text) !== null
 const stat = (label: string) => screen.getByText(label).nextElementSibling?.textContent
 const progress = () => screen.getByRole('progressbar').getAttribute('aria-valuenow')
+
+function setPageVisibility(state: DocumentVisibilityState) {
+  vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(state)
+  act(() => void document.dispatchEvent(new Event('visibilitychange')))
+}
 
 async function open(memory = memoryRepositories({ dog }), source?: PositionSource) {
   const positions = fakePositions()
@@ -214,6 +220,28 @@ describe('screen-off notice (WALK-6)', () => {
   })
 })
 
+describe('hidden page (WALK-6)', () => {
+  it('adds neither the time nor the movement of the gap to the walk', async () => {
+    const { walkTo, reading, memory } = await startWalk()
+    await walkTo(51)
+    setPageVisibility('hidden')
+    await pass(3_600_000)
+    await reading(5_050)
+    setPageVisibility('visible')
+    expect(stat('거리 (km)')).toBe('0.05')
+    expect(stat('시간')).toBe('00:10')
+    expect(shows('지도 점 2개')).toBe(true)
+
+    await reading(5_100)
+    await walkTo(5_151)
+    expect(stat('거리 (km)')).toBe('0.10')
+    expect(stat('시간')).toBe('00:20')
+    await tap('산책 끝내기')
+    expect(memory.savedWalks()[0]).toMatchObject({ durationMs: 20_000 })
+    expect(memory.savedWalks()[0].distanceMeters).toBeCloseTo(102, 0)
+  })
+})
+
 describe('unfinished walk (WALK-7)', () => {
   it('is saved as it changes', async () => {
     const { walkTo, memory } = await startWalk()
@@ -231,10 +259,8 @@ describe('unfinished walk (WALK-7)', () => {
     await pass(5_000)
     await reading(55)
     expect(memory.savedActiveWalk()?.distanceMeters).toBeCloseTo(50, 0)
-    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
-    act(() => void document.dispatchEvent(new Event('visibilitychange')))
+    setPageVisibility('hidden')
     expect(memory.savedActiveWalk()?.distanceMeters).toBeCloseTo(55, 0)
-    vi.restoreAllMocks()
   })
 
   it.each([
