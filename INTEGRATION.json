@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "participants": {},
+  "gate": null,
+  "history": [],
+  "lastPlanning": {
+    "land": "main",
+    "base": "0f366de20c90037cecbc029beba1461a34713207",
+    "candidate": "cdc84ddf315c9f7f3f56f6544f184994440474e0",
+    "at": "2026-12-24T08:24:04.311Z"
+  }
+}
