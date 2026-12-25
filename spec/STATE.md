@@ -26,6 +26,11 @@ gusta-registered: true
 | DOG | 1 | 1 | - | 0 |
 | MOTIVE | 1 | 1 | - | 0 |
 
+## review
+| id | st |
+|---|---|
+| yammy-artwork-261225 | converted@261225 |
+
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
@@ -34,4 +39,3 @@ gusta-registered: true
 ## next
 - gusta-implement-task T009
 - Decide WALK-11 (deleting a walk record) with the owner.
-- T009 waits for the Codex CLI on this machine.
