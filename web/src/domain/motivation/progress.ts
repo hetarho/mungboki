@@ -1,3 +1,4 @@
+import { dogStepsOf } from '../dogSteps.ts'
 import { goalPercent } from '../walk/dayProgress.ts'
 import type { Walk } from '../walk/walk.ts'
 import { localDayOf, weekOf, type TimezoneOffsetAt } from './localDay.ts'
@@ -51,6 +52,21 @@ export function weekDistanceMeters(
 ): number {
   const totals = distanceByDay(walks, offsetAt)
   return weekOf(localDayOf(now, offsetAt)).reduce((sum, day) => sum + (totals.get(day) ?? 0), 0)
+}
+
+/**
+ * The dog's steps of the walks started on the day of `now`, each with the ratio saved with it
+ * (MOTIVE-8, WALK-16). A walk without steps or without a ratio adds nothing.
+ */
+export function todayDogSteps(
+  walks: readonly Pick<Walk, 'startedAt' | 'ownerSteps' | 'stepRatio'>[],
+  now: number,
+  offsetAt: TimezoneOffsetAt,
+): number {
+  const today = localDayOf(now, offsetAt)
+  return walks
+    .filter((walk) => localDayOf(walk.startedAt, offsetAt) === today)
+    .reduce((sum, walk) => sum + (dogStepsOf(walk.ownerSteps ?? 0, walk.stepRatio ?? null) ?? 0), 0)
 }
 
 /** The longest single walk ever, 0 before the first one (MOTIVE-8). */

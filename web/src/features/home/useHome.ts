@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { dailyGoalMetersOf, dogNameOf, type DogRepository } from '../../domain/dog.ts'
+import { stepRatioInForce } from '../../domain/dogSteps.ts'
 import { GREETINGS } from '../../domain/motivation/greetings.ts'
 import type { TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
-import { bestWalkMeters, dayProgress, weekDistanceMeters } from '../../domain/motivation/progress.ts'
+import { bestWalkMeters, dayProgress, todayDogSteps, weekDistanceMeters } from '../../domain/motivation/progress.ts'
 import { selectGreeting } from '../../domain/motivation/selectGreeting.ts'
 import { weekStamps } from '../../domain/motivation/stamps.ts'
 import { walkStreak } from '../../domain/motivation/streak.ts'
@@ -23,11 +24,12 @@ function summarize(
     week: weekStamps(walks, now, offsetAt),
     weekMeters: weekDistanceMeters(walks, now, offsetAt),
     bestMeters: bestWalkMeters(walks),
+    dogSteps: todayDogSteps(walks, now, offsetAt),
     streak: walkStreak(walks, now, offsetAt),
   }
 }
 
-type Home = { dogName: string; photoDataUrl: string | undefined } & (
+type Home = { dogName: string; photoDataUrl: string | undefined; hasStepRatio: boolean } & (
   | { status: 'failed' }
   | ({ status: 'loaded' } & ReturnType<typeof summarize>)
 )
@@ -49,6 +51,7 @@ export function useHome(
       const dog = {
         dogName: name,
         photoDataUrl: loadedDog.ok ? loadedDog.value?.photoDataUrl : undefined,
+        hasStepRatio: stepRatioInForce(loadedDog) !== null,
       }
       const goalMeters = dailyGoalMetersOf(loadedDog)
       setHome(

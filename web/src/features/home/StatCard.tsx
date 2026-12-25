@@ -4,7 +4,7 @@ import styles from './Home.module.css'
 type StatCardProps = {
   label: string
   value: string
-  note: string | undefined
+  note?: string | undefined
 }
 
 export function StatCard({ label, value, note }: StatCardProps) {

@@ -40,7 +40,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | todo |
+| T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | doing@261225.lgn7mb2k |
 
 ## next
 - gusta-implement-task T034

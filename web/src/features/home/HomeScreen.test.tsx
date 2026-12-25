@@ -69,6 +69,29 @@ const stamps = () =>
     }))
 
 describe('home', () => {
+  const stepsCard = () => card('오늘 뭉치의 걸음').textContent
+
+  it("shows the dog's steps of today (MOTIVE-8)", async () => {
+    // The profile gives no ratio now; the one saved with the walk still counts.
+    await open([{ ...walk(24, 800), ownerSteps: 1_000, stepRatio: 1.5 }])
+    expect(stepsCard()).toBe('오늘 뭉치의 걸음약 1,500 멍보')
+  })
+
+  it('invites to walk before the first such walk of the day, with no zero', async () => {
+    await open([{ ...walk(23, 800), ownerSteps: 1_000, stepRatio: 1.5 }, walk(24, 500)], {
+      ...mungchi,
+      weightKg: 5,
+    })
+    expect(stepsCard()).toBe('오늘 뭉치의 걸음산책하며 채워 봐요')
+  })
+
+  it('invites to add the weight when the dog has no ratio', async () => {
+    await open([])
+    expect(stepsCard()).toBe(
+      '오늘 뭉치의 걸음몸무게를 알려 주세요‘우리 강아지’에서 적으면 걸음을 세어 드려요',
+    )
+  })
+
   it('shows today, the week, the streak and the best walk (MOTIVE-3 to 6, 8)', async () => {
     await open([
       walk(24, 800, 9),

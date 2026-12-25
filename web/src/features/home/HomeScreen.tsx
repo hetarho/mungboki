@@ -5,7 +5,7 @@ import { MOTIVE_CONFIG } from '../../domain/motivation/motivationConfig.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { formatKm } from '../../ui/format.ts'
+import { formatKm, formatSteps } from '../../ui/format.ts'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
 import { Screen } from '../../ui/Screen.tsx'
 import { DogCard } from './DogCard.tsx'
@@ -27,6 +27,16 @@ type HomeScreenProps = {
 function streakText({ current, best }: { current: number; best: number }): string {
   if (current > 0) return `${current}일`
   return best > 0 ? '새로 시작' : '첫 도장을 기다려요'
+}
+
+/**
+ * Today's total comes from the ratios saved with the walks, so it shows even when the profile now
+ * gives none. Without a total there is an invitation, never a zero (MOTIVE-8, WALK-16).
+ */
+function dogStepsText(dogSteps: number, hasStepRatio: boolean): { value: string; note?: string } {
+  if (dogSteps > 0) return { value: `${formatSteps(dogSteps)} 멍보` }
+  if (hasStepRatio) return { value: '산책하며 채워 봐요' }
+  return { value: '몸무게를 알려 주세요', note: '‘우리 강아지’에서 적으면 걸음을 세어 드려요' }
 }
 
 export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: HomeScreenProps) {
@@ -80,6 +90,10 @@ export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: H
           label="연속 산책"
           value={streakText(streak)}
           note={streak.best > 0 ? `최고 ${streak.best}일` : undefined}
+        />
+        <StatCard
+          label={`오늘 ${home.dogName}의 걸음`}
+          {...dogStepsText(home.dogSteps, home.hasStepRatio)}
         />
       </div>
       <WeekStampsCard week={home.week} />
