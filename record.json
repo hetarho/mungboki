@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "tag": "lgn7mb2k",
+  "branch": "gusta-session-start-lgn7mb2k-404bf6a4",
+  "host": "srv2304254",
+  "report": "spec/reports/261225-lgn7mb2k.md",
+  "priorityTask": null,
+  "recovery": null,
+  "stalled": {},
+  "specRepairs": {},
+  "specRejected": {},
+  "gateRepair": null,
+  "scope": [
+    "T042"
+  ],
+  "request": {
+    "digest": "afd16f84fb9bec9f",
+    "planned": true
+  },
+  "requiredVerificationTiers": true
+}
