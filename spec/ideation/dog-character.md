@@ -9,7 +9,7 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 
 ## explored
 - [x] Painterly gouache and crayon picture-book illustrations (Yammy muxtlg4p candidates 1, 4, 5, 6, 7) ← owner: they look AI-made
-- [?] One cute character in a simple mascot style, chosen from six candidates
+- [?] One cute character in a simple mascot style, chosen from six candidates (variant branches ab/dog-character/a to f, each replacing the four artwork files of Yammy candidate 1)
 - [?] No artwork at all, keeping the tinted blocks or removing them
 
 ## shape
@@ -20,7 +20,12 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - -
 
 ## prototype
-- -
+- [?] a: flat sticker, thick outline and white sticker border
+- [?] b: round minimal, no outline, dot eyes
+- [?] c: hand-drawn pen doodle with sparse color
+- [?] d: pixel art sprite
+- [?] e: geometric logo mascot from basic shapes
+- [?] f: monoline with one orange accent
 
 ## domains
 - [?] DESIGN: character style rule next to DESIGN-7, and what replaces the artwork if none is kept
