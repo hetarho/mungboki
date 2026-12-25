@@ -143,6 +143,29 @@ describe.each(kinds)('stored $kind', ({ key, sample, broken, open }) => {
   })
 })
 
+describe('stored dog', () => {
+  const loadStored = (data: unknown) => {
+    const storage = memoryStorage()
+    storage.items.set(STORAGE_KEYS.dog, envelope(data))
+    return storageDogRepository(storage).load()
+  }
+  const before = { name: '뭉치', dailyGoalKm: 2 }
+
+  it.each([before, { ...before, breed: '' }, { ...before, breed: '말티 푸' }])(
+    'loads one saved before weight was asked: %o',
+    async (stored) => {
+      expect(await loadStored(stored)).toEqual({ ok: true, value: stored })
+    },
+  )
+
+  it.each([{ weightKg: 0.4 }, { weightKg: '3' }, { observedStepRatio: 10.1 }])(
+    'reports %o as unreadable',
+    async (field) => {
+      expect(await loadStored({ ...before, ...field })).toEqual({ ok: false, error: 'invalid' })
+    },
+  )
+})
+
 describe('sign-in state', () => {
   const signedIn = { ok: true, value: true }
   const signedOut = { ok: true, value: false }

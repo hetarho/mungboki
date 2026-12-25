@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { Dog, DogRepository, PhotoResizer } from '../../domain/dog.ts'
 import type { StorageError } from '../../domain/storageError.ts'
-import { dogOf, draftOf, type DogDraft } from './dogDraft.ts'
+import { dogOf, draftOf, type DogDraft, type DogDraftError } from './dogDraft.ts'
 
 /** What happened to the last save or photo pick. */
-export type DogFormOutcome = 'saved' | 'name' | 'birthYear' | 'unreadable' | StorageError
+export type DogFormOutcome = 'saved' | DogDraftError | 'unreadable' | StorageError
 
 export type DogFormDeps = {
   dogs: DogRepository

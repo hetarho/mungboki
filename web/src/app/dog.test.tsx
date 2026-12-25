@@ -13,7 +13,7 @@ import { ROUTE_PATHS } from './routePaths.ts'
 
 const SMALL_PHOTO = 'data:image/jpeg;base64,c21hbGw='
 
-const saved: Dog = { name: '뭉치', dailyGoalKm: 2 }
+const saved: Dog = { name: '뭉치', breed: '말티즈', weightKg: 3, dailyGoalKm: 2 }
 
 /** The real repository over storage kept in memory, which can be made to run out of room. */
 function memoryDogs(seed?: Dog) {
@@ -90,9 +90,11 @@ describe('first visit (DESIGN-6)', () => {
     expect(button('시작하기').disabled).toBe(true)
 
     await type('이름', '  뭉치 ')
+    await type('견종', '말티즈')
+    await type('몸무게 (kg)', '3')
     await tap('시작하기')
     expect(screen.getByRole('button', { name: '산책 시작하기' })).toBeDefined()
-    expect(await savedDog(dogs)).toEqual({ name: '뭉치', dailyGoalKm: 2 })
+    expect(await savedDog(dogs)).toEqual(saved)
 
     cleanup()
     await openApp(dogs)
@@ -108,7 +110,8 @@ describe('My dog (DOG-1, DOG-2, DOG-3)', () => {
     const { dogs } = memoryDogs(saved)
     await openApp(dogs, ROUTE_PATHS.dog)
     await type('이름', '콩')
-    await type('견종 (선택)', '푸들')
+    await type('견종', '푸들')
+    await type('몸무게 (kg)', '4.5')
     await type('태어난 해 (선택)', '2021')
     await pickPhoto()
     await tap('목표 늘리기')
@@ -119,6 +122,7 @@ describe('My dog (DOG-1, DOG-2, DOG-3)', () => {
     expect(await savedDog(dogs)).toEqual({
       name: '콩',
       breed: '푸들',
+      weightKg: 4.5,
       birthYear: 2021,
       photoDataUrl: SMALL_PHOTO,
       dailyGoalKm: 2.5,
