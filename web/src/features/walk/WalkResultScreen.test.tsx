@@ -116,6 +116,16 @@ describe('walk result (WALK-8)', () => {
     expect(shows(/영역이 생겼어요/)).toBe(false)
   })
 
+  it('keeps to metres for a kilometre or more of new territory', async () => {
+    const far = Array.from({ length: 31 }, (_, step) => pointAt(5_000 + step * 50, 0))
+    const long = { ...walk(1_500), route: far }
+    await open([long])
+    expect(shows(/^콩의 영역이 생겼어요\. 약 15\d0 m부터 시작해요\.$/)).toBe(true)
+    cleanup()
+    await open([walk(505, 23), long])
+    expect(shows(/^오늘 콩의 영역이 약 15\d0 m 넓어졌어요\.$/)).toBe(true)
+  })
+
   it('says nothing about less than 50 m of new territory', async () => {
     await open([walk(505, 23), walk(505)])
     expect(shows(/영역/)).toBe(false)

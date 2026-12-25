@@ -1,4 +1,5 @@
 import { distanceMeters, EARTH_RADIUS_METERS, toRadians, type Coordinates } from './distance.ts'
+import { longitudeNear } from './longitude.ts'
 import type { TrackPoint } from './trackPoint.ts'
 import type { Walk } from './walk.ts'
 import { WALK_CONFIG } from './walkConfig.ts'
@@ -28,11 +29,6 @@ function rowOf(latitude: number): number {
 function columnsIn(row: number): number {
   const rowScale = Math.cos(toRadians((row + 0.5) * ROW_DEGREES))
   return Math.max(1, Math.round((360 * rowScale) / ROW_DEGREES))
-}
-
-/** The same meridian as `longitude`, written so that the short way from `reference` is direct. */
-function longitudeNear(reference: number, longitude: number): number {
-  return longitude - 360 * Math.round((longitude - reference) / 360)
 }
 
 /** Adds every cell the straight line passes through, both ends included. */

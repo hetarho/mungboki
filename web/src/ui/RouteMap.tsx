@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css'
 import { useEffect } from 'react'
 import { CircleMarker, MapContainer, Polyline, TileLayer, useMap } from 'react-leaflet'
+import { unwrapRoute } from '../domain/walk/longitude.ts'
 import type { TrackPoint } from '../domain/walk/trackPoint.ts'
 import { WALK_CONFIG } from '../domain/walk/walkConfig.ts'
 import styles from './RouteMap.module.css'
@@ -36,7 +37,9 @@ export function RouteMap({ route, otherRoutes = [], position }: RouteMapProps) {
   const focus = position ?? route.at(-1)
   // A plain tinted block until there is a place to show.
   if (!focus) return <div className={styles.map} />
-  const lines = [route, ...otherRoutes].map((line) => line.map(toLatLng))
+  const lines = [route, ...otherRoutes].map((line) =>
+    unwrapRoute(line, focus.longitude).map(toLatLng),
+  )
   const view =
     position === undefined
       ? {

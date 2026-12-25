@@ -7,7 +7,7 @@ import type { TerritoryGain } from '../../domain/walk/territory.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { formatApproxLength, formatDate, formatDuration, formatKm } from '../../ui/format.ts'
+import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Screen } from '../../ui/Screen.tsx'
 import { Stats } from '../../ui/Stats.tsx'
@@ -70,10 +70,9 @@ export function WalkResultScreen({
   }
 
   function territoryLine({ meters, isStart }: TerritoryGain) {
-    const length = formatApproxLength(meters)
     return isStart
-      ? `${dogName}의 영역이 생겼어요. ${length}부터 시작해요.`
-      : `${dayName} ${dogName}의 영역이 ${length} 넓어졌어요.`
+      ? `${dogName}의 영역이 생겼어요. 약 ${meters} m부터 시작해요.`
+      : `${dayName} ${dogName}의 영역이 약 ${meters} m 넓어졌어요.`
   }
 
   return (
