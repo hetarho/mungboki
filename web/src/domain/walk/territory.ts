@@ -18,15 +18,21 @@ export type TerritoryGain = { meters: number; isStart: boolean }
 const METERS_PER_LATITUDE_DEGREE = toRadians(1) * EARTH_RADIUS_METERS
 const ROW_DEGREES = WALK_CONFIG.territoryCellMeters / METERS_PER_LATITUDE_DEGREE
 
-// Cells lie in rows counted from the equator. Every row counts its columns from the prime
-// meridian, scaled by the latitude of the row's middle, so a place has one cell on every walk.
+// Cells lie in rows counted from the equator. Every row is divided into a whole number of columns
+// around the earth, as wide as the latitude of the row's middle allows. So a place has one cell
+// on every walk, and the columns close at the 180th meridian.
 function rowOf(latitude: number): number {
   return Math.floor(latitude / ROW_DEGREES)
 }
 
-function columnOf(longitude: number, row: number): number {
+function columnsIn(row: number): number {
   const rowScale = Math.cos(toRadians((row + 0.5) * ROW_DEGREES))
-  return Math.floor((longitude * rowScale) / ROW_DEGREES)
+  return Math.max(1, Math.round((360 * rowScale) / ROW_DEGREES))
+}
+
+/** The same meridian as `longitude`, written so that the short way from `reference` is direct. */
+function longitudeNear(reference: number, longitude: number): number {
+  return longitude - 360 * Math.round((longitude - reference) / 360)
 }
 
 /** Adds every cell the straight line passes through, both ends included. */
@@ -34,17 +40,21 @@ function addLine(cells: Set<string>, from: Coordinates, to: Coordinates): void {
   const [south, north] = from.latitude <= to.latitude ? [from, to] : [to, from]
   const firstRow = rowOf(south.latitude)
   const lastRow = rowOf(north.latitude)
+  const northLongitude = longitudeNear(south.longitude, north.longitude)
   const longitudeAtEdge = (row: number) =>
     south.longitude +
-    ((north.longitude - south.longitude) * (row * ROW_DEGREES - south.latitude)) /
+    ((northLongitude - south.longitude) * (row * ROW_DEGREES - south.latitude)) /
       (north.latitude - south.latitude)
 
   for (let row = firstRow; row <= lastRow; row++) {
-    const enters = columnOf(row === firstRow ? south.longitude : longitudeAtEdge(row), row)
-    const leaves = columnOf(row === lastRow ? north.longitude : longitudeAtEdge(row + 1), row)
+    const columns = columnsIn(row)
+    const columnAt = (longitude: number) => Math.floor((longitude / 360) * columns)
+    const enters = columnAt(row === firstRow ? south.longitude : longitudeAtEdge(row))
+    const leaves = columnAt(row === lastRow ? northLongitude : longitudeAtEdge(row + 1))
     const lastColumn = Math.max(enters, leaves)
     for (let column = Math.min(enters, leaves); column <= lastColumn; column++) {
-      cells.add(`${row}:${column}`)
+      // Columns west of the prime meridian or past the 180th wrap into the range from 0.
+      cells.add(`${row}:${((column % columns) + columns) % columns}`)
     }
   }
 }

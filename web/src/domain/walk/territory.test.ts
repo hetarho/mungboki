@@ -9,10 +9,12 @@ const ROW_MIDDLE_LATITUDE = (167_100.5 * 25) / METERS_PER_DEGREE
 
 function at(northMeters: number, eastMeters = 0): TrackPoint {
   const eastScale = METERS_PER_DEGREE * Math.cos(toRadians(ROW_MIDDLE_LATITUDE))
+  const columns = Math.round((360 * eastScale) / 25)
   return {
     latitude: ROW_MIDDLE_LATITUDE + northMeters / METERS_PER_DEGREE,
     // The middle of a cell in the starting row.
-    longitude: ((Math.floor((126.978 * eastScale) / 25) + 0.5) * 25 + eastMeters) / eastScale,
+    longitude:
+      ((Math.floor((126.978 / 360) * columns) + 0.5) * 360) / columns + eastMeters / eastScale,
     accuracyMeters: 5,
     timestamp: 0,
   }
@@ -57,6 +59,22 @@ describe('territory cells (WALK-14)', () => {
     const line = [at(0), at(40, 40)]
     const between = Array.from({ length: 41 }, (_, meters) => [at(meters, meters)])
     expect(cellsOf([line])).toEqual(cellsOf(between))
+  })
+
+  it.each([0, 52, -17])('takes the short way across the 180th meridian at latitude %d', (latitude) => {
+    const on = (longitude: number, north = 0): TrackPoint => ({
+      ...at(0),
+      latitude: latitude + north,
+      longitude,
+    })
+    const crossing = [on(179.9998), on(-179.9998, 0.0001)]
+    const cells = cellsOf([crossing])
+    expect(cells.size).toBeGreaterThanOrEqual(2)
+    expect(cells.size).toBeLessThanOrEqual(4)
+    for (const point of crossing) expect(cells).toContain([...cellsOf([[point]])][0])
+    expect(newCellsOf(crossing, [crossing])).toHaveLength(0)
+    expect(newCellsOf(crossing.toReversed(), [crossing])).toHaveLength(0)
+    expect(cellsOf([[on(180)]])).toEqual(cellsOf([[on(-180)]]))
   })
 })
 
