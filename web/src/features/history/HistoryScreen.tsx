@@ -1,3 +1,4 @@
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { DogRepository } from '../../domain/dog.ts'
 import { withName } from '../../domain/motivation/greetings.ts'
@@ -50,10 +51,15 @@ export function HistoryScreen({ walks, dog, walkHref, onStartWalk }: HistoryScre
             <li key={walk.id}>
               <Link className={styles.link} to={walkHref(walk.id)}>
                 <Card>
-                  <span className={styles.date}>{formatDate(walk.startedAt)}</span>
-                  <span className={styles.numbers}>
-                    <strong>{formatKm(walk.distanceMeters)} km</strong>
-                    <span>{formatDuration(walk.durationMs)}</span>
+                  <span className={styles.row}>
+                    <span className={styles.summary}>
+                      <span className={styles.date}>{formatDate(walk.startedAt)}</span>
+                      <span className={styles.numbers}>
+                        <strong>{formatKm(walk.distanceMeters)} km</strong>
+                        <span>{formatDuration(walk.durationMs)}</span>
+                      </span>
+                    </span>
+                    <ChevronRight className={styles.chevron} aria-hidden />
                   </span>
                 </Card>
               </Link>

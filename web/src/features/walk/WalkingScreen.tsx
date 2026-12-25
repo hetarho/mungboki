@@ -67,9 +67,9 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
       return (
         <>
           <Card>위치를 확인하고 있어요…</Card>
-          <button type="button" className={styles.secondary} onClick={walk.cancelRequest}>
+          <Button variant="secondary" onClick={walk.cancelRequest}>
             취소
-          </button>
+          </Button>
         </>
       )
     }
@@ -87,13 +87,9 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
           {finishProblem}
           <div className={styles.actions}>
             <Button onClick={() => walk.continueSaved(activeWalk)}>이어서 걷기</Button>
-            <button
-              type="button"
-              className={styles.secondary}
-              onClick={() => walk.finishSaved(activeWalk)}
-            >
+            <Button variant="secondary" onClick={() => walk.finishSaved(activeWalk)}>
               여기까지 저장하기
-            </button>
+            </Button>
           </div>
         </>
       )
@@ -104,9 +100,9 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
         <Card>산책한 거리와 길을 기록하려고 위치를 사용해요.</Card>
         <div className={styles.actions}>
           <Button onClick={walk.start}>산책 시작</Button>
-          <button type="button" className={styles.secondary} onClick={onLeave}>
+          <Button variant="secondary" onClick={onLeave}>
             홈으로
-          </button>
+          </Button>
         </div>
       </>
     )

@@ -1,0 +1,1199 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T05:55:01.138Z",
+  "sourceCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+  "group": {
+    "id": "yammy-muxtlg4p-3",
+    "branch": "yammy/muxtlg4p/3",
+    "status": "active",
+    "createdAt": "2026-12-25T05:48:45.361Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T013"
+    ],
+    "runner": {
+      "id": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T05:48:48.750Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "group": "yammy-muxtlg4p-3",
+      "taskId": "T013",
+      "tasks": [
+        "T013"
+      ],
+      "lane": null,
+      "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/worker-1",
+      "contributors": [
+        "30a84e5f-5c81-45fd-a78c-8df22f636246/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T05:48:48.795Z",
+      "startCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+      "verifiedCommit": "e841f22cac23962dd95392826f765257b20e4ed3",
+      "submittedBase": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+      "submissionId": "c9ba2126-d351-48ef-bb23-d88c8cd69971",
+      "submittedAt": "2026-12-25T05:54:09.382Z",
+      "risk": null,
+      "dispatch": {
+        "id": "5265d62e-d67f-4da5-a18e-2028c31bf92a",
+        "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T05:54:09.588Z",
+        "finishedAt": "2026-12-25T05:55:00.947Z",
+        "error": null,
+        "summary": "T013 commit e841f22 adds shared touch and focus states, secondary buttons, and history chevrons. Disabling animated map zoom addresses the prior rapid-zoom finding; the worker reports a focused Leaflet check, though real-browser behavior remains unverified. Worker evidence also reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "fd02c1cf-264d-4753-a4f9-b9ab84fc4182",
+        "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T013 commit e841f22 adds shared touch and focus states, secondary buttons, and history chevrons. Disabling animated map zoom addresses the prior rapid-zoom finding; the worker reports a focused Leaflet check, though real-browser behavior remains unverified. Worker evidence also reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "e841f22cac23962dd95392826f765257b20e4ed3",
+        "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+        "submissionId": "c9ba2126-d351-48ef-bb23-d88c8cd69971",
+        "createdAt": "2026-12-25T05:54:09.489Z",
+        "finishedAt": "2026-12-25T05:55:00.942Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "ad04690e-688e-4f30-90c0-e91cffb8580b",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T013 commit 6c642f3e adds shared touch states and the secondary button, but the map’s existing transitions do not meet the reduced-motion acceptance criterion. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T013 — web/src/ui/tokens.css:26",
+              "message": "When a user zooms a route map with reduced motion enabled, Leaflet’s imported stylesheet still applies its 250 ms zoom transition. It does not use --transition-duration, so the new media rule neither disables it nor limits it to 200 ms. Update the map’s animation handling to satisfy the duration and reduced-motion requirements, and verify map zoom behavior."
+            }
+          ],
+          "commit": "6c642f3e038bc1a989970a65e9b4900a8a64cec1",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "043ecdd5-b5da-4751-bc24-91ed1d4db2f2",
+          "createdAt": "2026-12-25T05:50:36.201Z",
+          "finishedAt": "2026-12-25T05:51:17.022Z",
+          "invalidatedAt": "2026-12-25T05:51:17.050Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "af25d5c7-bffe-4bb7-bd84-776d4b6772a0",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T013 commit f213fbb adds the shared touch states and addresses the original map transition finding, but shortening Leaflet’s zoom transition introduces a rapid-zoom regression. Worker evidence reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T013 — web/src/ui/RouteMap.module.css:11",
+              "message": "With normal motion enabled, start a second map zoom after the first 160 ms transition ends but before Leaflet’s 250 ms fallback timer fires. The first zoom’s uncancelled timer then ends the second zoom early, causing it to snap. Coordinate zoom timing with Leaflet’s completion handling, or disable its animated zoom, and verify rapid consecutive zooms as well as reduced-motion behavior."
+            }
+          ],
+          "commit": "f213fbb03896825228330f0a456b9dbe37e4d1e6",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "e4e39c24-263b-4c0f-ba4f-f4dbad812668",
+          "createdAt": "2026-12-25T05:52:20.407Z",
+          "finishedAt": "2026-12-25T05:52:57.460Z",
+          "invalidatedAt": "2026-12-25T05:52:57.490Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T013",
+          "commit": "e841f22cac23962dd95392826f765257b20e4ed3",
+          "at": "2026-12-25T05:54:09.377Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T05:54:06.304Z",
+              "finishedAt": "2026-12-25T05:54:09.312Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T05:54:06.304Z",
+          "finishedAt": "2026-12-25T05:54:09.312Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 101,
+      "at": "2026-12-25T05:48:45.376Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-3",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-muxtlg4p-3",
+        "branch": "yammy/muxtlg4p/3",
+        "status": "preparing",
+        "createdAt": "2026-12-25T05:48:45.361Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T013"
+        ]
+      }
+    },
+    {
+      "sequence": 102,
+      "at": "2026-12-25T05:48:45.402Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-3",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 103,
+      "at": "2026-12-25T05:48:48.754Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:48:48.750Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 104,
+      "at": "2026-12-25T05:48:48.795Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+        "group": "yammy-muxtlg4p-3",
+        "taskId": "T013",
+        "tasks": [
+          "T013"
+        ],
+        "lane": null,
+        "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/worker-1",
+        "contributors": [
+          "30a84e5f-5c81-45fd-a78c-8df22f636246/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T05:48:48.795Z",
+        "startCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc"
+      }
+    },
+    {
+      "sequence": 105,
+      "at": "2026-12-25T05:48:52.322Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 106,
+      "at": "2026-12-25T05:48:52.566Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "9fbc98bc-cf9a-49c4-80fd-823dff581b2e",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:48:52.566Z"
+        }
+      }
+    },
+    {
+      "sequence": 107,
+      "at": "2026-12-25T05:48:52.576Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "9fbc98bc-cf9a-49c4-80fd-823dff581b2e",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T05:48:52.566Z"
+        }
+      }
+    },
+    {
+      "sequence": 108,
+      "at": "2026-12-25T05:50:32.414Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 109,
+      "at": "2026-12-25T05:50:32.526Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 110,
+      "at": "2026-12-25T05:50:32.541Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 111,
+      "at": "2026-12-25T05:50:36.101Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "6c642f3e038bc1a989970a65e9b4900a8a64cec1",
+        "submittedBase": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+        "submissionId": "043ecdd5-b5da-4751-bc24-91ed1d4db2f2",
+        "submittedAt": "2026-12-25T05:50:36.101Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T013",
+            "commit": "6c642f3e038bc1a989970a65e9b4900a8a64cec1",
+            "at": "2026-12-25T05:50:36.096Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T05:50:32.601Z",
+                "finishedAt": "2026-12-25T05:50:36.025Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T05:50:32.601Z",
+            "finishedAt": "2026-12-25T05:50:36.025Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 112,
+      "at": "2026-12-25T05:50:36.105Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "9fbc98bc-cf9a-49c4-80fd-823dff581b2e",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:48:52.566Z",
+          "finishedAt": "2026-12-25T05:50:36.105Z",
+          "error": null,
+          "summary": "T013 구현을 마쳤습니다.\n\n변경 내용:\n- `ui/Button`에 `variant`(`primary` 기본, `secondary`)를 추가했습니다. 보조 버튼은 흰 배경에 강조색 테두리를 두른 알약 모양이고 전체 폭을 쓰지 않습니다. `.secondary`를 쓰던 다섯 곳을 모두 이 버튼으로 바꾸고 기존 클래스는 지웠습니다.\n- 버튼, 링크(탭, 기록 행 포함), 사진 선택의 눌림 상태와 강조색 `:focus-visible` 테두리를 `index.css` 한곳에 두었습니다.\n- 전환 시간은 `--transition-duration`(160ms) 하나로 정하고, `prefers-reduced-motion: reduce`에서는 0초가 됩니다.\n- 기록 행에 lucide 화살표를 넣었습니다. 링크 주소와 접근성 이름은 그대로입니다.\n\n검증: `vibe check --tier task`에서 lint, `tsc -b`, 관련 Vitest 9개 파일 57개 테스트가 통과했고 테스트는 고치지 않았습니다. spec lint는 정상이며, 이번 작업과 무관한 cfg level 경고 1건만 있습니다.\n\n남은 것:\n- 빌드, 전체 테스트, 서버 문법 검사는 돌리지 않았고 공동 최종 관문에 맡깁니다. 리뷰 노트가 요구한 CSS 번들 크기 전후 비교도 빌드가 필요해 재지 않았습니다.\n- 화면으로는 확인하지 않았습니다. 모양과 iOS Safari의 눌림 표시는 휴대폰에서 봐야 합니다.\n- 공통 규칙은 Leaflet 지도의 링크와 포커스 테두리에도 적용됩니다."
+        }
+      }
+    },
+    {
+      "sequence": 113,
+      "at": "2026-12-25T05:50:36.201Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ad04690e-688e-4f30-90c0-e91cffb8580b",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "reviewing",
+          "commit": "6c642f3e038bc1a989970a65e9b4900a8a64cec1",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "043ecdd5-b5da-4751-bc24-91ed1d4db2f2",
+          "createdAt": "2026-12-25T05:50:36.201Z"
+        }
+      }
+    },
+    {
+      "sequence": 114,
+      "at": "2026-12-25T05:50:36.297Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0c41c7a8-2c47-4d12-806b-9f548791b664",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:50:36.297Z"
+        }
+      }
+    },
+    {
+      "sequence": 115,
+      "at": "2026-12-25T05:50:36.307Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0c41c7a8-2c47-4d12-806b-9f548791b664",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T05:50:36.297Z"
+        }
+      }
+    },
+    {
+      "sequence": 116,
+      "at": "2026-12-25T05:51:17.022Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T013 commit 6c642f3e adds shared touch states and the secondary button, but the map’s existing transitions do not meet the reduced-motion acceptance criterion. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; the final gate remains with the coordinator host.",
+        "review": {
+          "id": "ad04690e-688e-4f30-90c0-e91cffb8580b",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T013 commit 6c642f3e adds shared touch states and the secondary button, but the map’s existing transitions do not meet the reduced-motion acceptance criterion. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T013 — web/src/ui/tokens.css:26",
+              "message": "When a user zooms a route map with reduced motion enabled, Leaflet’s imported stylesheet still applies its 250 ms zoom transition. It does not use --transition-duration, so the new media rule neither disables it nor limits it to 200 ms. Update the map’s animation handling to satisfy the duration and reduced-motion requirements, and verify map zoom behavior."
+            }
+          ],
+          "commit": "6c642f3e038bc1a989970a65e9b4900a8a64cec1",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "043ecdd5-b5da-4751-bc24-91ed1d4db2f2",
+          "createdAt": "2026-12-25T05:50:36.201Z",
+          "finishedAt": "2026-12-25T05:51:17.022Z"
+        }
+      }
+    },
+    {
+      "sequence": 117,
+      "at": "2026-12-25T05:51:17.027Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "0c41c7a8-2c47-4d12-806b-9f548791b664",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:50:36.297Z",
+          "finishedAt": "2026-12-25T05:51:17.027Z",
+          "error": null,
+          "summary": "T013 commit 6c642f3e adds shared touch states and the secondary button, but the map’s existing transitions do not meet the reduced-motion acceptance criterion. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; the final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 118,
+      "at": "2026-12-25T05:51:17.050Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "ad04690e-688e-4f30-90c0-e91cffb8580b",
+            "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T013 commit 6c642f3e adds shared touch states and the secondary button, but the map’s existing transitions do not meet the reduced-motion acceptance criterion. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T013 — web/src/ui/tokens.css:26",
+                "message": "When a user zooms a route map with reduced motion enabled, Leaflet’s imported stylesheet still applies its 250 ms zoom transition. It does not use --transition-duration, so the new media rule neither disables it nor limits it to 200 ms. Update the map’s animation handling to satisfy the duration and reduced-motion requirements, and verify map zoom behavior."
+              }
+            ],
+            "commit": "6c642f3e038bc1a989970a65e9b4900a8a64cec1",
+            "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+            "submissionId": "043ecdd5-b5da-4751-bc24-91ed1d4db2f2",
+            "createdAt": "2026-12-25T05:50:36.201Z",
+            "finishedAt": "2026-12-25T05:51:17.022Z",
+            "invalidatedAt": "2026-12-25T05:51:17.050Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 119,
+      "at": "2026-12-25T05:51:17.133Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d5eedb92-5032-4909-ae91-9ee8931435ab",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:51:17.133Z"
+        }
+      }
+    },
+    {
+      "sequence": 120,
+      "at": "2026-12-25T05:51:17.141Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d5eedb92-5032-4909-ae91-9ee8931435ab",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T05:51:17.133Z"
+        }
+      }
+    },
+    {
+      "sequence": 121,
+      "at": "2026-12-25T05:52:17.016Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 122,
+      "at": "2026-12-25T05:52:17.117Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 123,
+      "at": "2026-12-25T05:52:17.129Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 124,
+      "at": "2026-12-25T05:52:20.303Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "e4e39c24-263b-4c0f-ba4f-f4dbad812668",
+        "submittedAt": "2026-12-25T05:52:20.303Z",
+        "steps": [
+          {
+            "taskId": "T013",
+            "commit": "f213fbb03896825228330f0a456b9dbe37e4d1e6",
+            "at": "2026-12-25T05:52:20.296Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T05:52:17.180Z",
+                "finishedAt": "2026-12-25T05:52:20.228Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T05:52:17.180Z",
+            "finishedAt": "2026-12-25T05:52:20.228Z"
+          }
+        ],
+        "verifiedCommit": "f213fbb03896825228330f0a456b9dbe37e4d1e6"
+      }
+    },
+    {
+      "sequence": 125,
+      "at": "2026-12-25T05:52:20.306Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d5eedb92-5032-4909-ae91-9ee8931435ab",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:51:17.133Z",
+          "finishedAt": "2026-12-25T05:52:20.306Z",
+          "error": null,
+          "summary": "T013 리뷰의 P2 지적(지도 확대·축소 전환)을 고쳤습니다.\n\n원인: Leaflet 스타일시트에 확대·축소 전환이 250ms로 고정돼 있어 `--transition-duration`을 따르지 않았습니다.\n\n수정: `web/src/ui/RouteMap.module.css`에 규칙 하나를 추가해 지도 확대·축소도 공통 전환 시간을 쓰게 했습니다. 평소에는 160ms이고, `prefers-reduced-motion: reduce`에서는 0초입니다.\n\n검증:\n- `vibe check --tier task`에서 lint, `tsc -b`, 관련 Vitest 9개 파일 57개 테스트가 통과했습니다. 이 테스트들은 `RouteMap`을 mock으로 대체하므로 지도 확대·축소는 확인하지 못합니다.\n- 그래서 커밋하지 않는 임시 jsdom 스크립트로 실제 Leaflet을 따로 돌렸습니다. 계산된 전환 시간은 0.16초와 0초였고, 두 경우 모두 확대 후 축소가 올바른 단계에서 끝났습니다. 160ms 쪽은 전환 종료 이벤트를 흉내 낸 결과입니다.\n\n남은 것:\n- 실제 브라우저에서는 지도 확대·축소를 보지 않았습니다.\n- 동작 줄이기에서는 지도가 바로 바뀌지만, Leaflet은 자체 250ms 타이머가 끝나야 다음 확대·축소를 받습니다.\n- Leaflet이 스크립트로 처리하는 지도 이동, 끌기 관성, 타일 페이드는 CSS 전환이 아니어서 바꾸지 않았습니다. 동작 줄이기에서도 그대로 움직입니다.\n- 빌드, 전체 테스트, 서버 문법 검사는 이 세션에서 돌리지 않았고 공동 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 126,
+      "at": "2026-12-25T05:52:20.407Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "af25d5c7-bffe-4bb7-bd84-776d4b6772a0",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "reviewing",
+          "commit": "f213fbb03896825228330f0a456b9dbe37e4d1e6",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "e4e39c24-263b-4c0f-ba4f-f4dbad812668",
+          "createdAt": "2026-12-25T05:52:20.407Z"
+        }
+      }
+    },
+    {
+      "sequence": 127,
+      "at": "2026-12-25T05:52:20.509Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "6f48a9ec-08f3-4f34-9963-814bd896110f",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:52:20.509Z"
+        }
+      }
+    },
+    {
+      "sequence": 128,
+      "at": "2026-12-25T05:52:20.515Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "6f48a9ec-08f3-4f34-9963-814bd896110f",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T05:52:20.509Z"
+        }
+      }
+    },
+    {
+      "sequence": 129,
+      "at": "2026-12-25T05:52:57.460Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T013 commit f213fbb adds the shared touch states and addresses the original map transition finding, but shortening Leaflet’s zoom transition introduces a rapid-zoom regression. Worker evidence reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate.",
+        "review": {
+          "id": "af25d5c7-bffe-4bb7-bd84-776d4b6772a0",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T013 commit f213fbb adds the shared touch states and addresses the original map transition finding, but shortening Leaflet’s zoom transition introduces a rapid-zoom regression. Worker evidence reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T013 — web/src/ui/RouteMap.module.css:11",
+              "message": "With normal motion enabled, start a second map zoom after the first 160 ms transition ends but before Leaflet’s 250 ms fallback timer fires. The first zoom’s uncancelled timer then ends the second zoom early, causing it to snap. Coordinate zoom timing with Leaflet’s completion handling, or disable its animated zoom, and verify rapid consecutive zooms as well as reduced-motion behavior."
+            }
+          ],
+          "commit": "f213fbb03896825228330f0a456b9dbe37e4d1e6",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "e4e39c24-263b-4c0f-ba4f-f4dbad812668",
+          "createdAt": "2026-12-25T05:52:20.407Z",
+          "finishedAt": "2026-12-25T05:52:57.460Z"
+        }
+      }
+    },
+    {
+      "sequence": 130,
+      "at": "2026-12-25T05:52:57.464Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "6f48a9ec-08f3-4f34-9963-814bd896110f",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:52:20.509Z",
+          "finishedAt": "2026-12-25T05:52:57.464Z",
+          "error": null,
+          "summary": "T013 commit f213fbb adds the shared touch states and addresses the original map transition finding, but shortening Leaflet’s zoom transition introduces a rapid-zoom regression. Worker evidence reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 131,
+      "at": "2026-12-25T05:52:57.490Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "ad04690e-688e-4f30-90c0-e91cffb8580b",
+            "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T013 commit 6c642f3e adds shared touch states and the secondary button, but the map’s existing transitions do not meet the reduced-motion acceptance criterion. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T013 — web/src/ui/tokens.css:26",
+                "message": "When a user zooms a route map with reduced motion enabled, Leaflet’s imported stylesheet still applies its 250 ms zoom transition. It does not use --transition-duration, so the new media rule neither disables it nor limits it to 200 ms. Update the map’s animation handling to satisfy the duration and reduced-motion requirements, and verify map zoom behavior."
+              }
+            ],
+            "commit": "6c642f3e038bc1a989970a65e9b4900a8a64cec1",
+            "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+            "submissionId": "043ecdd5-b5da-4751-bc24-91ed1d4db2f2",
+            "createdAt": "2026-12-25T05:50:36.201Z",
+            "finishedAt": "2026-12-25T05:51:17.022Z",
+            "invalidatedAt": "2026-12-25T05:51:17.050Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "af25d5c7-bffe-4bb7-bd84-776d4b6772a0",
+            "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T013 commit f213fbb adds the shared touch states and addresses the original map transition finding, but shortening Leaflet’s zoom transition introduces a rapid-zoom regression. Worker evidence reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T013 — web/src/ui/RouteMap.module.css:11",
+                "message": "With normal motion enabled, start a second map zoom after the first 160 ms transition ends but before Leaflet’s 250 ms fallback timer fires. The first zoom’s uncancelled timer then ends the second zoom early, causing it to snap. Coordinate zoom timing with Leaflet’s completion handling, or disable its animated zoom, and verify rapid consecutive zooms as well as reduced-motion behavior."
+              }
+            ],
+            "commit": "f213fbb03896825228330f0a456b9dbe37e4d1e6",
+            "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+            "submissionId": "e4e39c24-263b-4c0f-ba4f-f4dbad812668",
+            "createdAt": "2026-12-25T05:52:20.407Z",
+            "finishedAt": "2026-12-25T05:52:57.460Z",
+            "invalidatedAt": "2026-12-25T05:52:57.490Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 132,
+      "at": "2026-12-25T05:52:57.577Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "3450ff7e-573a-4c4a-9421-dc652ac552a9",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:52:57.577Z"
+        }
+      }
+    },
+    {
+      "sequence": 133,
+      "at": "2026-12-25T05:52:57.585Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "3450ff7e-573a-4c4a-9421-dc652ac552a9",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T05:52:57.577Z"
+        }
+      }
+    },
+    {
+      "sequence": 134,
+      "at": "2026-12-25T05:54:06.119Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 135,
+      "at": "2026-12-25T05:54:06.233Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 136,
+      "at": "2026-12-25T05:54:06.246Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 137,
+      "at": "2026-12-25T05:54:09.382Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "c9ba2126-d351-48ef-bb23-d88c8cd69971",
+        "submittedAt": "2026-12-25T05:54:09.382Z",
+        "steps": [
+          {
+            "taskId": "T013",
+            "commit": "e841f22cac23962dd95392826f765257b20e4ed3",
+            "at": "2026-12-25T05:54:09.377Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T05:54:06.304Z",
+                "finishedAt": "2026-12-25T05:54:09.312Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T05:54:06.304Z",
+            "finishedAt": "2026-12-25T05:54:09.312Z"
+          }
+        ],
+        "verifiedCommit": "e841f22cac23962dd95392826f765257b20e4ed3"
+      }
+    },
+    {
+      "sequence": 138,
+      "at": "2026-12-25T05:54:09.386Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "3450ff7e-573a-4c4a-9421-dc652ac552a9",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:52:57.577Z",
+          "finishedAt": "2026-12-25T05:54:09.386Z",
+          "error": null,
+          "summary": "T013 리뷰의 P2 지적(지도를 연달아 확대할 때 두 번째 확대가 끊기는 문제)을 고쳤습니다.\n\n원인: 전환을 160ms로 줄여도 Leaflet의 250ms 예비 타이머는 취소되지 않아, 남은 타이머가 다음 확대를 일찍 끝냈습니다.\n\n수정: `web/src/ui/RouteMap.tsx`에서 Leaflet의 확대·축소 애니메이션을 껐습니다(`zoomAnimation={false}`). 이제 지도는 한 번에 확대·축소되고 이 타이머도 생기지 않습니다. 지난번에 `RouteMap.module.css`에 넣은 전환 시간 규칙은 지웠습니다.\n\n검증:\n- `vibe check --tier task`에서 lint, `tsc -b`, 관련 Vitest 9개 파일 57개 테스트가 통과했습니다. 이 테스트들은 `RouteMap`을 mock으로 대체합니다.\n- 지도는 임시 jsdom 테스트(삭제함)로 실제 `RouteMap`과 Leaflet을 돌려 확인했습니다.\n  - 수정 전: 두 번째 확대가 84ms 만에 끊겨 지적된 문제가 재현됐습니다.\n  - 수정 후: 연속 확대가 각각 3ms 안에 끝나고, 연달아 누른 확대·축소와 흉내 낸 두 손가락 확대도 올바른 단계에서 끝났습니다.\n  - 동작 줄이기: Leaflet의 전환 클래스가 한 번도 붙지 않아 따로 끌 확대·축소 전환이 없습니다.\n\n남은 것:\n- 버튼, 두 번 탭, 두 손가락 확대를 마칠 때의 부드러운 움직임은 동작 줄이기 설정과 관계없이 모두에게서 사라집니다.\n- Leaflet이 스크립트로 처리하는 지도 이동, 끌기 관성, 타일 페이드는 바꾸지 않았고 동작 줄이기에서도 그대로 움직입니다.\n- 실제 브라우저에서는 확인하지 않았습니다.\n- 빌드, 전체 테스트, 서버 문법 검사는 이 세션에서 돌리지 않았고 공동 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 139,
+      "at": "2026-12-25T05:54:09.489Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "fd02c1cf-264d-4753-a4f9-b9ab84fc4182",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "reviewing",
+          "commit": "e841f22cac23962dd95392826f765257b20e4ed3",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "c9ba2126-d351-48ef-bb23-d88c8cd69971",
+          "createdAt": "2026-12-25T05:54:09.489Z"
+        }
+      }
+    },
+    {
+      "sequence": 140,
+      "at": "2026-12-25T05:54:09.588Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5265d62e-d67f-4da5-a18e-2028c31bf92a",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:54:09.588Z"
+        }
+      }
+    },
+    {
+      "sequence": 141,
+      "at": "2026-12-25T05:54:09.594Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5265d62e-d67f-4da5-a18e-2028c31bf92a",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T05:54:09.588Z"
+        }
+      }
+    },
+    {
+      "sequence": 142,
+      "at": "2026-12-25T05:55:00.942Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "fd02c1cf-264d-4753-a4f9-b9ab84fc4182",
+          "owner": "30a84e5f-5c81-45fd-a78c-8df22f636246/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T013 commit e841f22 adds shared touch and focus states, secondary buttons, and history chevrons. Disabling animated map zoom addresses the prior rapid-zoom finding; the worker reports a focused Leaflet check, though real-browser behavior remains unverified. Worker evidence also reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "e841f22cac23962dd95392826f765257b20e4ed3",
+          "baseCommit": "0a63ce83f206fb20cf5c2b661cbf6a43b74374cc",
+          "submissionId": "c9ba2126-d351-48ef-bb23-d88c8cd69971",
+          "createdAt": "2026-12-25T05:54:09.489Z",
+          "finishedAt": "2026-12-25T05:55:00.942Z"
+        }
+      }
+    },
+    {
+      "sequence": 143,
+      "at": "2026-12-25T05:55:00.947Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "5265d62e-d67f-4da5-a18e-2028c31bf92a",
+          "runner": "30a84e5f-5c81-45fd-a78c-8df22f636246",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:54:09.588Z",
+          "finishedAt": "2026-12-25T05:55:00.947Z",
+          "error": null,
+          "summary": "T013 commit e841f22 adds shared touch and focus states, secondary buttons, and history chevrons. Disabling animated map zoom addresses the prior rapid-zoom finding; the worker reports a focused Leaflet check, though real-browser behavior remains unverified. Worker evidence also reports lint, build, 161 tests, and the server syntax check passed. The coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 144,
+      "at": "2026-12-25T05:55:00.974Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "7aa05144-7d20-4555-81b2-57c94ac44f16",
+      "taskId": "T013",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

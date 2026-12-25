@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
+import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import styles from './WalkingScreen.module.css'
 
@@ -28,9 +29,11 @@ export function ScreenOffNotice({ repository }: { repository: ScreenNoticeReposi
       <p className={styles.line}>
         화면이 꺼지거나 앱을 벗어나면 기록이 멈춰요. 산책하는 동안에는 화면을 켜 두세요.
       </p>
-      <button type="button" className={styles.secondary} onClick={acknowledge}>
-        알겠어요
-      </button>
+      <div className={styles.noticeAction}>
+        <Button variant="secondary" onClick={acknowledge}>
+          알겠어요
+        </Button>
+      </div>
     </Card>
   )
 }

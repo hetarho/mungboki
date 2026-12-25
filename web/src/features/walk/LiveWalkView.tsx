@@ -63,9 +63,9 @@ export function LiveWalkView({
         <Button onClick={isPaused ? onResume : onPause}>
           {isPaused ? '이어서 걷기' : '일시정지'}
         </Button>
-        <button type="button" className={styles.secondary} onClick={onFinish}>
+        <Button variant="secondary" onClick={onFinish}>
           산책 끝내기
-        </button>
+        </Button>
       </div>
     </>
   )
