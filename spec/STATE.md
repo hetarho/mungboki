@@ -27,7 +27,7 @@ gusta-registered: true
 | VISION | 2 | 2 | - | 0 |
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 3 | 3 | - | 0 |
-| WALK | 2 | 2 | - | 1 |
+| WALK | 3 | 3 | - | 1 |
 | DOG | 2 | 2 | - | 0 |
 | MOTIVE | 2 | 2 | - | 0 |
 | AUTH | 1 | 1 | - | 1 |
@@ -41,7 +41,7 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | todo |
-| T035 | Fix review findings of T033 | ARCH | - | todo |
+| T035 | Fix review findings of T033 | ARCH | - | doing@261225.lgn7mb2k |
 
 ## next
 - gusta-implement-task T035
