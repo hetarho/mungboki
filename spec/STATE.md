@@ -29,17 +29,19 @@ gusta-registered: true
 | DESIGN | 1 | 1 | - | 0 |
 | WALK | 2 | 2 | - | 1 |
 | DOG | 1 | 1 | - | 0 |
-| MOTIVE | 2 | 2 | - | 0 |
+| MOTIVE | 3 | 3 | - | 0 |
 
 ## review
 | id | st |
 |---|---|
 | yammy-paw-steps | ready@261225 |
+| yammy-paw-steps-duel | ready@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
+| T028 | 멍보 side by side with the owner's estimated steps | MOTIVE | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

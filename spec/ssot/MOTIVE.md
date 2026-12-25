@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2]
 ---
 # MOTIVE Motivation
-> r2 | What makes the owner want to walk the dog: goal progress, stamps, streak, greetings, paw steps.
+> r3 | What makes the owner want to walk the dog: goal progress, stamps, streak, greetings, paw steps.
 
 ## decisions
 - MOTIVE-1 [o] Every motivation element rewards going out, never punishes staying in. ← VISION-3: the owner must want to walk
@@ -26,6 +26,7 @@ gusta-first: [1, 2]
   - Always shown as an estimate ("약"), never as a measurement. →~VISION-2 No sensor is used.
   - Shown live on the Walking screen, for the walk on the result screen and as today's total on Home. →~WALK-3/8
   - 만보: when today's 멍보 reach 10,000, Home and the result screen celebrate it in one line. Below it nothing is said. →!MOTIVE-1
+  - Side by side: the result screen shows the owner's estimated steps for the same walk (distance ÷ 0.65 m, rounded down, "약") beside the dog's 멍보 and says how many times more the dog stepped, to one decimal. Not shown for a walk shorter than 100 m.
   - My dog says which size the count uses, in one line.
   - Past walks are counted from their saved distance with the dog's current size. Nothing new is stored.
 - MOTIVE-9 [o] Not in v1: push notifications or reminders, friends, rankings, badges beyond the daily stamp, points.
@@ -33,3 +34,4 @@ gusta-first: [1, 2]
 ## chg
 - r1 261224 initial
 - r2 261225 MOTIVE-10+ 멍보: estimated paw steps from distance and breed size, with the 만보 line
+- r3 261225 MOTIVE-10✎ dog's count alone→the result screen also shows the owner's estimated steps and how many times more the dog stepped
