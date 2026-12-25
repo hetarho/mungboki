@@ -34,7 +34,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T021 | Brown hierarchy and the primary-colour limit on every screen | DESIGN | T020 | todo |
+| T021 | Brown hierarchy and the primary-colour limit on every screen | DESIGN | T020 | doing@261225.dsn |
 | T022 | Pictures, logo and the name 멍보기 on the screens | DESIGN | T009 T021 | todo |
 
 ## next

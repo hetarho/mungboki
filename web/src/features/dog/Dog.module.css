@@ -15,7 +15,7 @@
   width: 128px;
   height: 128px;
   border-radius: var(--radius-pill);
-  background: var(--color-soft);
+  background: var(--color-fill);
   object-fit: cover;
 }
 
@@ -23,12 +23,13 @@
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-pill);
   background: var(--color-card);
+  color: var(--color-ink-2);
   font-weight: 700;
   cursor: pointer;
 }
 
 .photoButton:focus-within {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink-2);
 }
 
 /* Out of sight but still focusable; the label around it is what is tapped. */
@@ -81,7 +82,7 @@
   padding: var(--space-md);
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-soft);
+  background: var(--color-fill);
   color: inherit;
   cursor: pointer;
 }
@@ -98,7 +99,7 @@
 
 .message {
   margin: 0;
-  color: var(--color-accent);
+  color: var(--color-ink);
   font-weight: 700;
   text-align: center;
 }

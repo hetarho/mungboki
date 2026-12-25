@@ -16,7 +16,6 @@ export function WeekStampsCard({ week }: { week: readonly { earned: boolean; tod
             aria-current={today ? 'date' : undefined}
           >
             {WEEKDAYS[index]}
-            {/* A plain tinted dot until the stamp artwork exists (DESIGN-7). */}
             {earned ? (
               <span className={`${styles.stamp} ${styles.earned}`} role="img" aria-label="도장" />
             ) : (

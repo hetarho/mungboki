@@ -9,11 +9,6 @@
   --color-fill: #e4ddd5;
   --color-primary: #aec466;
 
-  /* legacy, removed by T021 */
-  --color-accent: #e9773a;
-  --color-soft: #fde6d3;
-  --color-leaf: #7fa66a;
-
   /* DESIGN-3 shape */
   --radius-card: 22px;
   --radius-pill: 999px;

@@ -32,7 +32,7 @@
 
 .goalMet {
   margin: var(--space-sm) 0 0;
-  color: var(--color-accent);
+  color: var(--color-ink);
   font-weight: 700;
 }
 
@@ -76,19 +76,28 @@
 }
 
 .todayMark {
-  border-color: var(--color-accent);
+  border-color: var(--color-ink-2);
   font-weight: 700;
 }
 
 .stamp {
   width: 28px;
   height: 28px;
+  border: 1.5px solid var(--color-line);
   border-radius: var(--radius-pill);
-  background: var(--color-soft);
+  background: var(--color-fill);
 }
 
-.earned {
-  background: var(--color-leaf);
+/* Today, still to be earned. */
+.todayMark .stamp {
+  border-style: dashed;
+  border-color: var(--color-ink-2);
+}
+
+.stamp.earned {
+  border-style: solid;
+  border-color: var(--color-ink-2);
+  background: var(--color-ink-2);
 }
 
 .actions {

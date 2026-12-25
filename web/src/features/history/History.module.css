@@ -28,7 +28,7 @@
   height: 160px;
   margin-bottom: var(--space-md);
   border-radius: var(--radius-card);
-  background: var(--color-soft);
+  background: var(--color-fill);
 }
 
 .note {
@@ -49,7 +49,7 @@
 .back {
   align-self: center;
   padding: var(--space-sm) var(--space-lg);
-  color: var(--color-sub);
+  color: var(--color-ink-2);
   font-weight: 700;
   text-decoration: none;
 }

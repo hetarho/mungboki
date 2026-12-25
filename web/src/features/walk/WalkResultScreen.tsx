@@ -98,7 +98,6 @@ export function WalkResultScreen({
       <Card>
         {day.stamped ? (
           <div className={styles.stamp}>
-            {/* Tinted block until the stamp artwork exists (DESIGN-7). */}
             <span className={styles.stampMark} aria-hidden />
             <strong>{dayName} 도장을 받았어요!</strong>
           </div>

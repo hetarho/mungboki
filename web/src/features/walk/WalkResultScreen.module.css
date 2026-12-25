@@ -6,7 +6,7 @@
 
 .goalMet {
   margin: var(--space-sm) 0 0;
-  color: var(--color-accent);
+  color: var(--color-ink);
   font-weight: 700;
 }
 
@@ -20,7 +20,7 @@
   width: 56px;
   height: 56px;
   border-radius: var(--radius-pill);
-  background: var(--color-leaf);
+  background: var(--color-ink-2);
 }
 
 .hint {
