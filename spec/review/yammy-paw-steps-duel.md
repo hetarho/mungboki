@@ -18,3 +18,6 @@ Yammy run mb7k2q9x, candidate 6 (level product). It contains candidate 1 (멍보
 - The owner's step length (0.65 m) is a starting estimate for an adult walking, not a measured value. Both counts come from the same GPS distance, so the ratio is a constant per dog size (about 6.5, 4.1 and 2.7): it is a fun fact, not a measurement.
 - Expected effect (inference, not measured): the comparison is what the owner repeats to others. No usage data exists to measure it.
 - Verification: unit tests for the owner's steps and the ratio, component tests for the result screen, ARCH-9 task checks. Independent review by another session before saving.
+- Result: T028 built by worker claude/opus and approved by reviewer codex/gpt-6.1-terra in the first round at 1f1b9c4, integrated as f12b2cf. T023 underneath is candidate 1's reviewed work, unchanged.
+- Checks at the integrated tree: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js` passed, Vitest 22 files / 222 tests. No file under `web/src/data/` changed.
+- Not verified: how the comparison reads on a real phone (no browser is run in this session).
