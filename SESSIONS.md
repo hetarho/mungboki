@@ -7,7 +7,7 @@ gusta-kind: sessions
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| lgn7mb2k | srv2304254 | autopilot | 2026-12-25T21:43Z | 2026-12-25T21:45Z | T041 | gusta-session-start-lgn7mb2k-404bf6a4 | 960364d872e6 | 2c30c9e7719fcc21868467dc |
+| lgn7mb2k | srv2304254 | autopilot | 2026-12-25T21:43Z | 2026-12-25T21:45Z | - | gusta-session-start-lgn7mb2k-404bf6a4 | 960364d872e6 | 2c30c9e7719fcc21868467dc |
 
 ## inbox
 - 261224 decided T001: 시작 파비콘 제거를 위해 touches 밖 web/index.html 수정 여부: 파비콘 링크 삭제, lang=ko, 제목 "강아지 산책"으로 결정(대안: 시작 로고 유지). 이유: 시작 콘텐츠 제거가 완료기준이며 UI가 한국어이고 쉽게 되돌릴 수 있음
@@ -54,8 +54,10 @@ gusta-kind: sessions
 | T038 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | d6c7fb299964 | 2026-12-25T20:59Z |
 | T039 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 87c13eb53eab | 2026-12-25T21:01Z |
 | T040 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 9187e2636f1e | 2026-12-25T21:27Z |
+| T041 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 960364d872e6 | 2026-12-25T21:45Z |
 
 ## log
+- 261225 T041 done
 - 261225 WALK r6 WALK-8✎ → T041 (owner confirmed both decisions of T038/T039)
 - 261225 gusta-update-ssot WALK start
 - 261225 owner confirmed in chat 261225: with no shared start the two records are not joined and the owner is asked which to keep; a joined walk takes the longer of the two times
@@ -75,4 +77,3 @@ gusta-kind: sessions
 - 261225 T033 done
 - 261225 T032 done
 - 261225 T031 done
-- 261225 T030 done
