@@ -1,12 +1,16 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Dog, DogRepository } from '../../domain/dog.ts'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
+import { MOTIVE_CONFIG } from '../../domain/motivation/motivationConfig.ts'
 import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
 import { HomeScreen } from './HomeScreen.tsx'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 /** A walk on a day of December 2026; the 21st is a Monday. */
 function walk(date: number, distanceMeters: number, hour = 12): Walk {
@@ -23,10 +27,11 @@ function walk(date: number, distanceMeters: number, hour = 12): Walk {
 
 const mungchi: Dog = { name: '뭉치', dailyGoalKm: 2 }
 
-/** Opens Home on Thursday the 24th at 15:00. */
+/** Opens Home, on Thursday the 24th at 15:00 unless `now` says otherwise. */
 async function open(
   list: Awaited<ReturnType<WalkRepository['list']>> | Walk[],
   dog: Dog = mungchi,
+  now = () => koreaTime(24, 15),
 ) {
   const result = Array.isArray(list)
     ? { ok: true as const, value: { walks: list, unreadable: [] } }
@@ -45,7 +50,7 @@ async function open(
       <HomeScreen
         walks={walks}
         dog={dogs}
-        now={() => koreaTime(24, 15)}
+        now={now}
         timezoneOffsetAt={koreaOffset}
         onStartWalk={() => {}}
       />,
@@ -117,6 +122,53 @@ describe('home', () => {
     expect(screen.queryByRole('progressbar')).toBeNull()
     expect(document.body.textContent).not.toMatch(/0\.00|0%|(?<!\d)0일/)
     expect(stamps().filter((day) => day.today)).toHaveLength(1)
+  })
+
+  it("shows the dog's letter about last week below the stamps (MOTIVE-13)", async () => {
+    await open([walk(24, 800), walk(19, 3_200), walk(16, 1_500, 8), walk(16, 1_500, 19), walk(10, 900)])
+
+    const letter = card('뭉치의 지난주 편지')
+    expect(within(letter).getAllByRole('paragraph').map((line) => line.textContent)).toEqual([
+      '지난주에 우리 3번 나가서 6.20 km를 걸었어요. 도장은 2개 받았고, 제일 멀리 간 날은 토요일이에요.',
+      '그 전 주보다 더 많이 걸었어요. 점점 더 신나요!',
+    ])
+    expect(card('이번 주 도장').nextElementSibling).toBe(letter)
+  })
+
+  it('shows no letter without a walk last week (MOTIVE-13)', async () => {
+    await open([walk(24, 800), walk(10, 900)])
+    expect(screen.queryByRole('heading', { name: /편지/ })).toBeNull()
+  })
+
+  describe('left open over the end of the week (MOTIVE-13)', () => {
+    const letterText = () => card('뭉치의 지난주 편지').textContent
+    const saturday = walk(19, 3_200)
+    const twoThisWeek = [walk(22, 400), walk(23, 700)]
+
+    async function openOnSundayNight() {
+      vi.useFakeTimers()
+      let time = koreaTime(27, 23, 59)
+      await open([...twoThisWeek, saturday], mungchi, () => time)
+      expect(letterText()).toContain('한 번 나가서 3.20 km')
+      return (at: number) => {
+        time = at
+      }
+    }
+
+    it('brings the new letter once Monday starts', async () => {
+      const setTime = await openOnSundayNight()
+      setTime(koreaTime(28, 0, 0))
+      await act(() => vi.advanceTimersByTimeAsync(MOTIVE_CONFIG.dateCheckEveryMs))
+      expect(letterText()).toContain('2번 나가서 1.10 km')
+      expect(stamps().map((day) => day.today).indexOf(true)).toBe(0)
+    })
+
+    it('brings the new letter as soon as the page is shown again', async () => {
+      const setTime = await openOnSundayNight()
+      setTime(koreaTime(29, 8))
+      await act(async () => void document.dispatchEvent(new Event('visibilitychange')))
+      expect(letterText()).toContain('2번 나가서 1.10 km')
+    })
   })
 
   it('does not call it the first day when saved walks cannot be read', async () => {

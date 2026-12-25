@@ -25,6 +25,9 @@ export function localHourOf(at: number, offsetAt: TimezoneOffsetAt): number {
   return Math.floor((time - Math.floor(time / MS_PER_DAY) * MS_PER_DAY) / MS_PER_HOUR)
 }
 
+/** Korean weekday initials in the order of `weekOf`. */
+export const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일'] as const
+
 /** The day numbers from Monday to Sunday of the week that holds `day`. */
 export function weekOf(day: number): number[] {
   const monday = day - ((day + DAY_ZERO_WEEKDAY) % DAYS_PER_WEEK)

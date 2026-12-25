@@ -6,4 +6,6 @@ export const MOTIVE_CONFIG = {
   afternoonFromHour: 12,
   eveningFromHour: 18,
   nightFromHour: 22,
+  /** How often an open Home looks whether the local date has changed. */
+  dateCheckEveryMs: 10_000,
 } as const

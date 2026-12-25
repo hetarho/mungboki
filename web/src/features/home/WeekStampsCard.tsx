@@ -1,7 +1,6 @@
+import { WEEKDAYS } from '../../domain/motivation/localDay.ts'
 import { Card } from '../../ui/Card.tsx'
 import styles from './Home.module.css'
-
-const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일'] as const
 
 /** Monday to Sunday of this week, with earned stamps and today marked (MOTIVE-5). */
 export function WeekStampsCard({ week }: { week: readonly { earned: boolean; today: boolean }[] }) {

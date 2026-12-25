@@ -10,6 +10,7 @@ import { GoalProgress } from '../../ui/GoalProgress.tsx'
 import { Screen } from '../../ui/Screen.tsx'
 import { DogCard } from './DogCard.tsx'
 import styles from './Home.module.css'
+import { LetterCard } from './LetterCard.tsx'
 import { StatCard } from './StatCard.tsx'
 import { useHome } from './useHome.ts'
 import { WeekStampsCard } from './WeekStampsCard.tsx'
@@ -83,6 +84,7 @@ export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: H
         />
       </div>
       <WeekStampsCard week={home.week} />
+      {home.letter && <LetterCard dogName={home.dogName} letter={home.letter} />}
       {start}
     </Screen>
   )

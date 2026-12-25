@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T17:04:38.077Z",
+  "sourceCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+  "group": {
+    "id": "yammy-mb7k2q9x-7",
+    "branch": "yammy/mb7k2q9x/7",
+    "status": "active",
+    "createdAt": "2026-12-25T17:01:02.937Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T029"
+    ],
+    "runner": {
+      "id": "6550f189-350b-48b8-8cbc-4c530b217969",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T17:01:03.416Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "group": "yammy-mb7k2q9x-7",
+      "taskId": "T029",
+      "tasks": [
+        "T029"
+      ],
+      "lane": null,
+      "owner": "6550f189-350b-48b8-8cbc-4c530b217969/worker-1",
+      "contributors": [
+        "6550f189-350b-48b8-8cbc-4c530b217969/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T17:01:03.539Z",
+      "startCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+      "verifiedCommit": "88a3f65754f85150c87476968bd61e71635be088",
+      "submittedBase": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+      "submissionId": "ebee5793-6123-45c2-a54b-012aaa5c4941",
+      "submittedAt": "2026-12-25T17:04:07.421Z",
+      "risk": null,
+      "dispatch": {
+        "id": "5c65f022-0ef4-4bdf-80f1-63601b5c2d90",
+        "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T17:04:07.820Z",
+        "finishedAt": "2026-12-25T17:04:37.790Z",
+        "error": null,
+        "summary": "T029 commit 88a3f657 is approved. The weekly letter reports last week’s walks, distance, stamps, and longest weekday, and refreshes when Home crosses into a new week or resumes. The worker’s lint, build, 182 tests, and server syntax check passed; the coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "56cf4487-d7fe-40a4-9d86-c27f04067768",
+        "owner": "6550f189-350b-48b8-8cbc-4c530b217969/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T029 commit 88a3f657 is approved. The weekly letter reports last week’s walks, distance, stamps, and longest weekday, and refreshes when Home crosses into a new week or resumes. The worker’s lint, build, 182 tests, and server syntax check passed; the coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "88a3f65754f85150c87476968bd61e71635be088",
+        "baseCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+        "submissionId": "ebee5793-6123-45c2-a54b-012aaa5c4941",
+        "createdAt": "2026-12-25T17:04:07.676Z",
+        "finishedAt": "2026-12-25T17:04:37.770Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "91b22b1b-7791-475d-bac6-9f3c2295f819",
+          "owner": "6550f189-350b-48b8-8cbc-4c530b217969/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T029 commit d24bdfe6 adds the weekly letter, but it omits a required fact for some walks and can show an outdated letter across a week boundary. Worker lint, build, tests, and server syntax checks passed; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T029: web/src/domain/motivation/letterTexts.ts:13",
+              "message": "When last week has walks but no day reaches the stamp threshold, the letter omits the stamp count. T029 acceptance and MOTIVE-13 require the letter to state how many stamps were earned. Provide wording that includes the count while respecting MOTIVE-1; if the wording needs a product decision, hand that decision to the owner."
+            },
+            {
+              "priority": "P2",
+              "where": "T029: web/src/features/home/useHome.ts:28",
+              "message": "If Home remains open or is backgrounded across local Sunday midnight, the letter stays based on the previous load: the effect only runs when its dependencies change, and neither time passing nor returning to the page triggers it. This can leave the wrong week's letter visible or omit the new one on Monday. Refresh the summary when the local week changes or Home resumes, and verify the boundary behavior."
+            }
+          ],
+          "commit": "d24bdfe6c50e08a1f05d8d700168869d33fe8454",
+          "baseCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+          "submissionId": "2f87e34e-6c4d-4dac-8d5a-7ccaf0a79f3f",
+          "createdAt": "2026-12-25T17:02:40.454Z",
+          "finishedAt": "2026-12-25T17:03:08.739Z",
+          "invalidatedAt": "2026-12-25T17:03:08.812Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T029",
+          "commit": "88a3f65754f85150c87476968bd61e71635be088",
+          "at": "2026-12-25T17:04:07.407Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T17:04:04.093Z",
+              "finishedAt": "2026-12-25T17:04:07.323Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T17:04:04.093Z",
+          "finishedAt": "2026-12-25T17:04:07.323Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 629,
+      "at": "2026-12-25T17:01:02.963Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-7",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-mb7k2q9x-7",
+        "branch": "yammy/mb7k2q9x/7",
+        "status": "preparing",
+        "createdAt": "2026-12-25T17:01:02.937Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T029"
+        ]
+      }
+    },
+    {
+      "sequence": 630,
+      "at": "2026-12-25T17:01:03.015Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-7",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 631,
+      "at": "2026-12-25T17:01:03.427Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T17:01:03.416Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 632,
+      "at": "2026-12-25T17:01:03.539Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+        "group": "yammy-mb7k2q9x-7",
+        "taskId": "T029",
+        "tasks": [
+          "T029"
+        ],
+        "lane": null,
+        "owner": "6550f189-350b-48b8-8cbc-4c530b217969/worker-1",
+        "contributors": [
+          "6550f189-350b-48b8-8cbc-4c530b217969/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T17:01:03.539Z",
+        "startCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148"
+      }
+    },
+    {
+      "sequence": 633,
+      "at": "2026-12-25T17:01:07.036Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 634,
+      "at": "2026-12-25T17:01:07.330Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "27a1ef70-2124-4680-ab03-d2b2ea998bd4",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T17:01:07.330Z"
+        }
+      }
+    },
+    {
+      "sequence": 635,
+      "at": "2026-12-25T17:01:07.359Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "27a1ef70-2124-4680-ab03-d2b2ea998bd4",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T17:01:07.330Z"
+        }
+      }
+    },
+    {
+      "sequence": 636,
+      "at": "2026-12-25T17:02:36.474Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 637,
+      "at": "2026-12-25T17:02:36.636Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 638,
+      "at": "2026-12-25T17:02:36.678Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 639,
+      "at": "2026-12-25T17:02:40.211Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "d24bdfe6c50e08a1f05d8d700168869d33fe8454",
+        "submittedBase": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+        "submissionId": "2f87e34e-6c4d-4dac-8d5a-7ccaf0a79f3f",
+        "submittedAt": "2026-12-25T17:02:40.211Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T029",
+            "commit": "d24bdfe6c50e08a1f05d8d700168869d33fe8454",
+            "at": "2026-12-25T17:02:40.198Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T17:02:36.755Z",
+                "finishedAt": "2026-12-25T17:02:40.118Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T17:02:36.755Z",
+            "finishedAt": "2026-12-25T17:02:40.118Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 640,
+      "at": "2026-12-25T17:02:40.229Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "27a1ef70-2124-4680-ab03-d2b2ea998bd4",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T17:01:07.330Z",
+          "finishedAt": "2026-12-25T17:02:40.229Z",
+          "error": null,
+          "summary": "T029: 홈의 이번 주 도장 아래에 강아지가 쓴 \"<이름>의 지난주 편지\" 카드를 추가했습니다. 지난주(현지 날짜 기준 월~일)의 산책 횟수, 거리, 도장 수, 가장 긴 산책을 한 요일을 말하고 마무리 한 줄로 끝납니다. 지난주에 산책이 없으면 카드가 나오지 않습니다. `web/src/data/`는 바꾸지 않았고, 요일 이름 상수는 도장 카드와 함께 쓰도록 `localDay.ts`로 옮겼습니다.\n\n검증: `vibe check --tier task`로 lint, `tsc -b --noEmit`, 관련 Vitest(파일 11개, 테스트 86개)를 돌려 모두 통과했습니다. 웹 빌드, 전체 테스트, `node --check server/src/index.js`는 실행하지 않았고 공동 최종 검수로 넘깁니다. 브라우저 화면도 확인하지 않았습니다.\n\n확인할 점:\n- 산책은 했지만 도장이 없는 주에는 \"0개\"라고 쓰지 않고 도장 구절을 뺐습니다. MOTIVE-1에 맞춘 판단이며, MOTIVE-13에는 이 경우가 적혀 있지 않습니다.\n- 지난주 거리 합계가 10 m 미만이면 \"0.00 km\"로 나옵니다."
+        }
+      }
+    },
+    {
+      "sequence": 641,
+      "at": "2026-12-25T17:02:40.454Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "91b22b1b-7791-475d-bac6-9f3c2295f819",
+          "owner": "6550f189-350b-48b8-8cbc-4c530b217969/reviewer-1",
+          "status": "reviewing",
+          "commit": "d24bdfe6c50e08a1f05d8d700168869d33fe8454",
+          "baseCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+          "submissionId": "2f87e34e-6c4d-4dac-8d5a-7ccaf0a79f3f",
+          "createdAt": "2026-12-25T17:02:40.454Z"
+        }
+      }
+    },
+    {
+      "sequence": 642,
+      "at": "2026-12-25T17:02:40.593Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "56be5e8d-1b41-4586-bf8b-c7ffa7934eff",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T17:02:40.593Z"
+        }
+      }
+    },
+    {
+      "sequence": 643,
+      "at": "2026-12-25T17:02:40.616Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "56be5e8d-1b41-4586-bf8b-c7ffa7934eff",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T17:02:40.593Z"
+        }
+      }
+    },
+    {
+      "sequence": 644,
+      "at": "2026-12-25T17:03:08.739Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T029 commit d24bdfe6 adds the weekly letter, but it omits a required fact for some walks and can show an outdated letter across a week boundary. Worker lint, build, tests, and server syntax checks passed; the coordinator host owns the final gate.",
+        "review": {
+          "id": "91b22b1b-7791-475d-bac6-9f3c2295f819",
+          "owner": "6550f189-350b-48b8-8cbc-4c530b217969/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T029 commit d24bdfe6 adds the weekly letter, but it omits a required fact for some walks and can show an outdated letter across a week boundary. Worker lint, build, tests, and server syntax checks passed; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T029: web/src/domain/motivation/letterTexts.ts:13",
+              "message": "When last week has walks but no day reaches the stamp threshold, the letter omits the stamp count. T029 acceptance and MOTIVE-13 require the letter to state how many stamps were earned. Provide wording that includes the count while respecting MOTIVE-1; if the wording needs a product decision, hand that decision to the owner."
+            },
+            {
+              "priority": "P2",
+              "where": "T029: web/src/features/home/useHome.ts:28",
+              "message": "If Home remains open or is backgrounded across local Sunday midnight, the letter stays based on the previous load: the effect only runs when its dependencies change, and neither time passing nor returning to the page triggers it. This can leave the wrong week's letter visible or omit the new one on Monday. Refresh the summary when the local week changes or Home resumes, and verify the boundary behavior."
+            }
+          ],
+          "commit": "d24bdfe6c50e08a1f05d8d700168869d33fe8454",
+          "baseCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+          "submissionId": "2f87e34e-6c4d-4dac-8d5a-7ccaf0a79f3f",
+          "createdAt": "2026-12-25T17:02:40.454Z",
+          "finishedAt": "2026-12-25T17:03:08.739Z"
+        }
+      }
+    },
+    {
+      "sequence": 645,
+      "at": "2026-12-25T17:03:08.757Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "56be5e8d-1b41-4586-bf8b-c7ffa7934eff",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T17:02:40.593Z",
+          "finishedAt": "2026-12-25T17:03:08.757Z",
+          "error": null,
+          "summary": "T029 commit d24bdfe6 adds the weekly letter, but it omits a required fact for some walks and can show an outdated letter across a week boundary. Worker lint, build, tests, and server syntax checks passed; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 646,
+      "at": "2026-12-25T17:03:08.812Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "91b22b1b-7791-475d-bac6-9f3c2295f819",
+            "owner": "6550f189-350b-48b8-8cbc-4c530b217969/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T029 commit d24bdfe6 adds the weekly letter, but it omits a required fact for some walks and can show an outdated letter across a week boundary. Worker lint, build, tests, and server syntax checks passed; the coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T029: web/src/domain/motivation/letterTexts.ts:13",
+                "message": "When last week has walks but no day reaches the stamp threshold, the letter omits the stamp count. T029 acceptance and MOTIVE-13 require the letter to state how many stamps were earned. Provide wording that includes the count while respecting MOTIVE-1; if the wording needs a product decision, hand that decision to the owner."
+              },
+              {
+                "priority": "P2",
+                "where": "T029: web/src/features/home/useHome.ts:28",
+                "message": "If Home remains open or is backgrounded across local Sunday midnight, the letter stays based on the previous load: the effect only runs when its dependencies change, and neither time passing nor returning to the page triggers it. This can leave the wrong week's letter visible or omit the new one on Monday. Refresh the summary when the local week changes or Home resumes, and verify the boundary behavior."
+              }
+            ],
+            "commit": "d24bdfe6c50e08a1f05d8d700168869d33fe8454",
+            "baseCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+            "submissionId": "2f87e34e-6c4d-4dac-8d5a-7ccaf0a79f3f",
+            "createdAt": "2026-12-25T17:02:40.454Z",
+            "finishedAt": "2026-12-25T17:03:08.739Z",
+            "invalidatedAt": "2026-12-25T17:03:08.812Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 647,
+      "at": "2026-12-25T17:03:08.944Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "151e2cfa-506d-4d1a-a689-47d1dd74b0fc",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T17:03:08.944Z"
+        }
+      }
+    },
+    {
+      "sequence": 648,
+      "at": "2026-12-25T17:03:08.969Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "151e2cfa-506d-4d1a-a689-47d1dd74b0fc",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T17:03:08.944Z"
+        }
+      }
+    },
+    {
+      "sequence": 649,
+      "at": "2026-12-25T17:04:03.833Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 650,
+      "at": "2026-12-25T17:04:03.985Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 651,
+      "at": "2026-12-25T17:04:04.023Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 652,
+      "at": "2026-12-25T17:04:07.421Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "ebee5793-6123-45c2-a54b-012aaa5c4941",
+        "submittedAt": "2026-12-25T17:04:07.421Z",
+        "steps": [
+          {
+            "taskId": "T029",
+            "commit": "88a3f65754f85150c87476968bd61e71635be088",
+            "at": "2026-12-25T17:04:07.407Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T17:04:04.093Z",
+                "finishedAt": "2026-12-25T17:04:07.323Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T17:04:04.093Z",
+            "finishedAt": "2026-12-25T17:04:07.323Z"
+          }
+        ],
+        "verifiedCommit": "88a3f65754f85150c87476968bd61e71635be088"
+      }
+    },
+    {
+      "sequence": 653,
+      "at": "2026-12-25T17:04:07.441Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "151e2cfa-506d-4d1a-a689-47d1dd74b0fc",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T17:03:08.944Z",
+          "finishedAt": "2026-12-25T17:04:07.441Z",
+          "error": null,
+          "summary": "T029 수정 요청 2건(P2)을 모두 고쳤습니다.\n\n1. **도장이 없는 주:** 산책은 했지만 도장이 없는 주에도 편지에 도장 수가 나옵니다. 문구는 \"도장은 0개여도 같이 걸어서 정말 좋았고, 제일 멀리 간 날은 …\"입니다. 0개만 말하면 꾸중처럼 읽힐 수 있어 함께 걸어서 좋았다는 말을 붙였습니다(MOTIVE-1).\n2. **주가 바뀔 때의 편지:** 홈을 열어 둔 채 날짜가 바뀌거나 다른 앱에 있다가 돌아오면 홈이 기록을 다시 읽고 요약합니다. 그래서 월요일이 되면 새 편지로 바뀌고 오늘 표시와 이번 주 도장도 함께 맞춰집니다. 이 처리는 새 훅 `useSummaryTime.ts`에 있습니다. 날짜는 10초마다 확인하므로 자정 뒤 최대 10초 늦을 수 있습니다.\n\n검증: `vibe check --tier task`로 lint, `tsc -b --noEmit`, 관련 Vitest(파일 12개, 테스트 96개)를 돌려 모두 통과했습니다. 홈을 연 채 일요일 자정을 넘기는 경우와 새 주에 화면으로 돌아오는 경우를 컴포넌트 테스트로 추가했습니다. 웹 빌드, 전체 테스트, `node --check server/src/index.js`는 실행하지 않았고 공동 최종 검수로 넘깁니다. 브라우저 화면도 확인하지 않았습니다.\n\n도장 0개 문구는 태스크에 정해진 것이 없어 제가 정했습니다. 바꾸려면 `letterTexts.ts`와 `lastWeekLetter.test.ts`의 문구를 함께 고치면 됩니다."
+        }
+      }
+    },
+    {
+      "sequence": 654,
+      "at": "2026-12-25T17:04:07.676Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "56cf4487-d7fe-40a4-9d86-c27f04067768",
+          "owner": "6550f189-350b-48b8-8cbc-4c530b217969/reviewer-1",
+          "status": "reviewing",
+          "commit": "88a3f65754f85150c87476968bd61e71635be088",
+          "baseCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+          "submissionId": "ebee5793-6123-45c2-a54b-012aaa5c4941",
+          "createdAt": "2026-12-25T17:04:07.676Z"
+        }
+      }
+    },
+    {
+      "sequence": 655,
+      "at": "2026-12-25T17:04:07.820Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5c65f022-0ef4-4bdf-80f1-63601b5c2d90",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T17:04:07.820Z"
+        }
+      }
+    },
+    {
+      "sequence": 656,
+      "at": "2026-12-25T17:04:07.845Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5c65f022-0ef4-4bdf-80f1-63601b5c2d90",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T17:04:07.820Z"
+        }
+      }
+    },
+    {
+      "sequence": 657,
+      "at": "2026-12-25T17:04:37.770Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "56cf4487-d7fe-40a4-9d86-c27f04067768",
+          "owner": "6550f189-350b-48b8-8cbc-4c530b217969/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T029 commit 88a3f657 is approved. The weekly letter reports last week’s walks, distance, stamps, and longest weekday, and refreshes when Home crosses into a new week or resumes. The worker’s lint, build, 182 tests, and server syntax check passed; the coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "88a3f65754f85150c87476968bd61e71635be088",
+          "baseCommit": "310b84808d03d1a5dd9c8eb7d39ea4f0ba802148",
+          "submissionId": "ebee5793-6123-45c2-a54b-012aaa5c4941",
+          "createdAt": "2026-12-25T17:04:07.676Z",
+          "finishedAt": "2026-12-25T17:04:37.770Z"
+        }
+      }
+    },
+    {
+      "sequence": 658,
+      "at": "2026-12-25T17:04:37.790Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "5c65f022-0ef4-4bdf-80f1-63601b5c2d90",
+          "runner": "6550f189-350b-48b8-8cbc-4c530b217969",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T17:04:07.820Z",
+          "finishedAt": "2026-12-25T17:04:37.790Z",
+          "error": null,
+          "summary": "T029 commit 88a3f657 is approved. The weekly letter reports last week’s walks, distance, stamps, and longest weekday, and refreshes when Home crosses into a new week or resumes. The worker’s lint, build, 182 tests, and server syntax check passed; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 659,
+      "at": "2026-12-25T17:04:37.857Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-7",
+      "attemptId": "48f020cf-416b-49da-922c-4d4faeb1e2de",
+      "taskId": "T029",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
