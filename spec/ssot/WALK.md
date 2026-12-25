@@ -39,4 +39,4 @@ gusta-first: [1, 2, 3]
 
 ## chg
 - r1 261224 initial
-- r2 261225 WALK-14+ territory from all saved routes; WALK-8✎ result screen adds the territory line; WALK-10✎ History opens with the territory card
+- r2 261225 WALK-14+ territory from all saved routes; WALK-8✎ goal outcome and stamp→goal outcome, stamp and added territory; WALK-10✎ list only→territory card above the list
