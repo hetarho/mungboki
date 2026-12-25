@@ -16,3 +16,7 @@ Yammy run muxtlg4p, candidate 6 (level product, focus: visual completeness with 
 - Allowed change: T017 touches.
 - Checks: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js`; independent review of the final SHA. The look on a phone stays with the owner.
 - Measurement: not a performance change. Recorded instead: pixel size and bytes per image, build output size.
+- Result: T017 done. Worker codex/gpt-6.2-sol@high generated two WebP images with Codex image generation, using `default-dog.webp` as the character reference; reviewer claude/opus approved 2113e90 with no finding. The candidate 1, 4 and 5 parts are the trees approved at c0aa625, ea4c86f and 39e6a84. Later commits change only spec files.
+- Measured on the candidate head: walk-ready 1200x600 px 82,072 B; walk-finding 1200x600 px 97,932 B (cap 131,072 B). Distance is 3rem on its own row during a walk, time and pace 1.5rem below. Build against base 648d15a: JS 449.82 → 451.52 kB, CSS 22.24 → 22.93 kB, images 0 → 751.7 kB in ten files. One build each.
+- Checks on the candidate head, whole branch from the same base: lint, build, 176 tests in 24 files and the server syntax check pass.
+- Left for the owner: the look on a phone, in particular whether the start button stays in view under the picture (no browser was run here); a manual merge may be needed when this is applied together with candidate 3.
