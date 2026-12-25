@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { dogSizeOfBreed } from './dogSizeOfBreed.ts'
+import { PAW_STEP_CONFIG } from './pawStepConfig.ts'
 import { pawSteps } from './pawSteps.ts'
 
 describe('paw steps of a distance (MOTIVE-10)', () => {
@@ -19,12 +20,52 @@ describe('paw steps of a distance (MOTIVE-10)', () => {
     ['medium', 0.4799, 2],
     ['large', 0.72, 3],
     ['large', 0.7199, 2],
+    ['small', 0.1, 1],
+    ['small', 0.09999995, 0],
+    ['small', 999.99999995, 9_999],
   ] as const)('counts only finished steps of a %s dog over %d m', (size, meters, steps) => {
     expect(pawSteps(meters, size)).toBe(steps)
+  })
+
+  it.each([
+    ['small', 10],
+    ['medium', 16],
+    ['large', 24],
+  ] as const)('is exact on both sides of every step of a %s dog', (size, centimeters) => {
+    const wrong = Array.from({ length: 20_000 }, (_, index) => index + 1).filter((steps) => {
+      const meters = Number(((steps * centimeters) / 100).toFixed(2))
+      return pawSteps(meters, size) !== steps || pawSteps(meters - 1e-9, size) !== steps - 1
+    })
+    expect(wrong).toEqual([])
   })
 })
 
 describe('size of a breed (MOTIVE-10)', () => {
+  it.each([
+    {
+      size: 'small',
+      breeds: [
+        '말티즈', '푸들', '토이푸들', '포메라니안', '치와와', '시츄', '요크셔테리어', '비숑',
+        '닥스훈트', '말티푸', '퍼그',
+      ],
+    },
+    {
+      size: 'medium',
+      breeds: [
+        '웰시코기', '비글', '시바', '프렌치불독', '스피츠', '코카스패니얼', '보더콜리', '진돗개',
+      ],
+    },
+    {
+      size: 'large',
+      breeds: ['리트리버', '허스키', '사모예드', '셰퍼드', '말라뮤트', '스탠다드푸들'],
+    },
+  ])('knows the common $size breeds', ({ size, breeds }) => {
+    expect(breeds.filter((breed) => dogSizeOfBreed(breed) !== size)).toEqual([])
+    // An unknown breed is small too, so the table itself has to hold the name.
+    const known: readonly string[] = Object.values(PAW_STEP_CONFIG.breedKeywords).flat()
+    expect(breeds.filter((breed) => !known.includes(breed))).toEqual([])
+  })
+
   it.each([
     ['말티즈', 'small'],
     ['미니어처 푸들', 'small'],

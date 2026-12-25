@@ -2,13 +2,11 @@ export type DogSize = 'small' | 'medium' | 'large'
 
 /** Every number and breed the paw-step estimate rests on (MOTIVE-10). */
 export const PAW_STEP_CONFIG = {
-  /** Distance from one paw landing to the next. Starting estimates. */
-  metersPerStep: { small: 0.1, medium: 0.16, large: 0.24 } satisfies Record<DogSize, number>,
   /**
-   * Share of a step that may be missing from a finished one. It only absorbs floating-point error,
-   * such as 100.8 / 0.1 falling just below 1008.
+   * Distance from one paw landing to the next. Starting estimates, in whole centimeters so that
+   * the distance of any number of steps is computed without rounding error.
    */
-  roundingTolerance: 1e-6,
+  centimetersPerStep: { small: 10, medium: 16, large: 24 } satisfies Record<DogSize, number>,
   /** 만보: a day with this many paw steps is celebrated. */
   celebratedSteps: 10_000,
   /** What an unknown or empty breed counts as. */
