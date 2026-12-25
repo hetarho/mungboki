@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { dogNameOf, type DogRepository } from '../../domain/dog.ts'
+import { territoryOf, type Territory } from '../../domain/walk/territory.ts'
 import type { WalkList, WalkRepository } from '../../domain/walk/walk.ts'
 
 type History =
   | { status: 'loading' | 'failed' }
-  | { status: 'loaded'; list: WalkList; dogName: string }
+  | { status: 'loaded'; list: WalkList; dogName: string; territory: Territory | null }
 
 /** Reads the saved walks, newest first. */
 export function useHistory(walks: WalkRepository, dog: DogRepository): History {
@@ -16,7 +17,12 @@ export function useHistory(walks: WalkRepository, dog: DogRepository): History {
       if (cancelled) return
       setHistory(
         list.ok
-          ? { status: 'loaded', list: list.value, dogName: dogNameOf(loadedDog) }
+          ? {
+              status: 'loaded',
+              list: list.value,
+              dogName: dogNameOf(loadedDog),
+              territory: territoryOf(list.value.walks),
+            }
           : { status: 'failed' },
       )
     })

@@ -3,6 +3,11 @@ export function formatKm(meters: number): string {
   return (Math.floor(meters / 10) / 100).toFixed(2)
 }
 
+/** A rough length: whole meters below one kilometer, kilometers from there on. */
+export function formatApproxLength(meters: number): string {
+  return meters < 1000 ? `약 ${meters} m` : `약 ${formatKm(meters)} km`
+}
+
 function twoDigits(value: number): string {
   return String(value).padStart(2, '0')
 }

@@ -40,7 +40,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T030 | Territory on the land branch | WALK MOTIVE DESIGN ARCH | - | todo |
+| T030 | Territory on the land branch | WALK MOTIVE DESIGN ARCH | - | doing@261225.lgn7mb2k |
 | T031 | Login page and logout | AUTH ARCH DESIGN WALK | - | todo |
 | T032 | Dog weight, breed and step ratio | DOG ARCH DESIGN | T031 | todo |
 | T033 | Owner's and dog's steps on a walk | WALK ARCH DOG DESIGN MOTIVE | T030 T032 | todo |

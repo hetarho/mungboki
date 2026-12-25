@@ -21,4 +21,12 @@ export const WALK_CONFIG = {
   mapPositionRadiusPx: 8,
   /** Space kept around a finished route that is fitted to the map. */
   mapFitPaddingPx: 24,
+  /** Side of the square ground cells the territory is counted in (WALK-14). */
+  territoryCellMeters: 25,
+  /** Route points at most this far apart also count the cells on the line between them. */
+  territoryLineMaxMeters: 60,
+  /** The result screen says nothing about less new territory than this. */
+  territoryMentionMeters: 50,
+  /** Territory lengths are rounded down to a multiple of this. */
+  territoryRoundingMeters: 10,
 } as const

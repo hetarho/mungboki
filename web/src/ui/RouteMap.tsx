@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css'
 import { useEffect } from 'react'
 import { CircleMarker, MapContainer, Polyline, TileLayer, useMap } from 'react-leaflet'
+import { unwrapRoute } from '../domain/walk/longitude.ts'
 import type { TrackPoint } from '../domain/walk/trackPoint.ts'
 import { WALK_CONFIG } from '../domain/walk/walkConfig.ts'
 import styles from './RouteMap.module.css'
@@ -11,6 +12,8 @@ const ATTRIBUTION =
 
 type RouteMapProps = {
   route: readonly TrackPoint[]
+  /** More finished routes, each drawn as a line of its own. The map is fitted to all of them. */
+  otherRoutes?: readonly (readonly TrackPoint[])[]
   /**
    * Where the phone is now; the map follows it. Left out for a finished walk, whose whole route
    * is shown read-only.
@@ -30,15 +33,17 @@ function Follow({ latitude, longitude }: { latitude: number; longitude: number }
   return null
 }
 
-export function RouteMap({ route, position }: RouteMapProps) {
+export function RouteMap({ route, otherRoutes = [], position }: RouteMapProps) {
   const focus = position ?? route.at(-1)
   // A plain tinted block until there is a place to show.
   if (!focus) return <div className={styles.map} />
-  const points = route.map(toLatLng)
+  const lines = [route, ...otherRoutes].map((line) =>
+    unwrapRoute(line, focus.longitude).map(toLatLng),
+  )
   const view =
     position === undefined
       ? {
-          bounds: points,
+          bounds: lines.flat(),
           boundsOptions: {
             padding: [WALK_CONFIG.mapFitPaddingPx, WALK_CONFIG.mapFitPaddingPx] as [number, number],
             maxZoom: WALK_CONFIG.mapZoom,
@@ -48,7 +53,7 @@ export function RouteMap({ route, position }: RouteMapProps) {
   return (
     <MapContainer {...view} className={styles.map}>
       <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
-      <Polyline positions={points} className={styles.route} />
+      <Polyline positions={lines} className={styles.route} />
       {position !== undefined && (
         <>
           <CircleMarker
