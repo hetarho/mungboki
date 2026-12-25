@@ -22,14 +22,6 @@ gusta-kind: sessions
 - 261225 decided DESIGN-9: 강아지 등록 화면에 로고와 아바타 그림이 함께 primary를 써도 되는가? → 둘 다 유지(버튼 포함 3곳). 대안: 아바타의 primary 제거. 이유: 3곳 한도 안이고 DESIGN-7은 그림마다 primary 한 부분을 요구함
 - 261225 suggest -: Yammy mb7k2q9x left two differentiators unbuilt because they change the stored walk or dog record: 킁킁 타임 (sniff stops counted live; a saved route cannot tell a stop from a pause or lost signal) and a dog size choice of its own for 멍보 (now inferred from the breed text). Both need the owner's decision on the storage format.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T020 | dsn | gusta-session-start-dsn-35eb5907 | 3903c61daf8e | 2026-12-25T15:46Z |
-| T009 | dsn | gusta-session-start-dsn-35eb5907 | 46d5cd7a2b93 | 2026-12-25T15:52Z |
-| T021 | dsn | gusta-session-start-dsn-35eb5907 | 1ca37a61bb0e | 2026-12-25T15:54Z |
-| T022 | dsn | gusta-session-start-dsn-35eb5907 | f49d60951e53 | 2026-12-25T15:55Z |
-
 ## log
 - 261225 T022 done
 - 261225 T021 done
