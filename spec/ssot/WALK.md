@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2, 3]
 ---
 # WALK Walk session and records
-> r1 | Recording a walk by GPS and keeping its record.
+> r2 | Recording a walk by GPS and keeping its record.
 
 ## decisions
 - WALK-1 [o] A walk is one session: start → walking → (paused ↔ walking) → finished. Only one session runs at a time.
@@ -12,7 +12,10 @@ gusta-first: [1, 2, 3]
   - Paused time adds no distance and no duration.
   - A position reading too inaccurate, or a jump no dog walk could make, is ignored instead of added.
   - Standing still adds no distance (small GPS drift is ignored).
-- WALK-3 [o] The Walking screen shows the route on the map, distance (km, two decimals), elapsed time, pace per km and progress toward the daily goal.
+- WALK-3 [o] The Walking screen shows the route on the map, distance (km, two decimals), elapsed time, the dog's gait and progress toward the daily goal. ← pace per km grades a walk the way a running tracker does; a dog walk that lingers is a good walk
+  - Gait is one word from the pace of the walk so far: slower than 20 minutes per km 느긋느긋 · from 20 down to 12 minutes per km 총총총 · faster than 12 minutes per km 우다다.
+  - No gait is shown until the walk is long enough for a pace (50 m).
+  - No pace number is shown.
 - WALK-4 [o] Location permission
   - Asked when the owner starts the first walk, with one line saying why.
   - Refused or unavailable: the walk does not start; the screen says how to allow location. No fake distance.
@@ -32,3 +35,4 @@ gusta-first: [1, 2, 3]
 
 ## chg
 - r1 261224 initial
+- r2 261225 WALK-3✎ pace per km→the dog's gait in a word (느긋느긋 · 총총총 · 우다다)
