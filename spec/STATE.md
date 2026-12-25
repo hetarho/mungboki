@@ -26,10 +26,16 @@ gusta-registered: true
 | DOG | 1 | 1 | - | 0 |
 | MOTIVE | 1 | 1 | - | 0 |
 
+## review
+| id | st |
+|---|---|
+| yammy-touch-states-261225 | ready@261225 |
+
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
+| T013 | Pressed, focus and transition states with a shared secondary button | ARCH DESIGN | - | todo |
 
 ## next
 - gusta-implement-task T009
