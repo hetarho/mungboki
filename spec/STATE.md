@@ -27,7 +27,7 @@ gusta-registered: true
 | VISION | 2 | 2 | - | 0 |
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 3 | 3 | - | 0 |
-| WALK | 4 | 4 | - | 1 |
+| WALK | 5 | 5 | - | 1 |
 | DOG | 2 | 2 | - | 0 |
 | MOTIVE | 2 | 2 | - | 0 |
 | AUTH | 1 | 1 | - | 1 |
@@ -44,6 +44,7 @@ gusta-registered: true
 | T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | todo |
 | T035 | Fix review findings of T033 | ARCH | - | doing@261225.lgn7mb2k |
 | T036 | Fix review findings of T035 | ARCH | - | doing@261225.lgn7mb2k |
+| T037 | Join a saved walk with its unfinished copy | WALK | T033 T035 T036 | todo |
 
 ## next
 - Decide WALK-11 (deleting a walk record) with the owner.
@@ -52,3 +53,4 @@ gusta-registered: true
 - gusta-implement-task T035
 - gusta-implement-task T036
 - gusta-implement-task T033
+- gusta-implement-task T037

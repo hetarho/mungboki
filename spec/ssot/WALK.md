@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2, 3]
 ---
 # WALK Walk session and records
-> r4 | Recording a walk by GPS, keeping its record, the dog's steps and the territory the walks add up to.
+> r5 | Recording a walk by GPS, keeping its record, the dog's steps and the territory the walks add up to.
 
 ## decisions
 - WALK-1 [o] A walk is one session: start → walking → (paused ↔ walking) → finished. Only one session runs at a time.
@@ -21,8 +21,11 @@ gusta-first: [1, 2, 3]
 - WALK-7 [o] A walk interrupted by a reload or a closed tab is offered back on next open: continue or finish with what was recorded. Never silently lost.
 - WALK-8 [o] Finishing a walk saves a record: start time, duration, distance, route, the owner's steps and the step ratio →= WALK-16. The result screen shows them with the goal outcome, today's stamp →= MOTIVE-2 and the territory the walk added →= WALK-14.
   - While the dog profile cannot be read, the walk is not saved yet and stays unfinished. The owner tries again, or chooses to save it without the dog's steps and with the default goal →= DOG-2.
-  - A saved walk whose unfinished copy is still offered back →= WALK-7 can be finished again. It stays one record, keeps the goal and the step ratio of its first finish, and never gets shorter.
-  - Continuing such a walk goes on from the saved record, not from the older copy. While it cannot be checked whether the walk was saved, it can be finished but not continued. ← the copy may lack the last seconds of the record
+  - A saved walk whose unfinished copy is still offered back →= WALK-7 can be finished again. It stays one record and keeps the goal and the step ratio of its first finish. It never loses route or gets shorter, unless the owner chooses so below.
+  - Continuing such a walk goes on from everything already walked: the saved record and what only the copy holds. While it cannot be checked whether the walk was saved, it can be finished but not continued. ← the copy may lack the last seconds of the record
+  - When the record and the copy each hold route the other lacks, they are joined into one walk before it is offered: the record's route, then the copy's own part. The part they share counts once. Time that cannot be told apart is left out, never counted twice.
+  - They are joined only when the length of the shared part is certain: both begin with the same route, the copy's own part was walked after the record ended, and the record ran without a break (pause, hidden page, jump). Otherwise the owner is asked which of the two to keep. ← a guess would record distance nobody walked
+  - The question shows for each of the two its distance, its time and roughly how much route only it holds, and says that the other one's own part is lost. Neither is preselected, and both stay stored until the owner continues or finishes with the chosen one.
 - WALK-9 [o] A walk shorter than the minimum counted distance is saved to History but earns nothing. →= MOTIVE-2
 - WALK-10 [o] History opens with the territory card →=WALK-14 and lists finished walks, newest first: date, distance, duration. A walk opens to its route on the map.
 - WALK-11 [?] Deleting a walk record. Not offered in v1 until the owner decides how deletion affects stamps and streaks.
@@ -50,10 +53,11 @@ gusta-first: [1, 2, 3]
 
 ## flow
 - walk: start → permission(granted|refused) → walking(pause|resume) → finish → result
-- recover: open app → unfinished walk found → (continue|finish)
+- recover: open app → unfinished walk found → (record and copy cannot be joined: choose one) → (continue|finish)
 
 ## chg
 - r1 261224 initial
 - r2 261225 WALK-14+ territory from all saved routes; WALK-15+ WALK-16+ owner's steps and dog's steps; WALK-3✎ + dog's steps live; WALK-8✎ goal outcome and stamp → also added territory, steps and ratio; WALK-10✎ list only → territory card above the list; WALK-13✎ step counting no longer excluded
 - r3 261225 WALK-8✎ finishing always saves and replaces → not saved while the profile cannot be read, and a second finish keeps the first goal and ratio
 - r4 261225 WALK-8✎ a saved walk offered back continues from its unfinished copy → from the saved record
+- r5 261225 WALK-8✎ a saved walk offered back continues from its saved record → from the record joined with what only the copy holds; the owner chooses when they cannot be joined
