@@ -38,6 +38,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T019 | Location help steps as an unnumbered list | DESIGN | T018 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

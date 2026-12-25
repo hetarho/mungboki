@@ -8,7 +8,7 @@ gusta-kind: review
 Yammy run muxtlg4p, candidate 7 (level product, focus: visual completeness with Codex image generation). The location help is a block of unnumbered paragraphs at the moment the owner is stuck. This candidate builds on candidate 6 and contains candidates 1, 4, 5 and 6: choose one of 1, 4, 5, 6 or 7.
 
 ## findings
-- F1 [o] P3 web/src/features/walk/LocationHelp.tsx:24-38: the permission steps for both phones render as plain paragraphs under a bold title ← a blocked owner who cannot read the fix quickly gives up on the walk (VISION-3) →T018
+- F1 [o] P3 web/src/features/walk/LocationHelp.tsx:24-38: the permission steps for both phones render as plain paragraphs under a bold title ← a blocked owner who cannot read the fix quickly gives up on the walk (VISION-3) →T018 →T019
 - F2 [?] P3 web/src/features/history/HistoryScreen.tsx: load-failure and missing states on Home, History, walk detail, walk result and My dog are single sentences in white cards ← a shared notice with a picture would touch five screens; left as a suggestion for the owner
 
 ## notes
