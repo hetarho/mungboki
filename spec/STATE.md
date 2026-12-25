@@ -35,11 +35,10 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | One-line artwork assets and the Artwork component | ARCH DESIGN | T020 | todo |
-| T020 | Warm grey and brown color tokens in the shared UI | DESIGN | - | doing@261225.dsn |
 | T021 | Brown hierarchy and the primary-colour limit on every screen | DESIGN | T020 | todo |
 | T022 | Pictures, logo and the name 멍보기 on the screens | DESIGN | T009 T021 | todo |
 
 ## next
-- gusta-implement-task T020
+- gusta-implement-task T009 T021
 - Decide WALK-11 (deleting a walk record) with the owner.
 - ideation dog-character stays ready: app icon, breed-specific pictures (DOG) and Yammy candidates 2 and 3 are undecided.
