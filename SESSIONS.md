@@ -26,6 +26,7 @@ gusta-kind: sessions
 - 261225 decided T020: 비활성 버튼 배경 색은? → line 배경에 ink 글자. 대안: sub 배경 유지. 이유: DESIGN-2가 비활성 상태를 line으로 정함
 - 261225 decided DESIGN-9: 강아지 등록 화면에 로고와 아바타 그림이 함께 primary를 써도 되는가? → 둘 다 유지(버튼 포함 3곳). 대안: 아바타의 primary 제거. 이유: 3곳 한도 안이고 DESIGN-7은 그림마다 primary 한 부분을 요구함
 - 261225 suggest -: Yammy mb7k2q9x left two differentiators unbuilt because they change the stored walk or dog record: 킁킁 타임 (sniff stops counted live; a saved route cannot tell a stop from a pause or lost signal) and a dog size choice of its own for 멍보 (now inferred from the breed text). Both need the owner's decision on the storage format.
+- 261225 decided AUTH-1: 백엔드가 없는데 로그인 페이지는 어떻게 동작하나? → 입력칸 없이 로그인 버튼 하나, 누르면 이 휴대폰에서 바로 로그인(대안: 이메일·비밀번호 칸을 두고 아무 값이나 통과). 이유: 확인하지 않는 비밀번호 칸은 실제 비밀번호를 적게 만듦
 
 ## log
 - 261225 gusta-update-ssot VISION ARCH DESIGN DOG WALK MOTIVE + gusta-create-ssot AUTH start
