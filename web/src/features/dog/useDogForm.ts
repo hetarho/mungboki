@@ -15,6 +15,7 @@ export type DogFormDeps = {
 
 export function useDogForm(saved: Dog | null, { dogs, resizePhoto, currentYear, onSaved }: DogFormDeps) {
   const [draft, setDraft] = useState(() => draftOf(saved))
+  const [savedBreed, setSavedBreed] = useState(saved?.breed)
   const [busy, setBusy] = useState(false)
   const [outcome, setOutcome] = useState<DogFormOutcome | null>(null)
 
@@ -39,12 +40,15 @@ export function useDogForm(saved: Dog | null, { dogs, resizePhoto, currentYear, 
     setBusy(false)
     if (!written.ok) return setOutcome(written.error)
     setDraft(draftOf(dog.value))
+    setSavedBreed(dog.value.breed)
     setOutcome('saved')
     onSaved?.()
   }
 
   return {
     draft,
+    /** The breed in the stored profile, not the one being typed. */
+    savedBreed,
     busy,
     outcome,
     canSave: !busy && draft.name.trim() !== '',

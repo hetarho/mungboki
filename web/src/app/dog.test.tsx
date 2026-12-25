@@ -125,6 +125,16 @@ describe('My dog (DOG-1, DOG-2, DOG-3)', () => {
     })
   })
 
+  it('says which size the paw steps of the saved breed use (MOTIVE-10)', async () => {
+    await openApp(memoryDogs(saved).dogs, ROUTE_PATHS.dog)
+    const sizeLine = () => screen.getByText(/^멍보는/).textContent
+    expect(sizeLine()).toBe('멍보는 소형견 걸음으로 어림해서 세요.')
+    await type('견종 (선택)', '골든 리트리버')
+    expect(sizeLine()).toContain('소형견')
+    await tap('저장하기')
+    expect(sizeLine()).toContain('대형견')
+  })
+
   it.each([
     { from: 1, control: '목표 줄이기', limit: '0.5 km' },
     { from: 9.5, control: '목표 늘리기', limit: '10.0 km' },

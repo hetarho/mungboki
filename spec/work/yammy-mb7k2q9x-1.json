@@ -1,0 +1,1254 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T16:07:12.435Z",
+  "sourceCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+  "group": {
+    "id": "yammy-mb7k2q9x-1",
+    "branch": "yammy/mb7k2q9x/1",
+    "status": "active",
+    "createdAt": "2026-12-25T16:01:31.823Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T023"
+    ],
+    "runner": {
+      "id": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T16:01:38.148Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "group": "yammy-mb7k2q9x-1",
+      "taskId": "T023",
+      "tasks": [
+        "T023"
+      ],
+      "lane": null,
+      "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/worker-1",
+      "contributors": [
+        "759a0d39-94d3-4aeb-89e5-f9ab79099fef/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T16:01:38.218Z",
+      "startCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+      "verifiedCommit": "497ed9b5cfaf525ec90c4222e32db4380d8be377",
+      "submittedBase": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+      "submissionId": "52cecdfe-b8ca-4078-bfbb-91a2d2bd50b6",
+      "submittedAt": "2026-12-25T16:06:48.851Z",
+      "risk": null,
+      "dispatch": {
+        "id": "b9852872-2fe3-406c-9c4c-9a276da3b3e9",
+        "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T16:06:49.151Z",
+        "finishedAt": "2026-12-25T16:07:12.199Z",
+        "error": null,
+        "summary": "T023 at 497ed9b5 displays estimated paw steps on Walking, Result and Home, and addresses both findings from the prior review. Worker evidence reports lint, build, 204 tests and the server syntax check passing. Browser layout was not inspected; the coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "d5daff1d-cecd-425a-a684-72a7e04c4ad0",
+        "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T023 at 497ed9b5 displays estimated paw steps on Walking, Result and Home, and addresses both findings from the prior review. Worker evidence reports lint, build, 204 tests and the server syntax check passing. Browser layout was not inspected; the coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "497ed9b5cfaf525ec90c4222e32db4380d8be377",
+        "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+        "submissionId": "52cecdfe-b8ca-4078-bfbb-91a2d2bd50b6",
+        "createdAt": "2026-12-25T16:06:49.024Z",
+        "finishedAt": "2026-12-25T16:07:12.190Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "a5015261-370e-4529-b716-f97e85f58c7b",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T023 at 9b1e33cf needs corrections to the Home count, result celebration, and step calculation. Worker evidence reports lint, build, 188 tests, and the server syntax check passing; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/features/home/HomeScreen.tsx:57",
+              "message": "T023: Before the first saved walk, Home shows an invitation instead of today's estimated count. The acceptance criteria require today's 멍보 on Home, including the zero-distance case. Show the formatted 약 0 count on the first-day screen and verify that state."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/features/walk/WalkResultScreen.tsx:82",
+              "message": "T023: When an earlier walk's result is opened after today's walks have reached 10,000 멍보, isToday suppresses the celebration even though the requirement uses today's total. Calculate today's distance using the current time independently of the displayed walk and show the celebration when it reaches the limit; verify this case and the below-limit case."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/pawSteps/pawSteps.ts:5",
+              "message": "T023: Floating-point division can lose a completed step at exact decimal boundaries: pawSteps(100.8, 'small') returns 1,007 rather than 1,008. Make the calculation robust at step boundaries without rounding genuinely incomplete steps up, and verify both sides of a boundary."
+            }
+          ],
+          "commit": "9b1e33cf2e3fccadc279792196b4504fa254d8aa",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "738c92c2-bce1-4b89-92b0-320347921654",
+          "createdAt": "2026-12-25T16:04:15.093Z",
+          "finishedAt": "2026-12-25T16:04:56.190Z",
+          "invalidatedAt": "2026-12-25T16:04:56.231Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "8e52cddc-22dd-4265-9177-c6581107c547",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T023 at bfc01a8e displays estimated paw steps on Walking, Result and Home, but its rounding can count an unfinished step and the required breed-table test coverage is incomplete. Worker evidence reports lint, build, 195 tests and the server syntax check passing; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/pawSteps/pawSteps.ts:6",
+              "message": "T023: The fixed tolerance rounds genuinely incomplete steps up. For example, 0.09999995 m for a small dog returns 1 instead of 0, and 999.99999995 m returns 10,000 and triggers the celebration early. Preserve completed decimal boundaries without rounding genuinely incomplete steps up, and verify both sides of the boundary."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/pawSteps/pawSteps.test.ts:27",
+              "message": "T023: The acceptance criteria require unit tests over the breed table, but the tests cover only a subset of the required names; for example, 말티푸, 퍼그, 프렌치불독 and 말라뮤트 are untested. Verify every required table entry against its expected size, including the existing space, case and unknown-breed cases."
+            }
+          ],
+          "commit": "bfc01a8e34110dcdf7d0c6c56b6dafdc16abab82",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "4f8ca900-c2af-463b-ab86-0616d1c751ac",
+          "createdAt": "2026-12-25T16:05:32.989Z",
+          "finishedAt": "2026-12-25T16:06:06.629Z",
+          "invalidatedAt": "2026-12-25T16:06:06.686Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T023",
+          "commit": "497ed9b5cfaf525ec90c4222e32db4380d8be377",
+          "at": "2026-12-25T16:06:48.842Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T16:06:45.564Z",
+              "finishedAt": "2026-12-25T16:06:48.766Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T16:06:45.564Z",
+          "finishedAt": "2026-12-25T16:06:48.766Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 305,
+      "at": "2026-12-25T16:01:31.840Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-1",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-mb7k2q9x-1",
+        "branch": "yammy/mb7k2q9x/1",
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:01:31.823Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T023"
+        ]
+      }
+    },
+    {
+      "sequence": 306,
+      "at": "2026-12-25T16:01:31.872Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-1",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 307,
+      "at": "2026-12-25T16:01:38.153Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:01:38.148Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 308,
+      "at": "2026-12-25T16:01:38.218Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "55863297-4ddb-4e74-8930-adc4f1299255",
+        "group": "yammy-mb7k2q9x-1",
+        "taskId": "T023",
+        "tasks": [
+          "T023"
+        ],
+        "lane": null,
+        "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/worker-1",
+        "contributors": [
+          "759a0d39-94d3-4aeb-89e5-f9ab79099fef/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:01:38.218Z",
+        "startCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1"
+      }
+    },
+    {
+      "sequence": 309,
+      "at": "2026-12-25T16:01:41.676Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 310,
+      "at": "2026-12-25T16:01:41.951Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "2b0c62a7-8fd3-47cc-b544-7ab981f45b2d",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:01:41.951Z"
+        }
+      }
+    },
+    {
+      "sequence": 311,
+      "at": "2026-12-25T16:01:41.966Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "2b0c62a7-8fd3-47cc-b544-7ab981f45b2d",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:01:41.951Z"
+        }
+      }
+    },
+    {
+      "sequence": 312,
+      "at": "2026-12-25T16:04:11.275Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 313,
+      "at": "2026-12-25T16:04:11.410Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 314,
+      "at": "2026-12-25T16:04:11.435Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 315,
+      "at": "2026-12-25T16:04:14.936Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "9b1e33cf2e3fccadc279792196b4504fa254d8aa",
+        "submittedBase": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+        "submissionId": "738c92c2-bce1-4b89-92b0-320347921654",
+        "submittedAt": "2026-12-25T16:04:14.936Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T023",
+            "commit": "9b1e33cf2e3fccadc279792196b4504fa254d8aa",
+            "at": "2026-12-25T16:04:14.926Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:04:11.501Z",
+                "finishedAt": "2026-12-25T16:04:14.856Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:04:11.501Z",
+            "finishedAt": "2026-12-25T16:04:14.856Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 316,
+      "at": "2026-12-25T16:04:14.944Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "2b0c62a7-8fd3-47cc-b544-7ab981f45b2d",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:01:41.951Z",
+          "finishedAt": "2026-12-25T16:04:14.944Z",
+          "error": null,
+          "summary": "T023 구현을 마쳤습니다. 산책 중 화면, 산책 결과, 홈에 멍보가 \"약 N\"으로 표시됩니다.\n\n- 계산: 거리를 견종 크기별 걸음 길이로 나눠 내림합니다. 모르는 견종이나 빈 견종은 소형견으로 셉니다. 설정과 견종 표는 `web/src/domain/pawSteps/`에 있습니다.\n- 만보: 오늘 멍보가 10,000 이상이면 홈과 결과 화면에 축하 한 줄이 나오고, 그보다 적으면 만보 이야기는 나오지 않습니다.\n- 우리 강아지: 저장된 견종을 어느 크기로 세는지 한 줄로 보여 주고, 저장하면 바로 바뀝니다.\n- 저장 형식은 그대로이며 `web/src/data/`는 수정하지 않았습니다.\n\n검사: `vibe check --tier task`로 lint, 타입 검사, 관련 Vitest를 돌렸습니다. 첫 실행은 85개 중 84개가 통과했고, 새로 쓴 산책 중 화면 테스트 1개가 기댓값 문제로 실패했습니다. 첫 수정에서 기댓값을 잘못 적어 한 번 더 실패했고, 다시 고친 뒤 lint, 타입 검사와 해당 파일의 19개 테스트가 모두 통과했습니다. 첫 실행 뒤에는 테스트 코드만 바꿨습니다.\n\n남은 점:\n- 빌드, 전체 테스트, 서버 문법 검사는 돌리지 않았고 공동 최종 관문에 맡깁니다.\n- 화면 배치는 브라우저로 확인하지 않았습니다.\n- 산책 기록이 하나도 없는 첫날 홈에는 \"약 0\" 대신 멍보를 소개하는 문장이 나옵니다.\n- 지난 날짜의 산책 결과에는 만보 축하가 나오지 않습니다. MOTIVE-10이 만보를 '오늘' 기준으로 정했기 때문입니다."
+        }
+      }
+    },
+    {
+      "sequence": 317,
+      "at": "2026-12-25T16:04:15.093Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "a5015261-370e-4529-b716-f97e85f58c7b",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "reviewing",
+          "commit": "9b1e33cf2e3fccadc279792196b4504fa254d8aa",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "738c92c2-bce1-4b89-92b0-320347921654",
+          "createdAt": "2026-12-25T16:04:15.093Z"
+        }
+      }
+    },
+    {
+      "sequence": 318,
+      "at": "2026-12-25T16:04:15.210Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "c7098ccf-d242-400f-9f6c-912deb80b74a",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:04:15.210Z"
+        }
+      }
+    },
+    {
+      "sequence": 319,
+      "at": "2026-12-25T16:04:15.224Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "c7098ccf-d242-400f-9f6c-912deb80b74a",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:04:15.210Z"
+        }
+      }
+    },
+    {
+      "sequence": 320,
+      "at": "2026-12-25T16:04:56.190Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T023 at 9b1e33cf needs corrections to the Home count, result celebration, and step calculation. Worker evidence reports lint, build, 188 tests, and the server syntax check passing; the coordinator host owns the final gate.",
+        "review": {
+          "id": "a5015261-370e-4529-b716-f97e85f58c7b",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T023 at 9b1e33cf needs corrections to the Home count, result celebration, and step calculation. Worker evidence reports lint, build, 188 tests, and the server syntax check passing; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/features/home/HomeScreen.tsx:57",
+              "message": "T023: Before the first saved walk, Home shows an invitation instead of today's estimated count. The acceptance criteria require today's 멍보 on Home, including the zero-distance case. Show the formatted 약 0 count on the first-day screen and verify that state."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/features/walk/WalkResultScreen.tsx:82",
+              "message": "T023: When an earlier walk's result is opened after today's walks have reached 10,000 멍보, isToday suppresses the celebration even though the requirement uses today's total. Calculate today's distance using the current time independently of the displayed walk and show the celebration when it reaches the limit; verify this case and the below-limit case."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/pawSteps/pawSteps.ts:5",
+              "message": "T023: Floating-point division can lose a completed step at exact decimal boundaries: pawSteps(100.8, 'small') returns 1,007 rather than 1,008. Make the calculation robust at step boundaries without rounding genuinely incomplete steps up, and verify both sides of a boundary."
+            }
+          ],
+          "commit": "9b1e33cf2e3fccadc279792196b4504fa254d8aa",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "738c92c2-bce1-4b89-92b0-320347921654",
+          "createdAt": "2026-12-25T16:04:15.093Z",
+          "finishedAt": "2026-12-25T16:04:56.190Z"
+        }
+      }
+    },
+    {
+      "sequence": 321,
+      "at": "2026-12-25T16:04:56.198Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "c7098ccf-d242-400f-9f6c-912deb80b74a",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:04:15.210Z",
+          "finishedAt": "2026-12-25T16:04:56.198Z",
+          "error": null,
+          "summary": "T023 at 9b1e33cf needs corrections to the Home count, result celebration, and step calculation. Worker evidence reports lint, build, 188 tests, and the server syntax check passing; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 322,
+      "at": "2026-12-25T16:04:56.231Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "a5015261-370e-4529-b716-f97e85f58c7b",
+            "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T023 at 9b1e33cf needs corrections to the Home count, result celebration, and step calculation. Worker evidence reports lint, build, 188 tests, and the server syntax check passing; the coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/features/home/HomeScreen.tsx:57",
+                "message": "T023: Before the first saved walk, Home shows an invitation instead of today's estimated count. The acceptance criteria require today's 멍보 on Home, including the zero-distance case. Show the formatted 약 0 count on the first-day screen and verify that state."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/features/walk/WalkResultScreen.tsx:82",
+                "message": "T023: When an earlier walk's result is opened after today's walks have reached 10,000 멍보, isToday suppresses the celebration even though the requirement uses today's total. Calculate today's distance using the current time independently of the displayed walk and show the celebration when it reaches the limit; verify this case and the below-limit case."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/domain/pawSteps/pawSteps.ts:5",
+                "message": "T023: Floating-point division can lose a completed step at exact decimal boundaries: pawSteps(100.8, 'small') returns 1,007 rather than 1,008. Make the calculation robust at step boundaries without rounding genuinely incomplete steps up, and verify both sides of a boundary."
+              }
+            ],
+            "commit": "9b1e33cf2e3fccadc279792196b4504fa254d8aa",
+            "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+            "submissionId": "738c92c2-bce1-4b89-92b0-320347921654",
+            "createdAt": "2026-12-25T16:04:15.093Z",
+            "finishedAt": "2026-12-25T16:04:56.190Z",
+            "invalidatedAt": "2026-12-25T16:04:56.231Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 323,
+      "at": "2026-12-25T16:04:56.334Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "0966c161-fa54-4a28-adb2-0c83f02c3741",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:04:56.334Z"
+        }
+      }
+    },
+    {
+      "sequence": 324,
+      "at": "2026-12-25T16:04:56.348Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "0966c161-fa54-4a28-adb2-0c83f02c3741",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:04:56.334Z"
+        }
+      }
+    },
+    {
+      "sequence": 325,
+      "at": "2026-12-25T16:05:29.379Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 326,
+      "at": "2026-12-25T16:05:29.510Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 327,
+      "at": "2026-12-25T16:05:29.532Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 328,
+      "at": "2026-12-25T16:05:32.827Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "4f8ca900-c2af-463b-ab86-0616d1c751ac",
+        "submittedAt": "2026-12-25T16:05:32.827Z",
+        "steps": [
+          {
+            "taskId": "T023",
+            "commit": "bfc01a8e34110dcdf7d0c6c56b6dafdc16abab82",
+            "at": "2026-12-25T16:05:32.819Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:05:29.599Z",
+                "finishedAt": "2026-12-25T16:05:32.747Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:05:29.599Z",
+            "finishedAt": "2026-12-25T16:05:32.747Z"
+          }
+        ],
+        "verifiedCommit": "bfc01a8e34110dcdf7d0c6c56b6dafdc16abab82"
+      }
+    },
+    {
+      "sequence": 329,
+      "at": "2026-12-25T16:05:32.837Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "0966c161-fa54-4a28-adb2-0c83f02c3741",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:04:56.334Z",
+          "finishedAt": "2026-12-25T16:05:32.837Z",
+          "error": null,
+          "summary": "리뷰에서 지적한 P2 세 건을 모두 고치고, 각각 테스트를 추가했습니다.\n\n- 홈: 첫 산책 전에도 \"오늘 멍보 약 0\"이 나옵니다. 첫날 안내 문장은 그대로 함께 보입니다.\n- 산책 결과: 만보 축하를 보고 있는 산책의 날짜가 아니라 오늘 합계로 판단합니다. 지난 산책의 결과를 열었을 때 오늘 1,000 m면 축하가 나오고 999 m면 나오지 않는 것을 확인했습니다.\n- 걸음 계산: 소수점 오차로 다 걸은 한 걸음이 빠지지 않습니다. 소형견 기준 100.8 m는 1,008보, 100.7999 m는 1,007보입니다. 오차를 흡수하려고 한 걸음의 백만분의 1까지만 허용하며, 이 값은 설정의 `roundingTolerance`입니다.\n\n검사: `vibe check --tier task`로 lint, 타입 검사, 관련 Vitest 92개(11개 파일)가 모두 통과했습니다. 그 뒤에는 코드 주석 한 줄의 위치만 옮겼습니다. `web/src/data/`는 수정하지 않았습니다.\n\n이번 수정분에 대한 빌드, 전체 테스트, 서버 문법 검사는 돌리지 않았고 공동 최종 관문에 맡깁니다. 화면 배치는 브라우저로 확인하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 330,
+      "at": "2026-12-25T16:05:32.989Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "8e52cddc-22dd-4265-9177-c6581107c547",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "reviewing",
+          "commit": "bfc01a8e34110dcdf7d0c6c56b6dafdc16abab82",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "4f8ca900-c2af-463b-ab86-0616d1c751ac",
+          "createdAt": "2026-12-25T16:05:32.989Z"
+        }
+      }
+    },
+    {
+      "sequence": 331,
+      "at": "2026-12-25T16:05:33.111Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "030090cc-db1e-41cb-8bb4-df5189acaee6",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:05:33.111Z"
+        }
+      }
+    },
+    {
+      "sequence": 332,
+      "at": "2026-12-25T16:05:33.123Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "030090cc-db1e-41cb-8bb4-df5189acaee6",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:05:33.111Z"
+        }
+      }
+    },
+    {
+      "sequence": 333,
+      "at": "2026-12-25T16:06:06.629Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T023 at bfc01a8e displays estimated paw steps on Walking, Result and Home, but its rounding can count an unfinished step and the required breed-table test coverage is incomplete. Worker evidence reports lint, build, 195 tests and the server syntax check passing; the coordinator host owns the final gate.",
+        "review": {
+          "id": "8e52cddc-22dd-4265-9177-c6581107c547",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T023 at bfc01a8e displays estimated paw steps on Walking, Result and Home, but its rounding can count an unfinished step and the required breed-table test coverage is incomplete. Worker evidence reports lint, build, 195 tests and the server syntax check passing; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/pawSteps/pawSteps.ts:6",
+              "message": "T023: The fixed tolerance rounds genuinely incomplete steps up. For example, 0.09999995 m for a small dog returns 1 instead of 0, and 999.99999995 m returns 10,000 and triggers the celebration early. Preserve completed decimal boundaries without rounding genuinely incomplete steps up, and verify both sides of the boundary."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/pawSteps/pawSteps.test.ts:27",
+              "message": "T023: The acceptance criteria require unit tests over the breed table, but the tests cover only a subset of the required names; for example, 말티푸, 퍼그, 프렌치불독 and 말라뮤트 are untested. Verify every required table entry against its expected size, including the existing space, case and unknown-breed cases."
+            }
+          ],
+          "commit": "bfc01a8e34110dcdf7d0c6c56b6dafdc16abab82",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "4f8ca900-c2af-463b-ab86-0616d1c751ac",
+          "createdAt": "2026-12-25T16:05:32.989Z",
+          "finishedAt": "2026-12-25T16:06:06.629Z"
+        }
+      }
+    },
+    {
+      "sequence": 334,
+      "at": "2026-12-25T16:06:06.643Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "030090cc-db1e-41cb-8bb4-df5189acaee6",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:05:33.111Z",
+          "finishedAt": "2026-12-25T16:06:06.643Z",
+          "error": null,
+          "summary": "T023 at bfc01a8e displays estimated paw steps on Walking, Result and Home, but its rounding can count an unfinished step and the required breed-table test coverage is incomplete. Worker evidence reports lint, build, 195 tests and the server syntax check passing; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 335,
+      "at": "2026-12-25T16:06:06.686Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "a5015261-370e-4529-b716-f97e85f58c7b",
+            "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T023 at 9b1e33cf needs corrections to the Home count, result celebration, and step calculation. Worker evidence reports lint, build, 188 tests, and the server syntax check passing; the coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/features/home/HomeScreen.tsx:57",
+                "message": "T023: Before the first saved walk, Home shows an invitation instead of today's estimated count. The acceptance criteria require today's 멍보 on Home, including the zero-distance case. Show the formatted 약 0 count on the first-day screen and verify that state."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/features/walk/WalkResultScreen.tsx:82",
+                "message": "T023: When an earlier walk's result is opened after today's walks have reached 10,000 멍보, isToday suppresses the celebration even though the requirement uses today's total. Calculate today's distance using the current time independently of the displayed walk and show the celebration when it reaches the limit; verify this case and the below-limit case."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/domain/pawSteps/pawSteps.ts:5",
+                "message": "T023: Floating-point division can lose a completed step at exact decimal boundaries: pawSteps(100.8, 'small') returns 1,007 rather than 1,008. Make the calculation robust at step boundaries without rounding genuinely incomplete steps up, and verify both sides of a boundary."
+              }
+            ],
+            "commit": "9b1e33cf2e3fccadc279792196b4504fa254d8aa",
+            "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+            "submissionId": "738c92c2-bce1-4b89-92b0-320347921654",
+            "createdAt": "2026-12-25T16:04:15.093Z",
+            "finishedAt": "2026-12-25T16:04:56.190Z",
+            "invalidatedAt": "2026-12-25T16:04:56.231Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "8e52cddc-22dd-4265-9177-c6581107c547",
+            "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T023 at bfc01a8e displays estimated paw steps on Walking, Result and Home, but its rounding can count an unfinished step and the required breed-table test coverage is incomplete. Worker evidence reports lint, build, 195 tests and the server syntax check passing; the coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/pawSteps/pawSteps.ts:6",
+                "message": "T023: The fixed tolerance rounds genuinely incomplete steps up. For example, 0.09999995 m for a small dog returns 1 instead of 0, and 999.99999995 m returns 10,000 and triggers the celebration early. Preserve completed decimal boundaries without rounding genuinely incomplete steps up, and verify both sides of the boundary."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/domain/pawSteps/pawSteps.test.ts:27",
+                "message": "T023: The acceptance criteria require unit tests over the breed table, but the tests cover only a subset of the required names; for example, 말티푸, 퍼그, 프렌치불독 and 말라뮤트 are untested. Verify every required table entry against its expected size, including the existing space, case and unknown-breed cases."
+              }
+            ],
+            "commit": "bfc01a8e34110dcdf7d0c6c56b6dafdc16abab82",
+            "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+            "submissionId": "4f8ca900-c2af-463b-ab86-0616d1c751ac",
+            "createdAt": "2026-12-25T16:05:32.989Z",
+            "finishedAt": "2026-12-25T16:06:06.629Z",
+            "invalidatedAt": "2026-12-25T16:06:06.686Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 336,
+      "at": "2026-12-25T16:06:06.804Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "48ee7dfb-501a-4020-b9bb-d975ce63f2f4",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:06:06.804Z"
+        }
+      }
+    },
+    {
+      "sequence": 337,
+      "at": "2026-12-25T16:06:06.817Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "48ee7dfb-501a-4020-b9bb-d975ce63f2f4",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:06:06.804Z"
+        }
+      }
+    },
+    {
+      "sequence": 338,
+      "at": "2026-12-25T16:06:45.326Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 339,
+      "at": "2026-12-25T16:06:45.468Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 340,
+      "at": "2026-12-25T16:06:45.492Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 341,
+      "at": "2026-12-25T16:06:48.851Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "52cecdfe-b8ca-4078-bfbb-91a2d2bd50b6",
+        "submittedAt": "2026-12-25T16:06:48.851Z",
+        "steps": [
+          {
+            "taskId": "T023",
+            "commit": "497ed9b5cfaf525ec90c4222e32db4380d8be377",
+            "at": "2026-12-25T16:06:48.842Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:06:45.564Z",
+                "finishedAt": "2026-12-25T16:06:48.766Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:06:45.564Z",
+            "finishedAt": "2026-12-25T16:06:48.766Z"
+          }
+        ],
+        "verifiedCommit": "497ed9b5cfaf525ec90c4222e32db4380d8be377"
+      }
+    },
+    {
+      "sequence": 342,
+      "at": "2026-12-25T16:06:48.860Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "48ee7dfb-501a-4020-b9bb-d975ce63f2f4",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:06:06.804Z",
+          "finishedAt": "2026-12-25T16:06:48.860Z",
+          "error": null,
+          "summary": "두 번째 리뷰의 P2 두 건을 고쳤습니다.\n\n- 걸음 계산: 오차 허용치를 없앴습니다. 걸음 길이를 cm 정수(10, 16, 24)로 두고, 그 걸음 수만큼의 거리를 실제로 걸었는지 비교합니다. 소형견 기준으로 0.09999995 m는 0보, 999.99999995 m는 9,999보라서 만보 축하가 일찍 나오지 않습니다. 딱 떨어지는 100.8 m는 그대로 1,008보입니다. 크기마다 1보부터 20,000보까지 경계 값과 그보다 1e-9 m 짧은 값을 테스트했습니다.\n- 견종 표: 태스크가 요구한 견종 25개를 모두 기대 크기와 대조하고, 표에 실제로 들어 있는지도 확인합니다. 띄어쓰기, 대소문자, 모르는 견종 테스트는 그대로 있습니다.\n\n검사: `vibe check --tier task`로 lint, 타입 검사, 관련 Vitest 101개(11개 파일)가 모두 통과했습니다. `web/src/data/`는 수정하지 않았습니다.\n\n남은 점:\n- 이번 수정분에 대한 빌드, 전체 테스트, 서버 문법 검사는 돌리지 않았고 공동 최종 관문에 맡깁니다.\n- 화면 배치는 브라우저로 확인하지 않았습니다.\n- 하루 합계는 여러 산책 거리를 소수로 더한 값이라, 합계가 걸음 경계 바로 아래로 떨어지면 1보 적게 나올 수 있습니다."
+        }
+      }
+    },
+    {
+      "sequence": 343,
+      "at": "2026-12-25T16:06:49.024Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "d5daff1d-cecd-425a-a684-72a7e04c4ad0",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "reviewing",
+          "commit": "497ed9b5cfaf525ec90c4222e32db4380d8be377",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "52cecdfe-b8ca-4078-bfbb-91a2d2bd50b6",
+          "createdAt": "2026-12-25T16:06:49.024Z"
+        }
+      }
+    },
+    {
+      "sequence": 344,
+      "at": "2026-12-25T16:06:49.151Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b9852872-2fe3-406c-9c4c-9a276da3b3e9",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:06:49.151Z"
+        }
+      }
+    },
+    {
+      "sequence": 345,
+      "at": "2026-12-25T16:06:49.164Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b9852872-2fe3-406c-9c4c-9a276da3b3e9",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:06:49.151Z"
+        }
+      }
+    },
+    {
+      "sequence": 346,
+      "at": "2026-12-25T16:07:12.190Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "d5daff1d-cecd-425a-a684-72a7e04c4ad0",
+          "owner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T023 at 497ed9b5 displays estimated paw steps on Walking, Result and Home, and addresses both findings from the prior review. Worker evidence reports lint, build, 204 tests and the server syntax check passing. Browser layout was not inspected; the coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "497ed9b5cfaf525ec90c4222e32db4380d8be377",
+          "baseCommit": "8e2966aa947549809c06c4a9adbac302b29e32d1",
+          "submissionId": "52cecdfe-b8ca-4078-bfbb-91a2d2bd50b6",
+          "createdAt": "2026-12-25T16:06:49.024Z",
+          "finishedAt": "2026-12-25T16:07:12.190Z"
+        }
+      }
+    },
+    {
+      "sequence": 347,
+      "at": "2026-12-25T16:07:12.199Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "b9852872-2fe3-406c-9c4c-9a276da3b3e9",
+          "runner": "759a0d39-94d3-4aeb-89e5-f9ab79099fef",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:06:49.151Z",
+          "finishedAt": "2026-12-25T16:07:12.199Z",
+          "error": null,
+          "summary": "T023 at 497ed9b5 displays estimated paw steps on Walking, Result and Home, and addresses both findings from the prior review. Worker evidence reports lint, build, 204 tests and the server syntax check passing. Browser layout was not inspected; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 348,
+      "at": "2026-12-25T16:07:12.241Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-1",
+      "attemptId": "55863297-4ddb-4e74-8930-adc4f1299255",
+      "taskId": "T023",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

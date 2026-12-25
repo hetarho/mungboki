@@ -108,3 +108,8 @@
   color: var(--color-sub);
   text-align: center;
 }
+
+.hint {
+  margin: 0;
+  color: var(--color-sub);
+}

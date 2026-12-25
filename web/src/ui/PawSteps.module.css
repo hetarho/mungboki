@@ -1,0 +1,19 @@
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+}
+
+.steps {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.celebration {
+  margin: 0 0 var(--space-md);
+  color: var(--color-accent);
+  font-weight: 700;
+}

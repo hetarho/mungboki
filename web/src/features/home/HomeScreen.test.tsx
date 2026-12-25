@@ -59,6 +59,7 @@ const card = (title: string) => {
   if (!section) throw new Error(`no card titled ${title}`)
   return section
 }
+const todayPawSteps = () => screen.getByText('오늘 멍보').nextElementSibling?.textContent
 const stamps = () =>
   within(card('이번 주 도장'))
     .getAllByRole('listitem')
@@ -101,16 +102,35 @@ describe('home', () => {
     expect(screen.getByText('목표 달성!')).toBeDefined()
   })
 
+  it("shows today's paw steps and celebrates 만보 in one line (MOTIVE-10)", async () => {
+    await open([walk(24, 600, 9), walk(24, 400, 13), walk(23, 700)])
+    expect(todayPawSteps()).toBe('약 10,000')
+    expect(screen.getAllByText(/만보/).map((line) => line.textContent)).toEqual([
+      '뭉치랑 오늘 만보를 채웠어요. 대단한 발걸음이에요!',
+    ])
+  })
+
+  it.each([
+    { breed: undefined, meters: 999, steps: '약 9,990' },
+    { breed: '웰시 코기', meters: 1_000, steps: '약 6,250' },
+  ])('says nothing about 만보 at $steps', async ({ breed, meters, steps }) => {
+    await open([walk(24, meters), walk(23, 5_000)], { ...mungchi, breed })
+    expect(todayPawSteps()).toBe(steps)
+    expect(screen.queryByText(/만보/)).toBeNull()
+  })
+
   it('shows a broken streak as a fresh start with the best kept (MOTIVE-4)', async () => {
     await open([walk(15, 500), walk(14, 500)])
     expect(card('연속 산책').textContent).toBe('연속 산책새로 시작최고 2일')
     expect(card('이번 주 거리').textContent).toBe('이번 주 거리첫 산책을 기다려요최고 산책 0.50 km')
   })
 
-  it('invites a first-day owner instead of showing zeros', async () => {
+  it('invites a first-day owner, with the paw steps as the only zero', async () => {
     await open([])
 
     expect(greeting()).toBe('뭉치랑 첫 산책, 가볍게 시작해 볼까요?')
+    expect(todayPawSteps()).toBe('약 0')
+    expect(screen.queryByText(/만보/)).toBeNull()
     expect(screen.getByText('0.30 km만 걸어도 첫 도장을 받아요.')).toBeDefined()
     expect(card('이번 주 거리').textContent).toBe('이번 주 거리첫 산책을 기다려요')
     expect(card('연속 산책').textContent).toBe('연속 산책첫 도장을 기다려요')

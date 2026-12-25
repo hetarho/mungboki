@@ -26,6 +26,11 @@ export function dailyGoalMetersOf(loaded: Result<Dog | null, StorageError>): num
   return goalKm * 1000
 }
 
+/** The breed as the owner typed it, if there is one to read. */
+export function dogBreedOf(loaded: Result<Dog | null, StorageError>): string | undefined {
+  return loaded.ok ? loaded.value?.breed : undefined
+}
+
 /** The name to call the dog by, also when no profile is saved or it cannot be read. */
 export function dogNameOf(loaded: Result<Dog | null, StorageError>): string {
   return loaded.ok && loaded.value ? loaded.value.name : DOG_CONFIG.unnamedName

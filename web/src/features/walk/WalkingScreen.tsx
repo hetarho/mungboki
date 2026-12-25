@@ -1,3 +1,4 @@
+import { PAW_STEP_CONFIG } from '../../domain/pawSteps/pawStepConfig.ts'
 import { distanceOnDayMeters } from '../../domain/walk/dayProgress.ts'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
 import { Button } from '../../ui/Button.tsx'
@@ -47,6 +48,7 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
         <LiveWalkView
           session={session}
           clock={walk.clock}
+          dogSize={day?.dogSize ?? PAW_STEP_CONFIG.defaultSize}
           today={
             day && {
               distanceMeters:

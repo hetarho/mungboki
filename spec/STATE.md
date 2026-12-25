@@ -40,9 +40,14 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
-| T023 | 멍보: estimated paw steps on Walking, Result and Home | MOTIVE WALK DOG DESIGN | - | todo |
+
+## work
+| id | workers | total | done | remaining | running | review | blocked | updated | history |
+|---|---|---|---|---|---|---|---|---|---|
+| yammy-mb7k2q9x-1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T16:07:12.435Z | [history](work/yammy-mb7k2q9x-1.json) |
 
 ## next
+- inspect work board for remaining tasks
 - gusta-implement-task T009
 - Decide WALK-11 (deleting a walk record) with the owner.
 - T009 waits for the Codex CLI on this machine.
