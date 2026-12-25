@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "packageName": "@haeram/gusta",
-  "packageVersion": "0.25.12",
-  "installedAt": "2026-12-25T11:54:03.195Z",
+  "packageVersion": "0.25.14",
+  "installedAt": "2026-12-25T17:15:39.080Z",
   "agents": [
     "claude"
   ],
   "agentVersions": {
-    "claude": "0.25.12"
+    "claude": "0.25.14"
   },
   "files": {
     ".claude/skills/gusta-config/SKILL.md": {
