@@ -40,7 +40,7 @@ gusta-registered: true
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | yammy-muxtlg4p-1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T05:37:40.859Z | [history](work/yammy-muxtlg4p-1.json) |
-| yammy-muxtlg4p-4 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T06:10:08.871Z | [history](work/yammy-muxtlg4p-4.json) |
+| yammy-muxtlg4p-4 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T06:10:17.130Z | [history](work/yammy-muxtlg4p-4.json) |
 
 ## next
 - inspect work board for remaining tasks
