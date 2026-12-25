@@ -17,3 +17,7 @@ Yammy run muxtlg4p, candidate 7 (level product, focus: visual completeness with 
 - Allowed change: T018 touches.
 - Checks: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js`; independent review of the final SHA. The look on a phone with location denied stays with the owner.
 - Measurement: not a performance change. Recorded instead: pixel size and bytes of the image, build output size.
+- Result: T018 and T019 done. T018: worker codex/gpt-6.2-sol@high generated the image with Codex image generation, reviewer claude/opus approved 200d7d4 and noted that numbering the iPhone and Android instructions reads as a sequence. T019 turned the list into an unnumbered one: worker claude/opus, reviewer codex/gpt-6.1-terra approved 384e1f2. The candidate 1, 4, 5 and 6 parts are the trees approved at c0aa625, ea4c86f, 39e6a84 and 2113e90. Later commits change only spec files.
+- Measured on the candidate head: location-help 1200x600 px 59,890 B (cap 131,072 B). Build against base 648d15a: JS 449.82 → 451.85 kB, CSS 22.24 → 23.14 kB, images 0 → 811.6 kB in eleven files. One build each.
+- Checks on the candidate head, whole branch from the same base: lint, build, 177 tests in 24 files and the server syntax check pass.
+- Left for the owner: the look on a phone with location denied (no browser was run here); F2.
