@@ -149,5 +149,12 @@
     "base": "de14843b3d9715b1278cf70ee2b4b5c47271a046",
     "candidate": "e33c9b47b46e744e666c56d941aab1936a63cbf5",
     "at": "2026-12-25T10:27:57.206Z"
+  },
+  "branches": {
+    "main-next": {
+      "land": "main",
+      "from": "82dcbbbe8fe06bfa063a68cc176aebd151c9ec1a",
+      "at": "2026-12-25T15:45:29.749Z"
+    }
   }
 }
