@@ -7,7 +7,7 @@ gusta-kind: sessions
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| dsn | srv2304254 | autopilot | 2026-12-25T15:45Z | 2026-12-25T15:46Z | T020 | gusta-session-start-dsn-35eb5907 | 495dbb5ef119 | b569cd76eba35f62e7707a33 |
+| dsn | srv2304254 | autopilot | 2026-12-25T15:45Z | 2026-12-25T15:46Z | - | gusta-session-start-dsn-35eb5907 | 3903c61daf8e | b569cd76eba35f62e7707a33 |
 
 ## inbox
 - 261224 decided T001: 시작 파비콘 제거를 위해 touches 밖 web/index.html 수정 여부: 파비콘 링크 삭제, lang=ko, 제목 "강아지 산책"으로 결정(대안: 시작 로고 유지). 이유: 시작 콘텐츠 제거가 완료기준이며 UI가 한국어이고 쉽게 되돌릴 수 있음
@@ -25,7 +25,13 @@ gusta-kind: sessions
 - 261225 suggest DESIGN-8: Yammy muxtlg4p: 지도 확대·축소 애니메이션(250ms)은 '동작 줄이기' 설정에서도 그대로입니다. 설정을 따르게 할지 정해 주세요. 불러오기 실패·기록 없음 화면 5곳에 그림을 넣는 안도 제안으로 남겼습니다
 - 261225 decided T020: 비활성 버튼 배경 색은? → line 배경에 ink 글자. 대안: sub 배경 유지. 이유: DESIGN-2가 비활성 상태를 line으로 정함
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T020 | dsn | gusta-session-start-dsn-35eb5907 | 3903c61daf8e | 2026-12-25T15:46Z |
+
 ## log
+- 261225 T020 done
 - 261225 gusta-update-ssot DESIGN r2 + gusta-create-task T009 T020 T021 T022 (ideation dog-character ready)
 - 261225 gusta-update-ssot DESIGN start
 - 261225 sketch dog-character start
