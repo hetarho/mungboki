@@ -4,7 +4,7 @@ import { MOTIVE_CONFIG } from './motivationConfig.ts'
 import { dayProgress, type CountedWalk } from './progress.ts'
 import { walkStreak } from './streak.ts'
 
-function timeOfDay(hour: number): 'morning' | 'afternoon' | 'evening' | 'night' {
+export function timeOfDay(hour: number): 'morning' | 'afternoon' | 'evening' | 'night' {
   if (hour < MOTIVE_CONFIG.morningFromHour || hour >= MOTIVE_CONFIG.nightFromHour) return 'night'
   if (hour < MOTIVE_CONFIG.afternoonFromHour) return 'morning'
   if (hour < MOTIVE_CONFIG.eveningFromHour) return 'afternoon'

@@ -18,6 +18,11 @@
   color: var(--color-sub);
 }
 
+.diary {
+  display: block;
+  margin: var(--space-sm) 0;
+}
+
 .numbers {
   display: flex;
   justify-content: space-between;

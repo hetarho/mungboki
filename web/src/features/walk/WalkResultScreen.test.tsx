@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { diaryLine } from '../../domain/motivation/diary.ts'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import { pointAt } from '../../domain/walk/trackPointFixture.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
@@ -69,6 +70,13 @@ describe('walk result (WALK-8)', () => {
     expect(onDone).toHaveBeenCalledOnce()
   })
 
+  it("shows the dog's diary line of this walk (MOTIVE-11)", async () => {
+    const walks = [walk(700, 24, 8), walk(400)]
+    await open(walks)
+    const title = screen.getByRole('heading', { name: '콩의 일기' })
+    expect(title.nextElementSibling?.textContent).toBe(diaryLine(walks[1], walks, koreaOffset))
+  })
+
   it('celebrates the goal met by the whole day (MOTIVE-3)', async () => {
     await open([walk(700, 24, 8), walk(400)])
     expect(stat('거리 (km)')).toBe('0.40')
@@ -101,7 +109,8 @@ describe('walk result (WALK-8)', () => {
     await open([walk(1_200, 23)])
     expect(shows('콩이랑 이날 목표를 다 걸었어요. 정말 멋져요!')).toBe(true)
     expect(shows('이날 도장을 받았어요!')).toBe(true)
-    expect(shows(/오늘/)).toBe(false)
+    // The diary line was written on that day, so it may say today.
+    expect(shows(/오늘 (목표|도장)/)).toBe(false)
   })
 
   it('says so when the walk is not there', async () => {

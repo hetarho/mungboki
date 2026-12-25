@@ -1,0 +1,11 @@
+.title {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-sub);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: 0;
+  font-weight: 700;
+}

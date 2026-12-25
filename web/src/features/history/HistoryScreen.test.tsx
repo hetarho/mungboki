@@ -3,6 +3,8 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { DogRepository } from '../../domain/dog.ts'
+import { diaryLine } from '../../domain/motivation/diary.ts'
+import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import type { Walk, WalkList, WalkRepository } from '../../domain/walk/walk.ts'
 import { HistoryScreen } from './HistoryScreen.tsx'
 
@@ -14,7 +16,7 @@ const dog: DogRepository = {
 }
 
 function walk(date: number, distanceMeters: number, durationMs: number): Walk {
-  const startedAt = new Date(2026, 11, date, 10).getTime()
+  const startedAt = koreaTime(date)
   return {
     id: String(date),
     startedAt,
@@ -38,6 +40,7 @@ async function open(result: Awaited<ReturnType<WalkRepository['list']>>) {
         <HistoryScreen
           walks={walks}
           dog={dog}
+          timezoneOffsetAt={koreaOffset}
           walkHref={(id) => `/walk-${id}`}
           onStartWalk={onStartWalk}
         />
@@ -52,12 +55,16 @@ function saved(list: Partial<WalkList>) {
 }
 
 describe('history (WALK-10)', () => {
-  it('lists walks newest first with date, distance and duration', async () => {
+  it('lists walks newest first with date, diary line, distance and duration', async () => {
     // `WalkRepository.list` gives them newest first.
-    await open(saved({ walks: [walk(24, 1_234, 754_000), walk(22, 80, 3_725_000)] }))
+    const first = walk(22, 80, 3_725_000)
+    const farthest = walk(24, 1_234, 754_000)
+    const walks = [farthest, first]
+    await open(saved({ walks }))
+    expect(screen.getByRole('heading', { name: '뭉치의 산책 일기' })).toBeDefined()
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
-      '2026년 12월 24일 (목)1.23 km12:34',
-      '2026년 12월 22일 (화)0.08 km1:02:05',
+      `2026년 12월 24일 (목)${diaryLine(farthest, walks, koreaOffset)}1.23 km12:34`,
+      `2026년 12월 22일 (화)${diaryLine(first, walks, koreaOffset)}0.08 km1:02:05`,
     ])
     expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       '/walk-24',

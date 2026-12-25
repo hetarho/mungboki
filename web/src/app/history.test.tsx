@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { DIARY_LINES } from '../domain/motivation/diaryLines.ts'
 import type { TrackPoint } from '../domain/walk/trackPoint.ts'
 import { pointAt } from '../domain/walk/trackPointFixture.ts'
 import type { Walk } from '../domain/walk/walk.ts'
@@ -42,18 +43,25 @@ const follow = (name: string | RegExp) =>
   act(async () => void fireEvent.click(screen.getByRole('link', { name })))
 const historyTab = () => screen.getByRole('link', { name: '기록' })
 
+const diaryLines = () =>
+  DIARY_LINES.firstEver.filter((line) => screen.queryByText(line) !== null)
+
 describe('opening a walk from History (WALK-10)', () => {
   it('shows its route on the map, stays under the History tab and goes back', async () => {
     await openApp(ROUTE_PATHS.history)
+    const rowLines = diaryLines()
+    expect(rowLines).toHaveLength(1)
     await follow(/0\.80 km/)
     expect(screen.getByRole('heading', { name: '지난 산책' })).toBeDefined()
     expect(screen.getByText('지도 점 3개')).toBeDefined()
     expect(screen.getByText('10:00')).toBeDefined()
+    expect(screen.getByRole('heading', { name: '뭉치의 일기' })).toBeDefined()
+    expect(diaryLines()).toEqual(rowLines)
     expect(historyTab().getAttribute('aria-current')).toBe('page')
     expect(screen.getByRole('link', { name: '홈' }).getAttribute('aria-current')).toBeNull()
 
     await follow('기록 목록으로')
-    expect(screen.getByRole('heading', { name: '산책 기록' })).toBeDefined()
+    expect(screen.getByRole('heading', { name: '뭉치의 산책 일기' })).toBeDefined()
   })
 
   it('says so when the walk is not there', async () => {

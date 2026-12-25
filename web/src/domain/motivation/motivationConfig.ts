@@ -6,4 +6,12 @@ export const MOTIVE_CONFIG = {
   afternoonFromHour: 12,
   eveningFromHour: 18,
   nightFromHour: 22,
+  /** The local hours between which the dog's diary sees neither dawn nor night (MOTIVE-11). */
+  diaryDawnUntilHour: 7,
+  diaryNightFromHour: 21,
+  /** A walk of at least this duration is a long one in the diary. */
+  diaryLongFromMs: 45 * 60_000,
+  /** A walk of at least this duration and slower than this pace is an unhurried one in the diary. */
+  diaryUnhurriedFromMs: 20 * 60_000,
+  diaryUnhurriedSlowerThanMinutesPerKm: 25,
 } as const
