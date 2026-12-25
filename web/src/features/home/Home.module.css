@@ -91,6 +91,11 @@
   background: var(--color-leaf);
 }
 
+.letter {
+  margin: var(--space-sm) 0 0;
+  line-height: 1.6;
+}
+
 .actions {
   margin-top: auto;
 }

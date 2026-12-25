@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { dailyGoalMetersOf, dogNameOf, type DogRepository } from '../../domain/dog.ts'
 import { GREETINGS } from '../../domain/motivation/greetings.ts'
+import { lastWeekLetter } from '../../domain/motivation/lastWeekLetter.ts'
 import type { TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import { bestWalkMeters, dayProgress, weekDistanceMeters } from '../../domain/motivation/progress.ts'
 import { selectGreeting } from '../../domain/motivation/selectGreeting.ts'
@@ -24,6 +25,7 @@ function summarize(
     weekMeters: weekDistanceMeters(walks, now, offsetAt),
     bestMeters: bestWalkMeters(walks),
     streak: walkStreak(walks, now, offsetAt),
+    letter: lastWeekLetter(walks, now, offsetAt),
   }
 }
 

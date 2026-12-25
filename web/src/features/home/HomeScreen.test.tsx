@@ -119,6 +119,22 @@ describe('home', () => {
     expect(stamps().filter((day) => day.today)).toHaveLength(1)
   })
 
+  it("shows the dog's letter about last week below the stamps (MOTIVE-13)", async () => {
+    await open([walk(24, 800), walk(19, 3_200), walk(16, 1_500, 8), walk(16, 1_500, 19), walk(10, 900)])
+
+    const letter = card('뭉치의 지난주 편지')
+    expect(within(letter).getAllByRole('paragraph').map((line) => line.textContent)).toEqual([
+      '지난주에 우리 3번 나가서 6.20 km를 걸었어요. 도장은 2개 받았고, 제일 멀리 간 날은 토요일이에요.',
+      '그 전 주보다 더 많이 걸었어요. 점점 더 신나요!',
+    ])
+    expect(card('이번 주 도장').nextElementSibling).toBe(letter)
+  })
+
+  it('shows no letter without a walk last week (MOTIVE-13)', async () => {
+    await open([walk(24, 800), walk(10, 900)])
+    expect(screen.queryByRole('heading', { name: /편지/ })).toBeNull()
+  })
+
   it('does not call it the first day when saved walks cannot be read', async () => {
     await open({ ok: true, value: { walks: [], unreadable: [{ id: '1', error: 'invalid' }] } })
     expect(screen.queryByText(/첫 도장을 받아요/)).toBeNull()
