@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2]
 ---
 # DESIGN Visual concept and screens
-> r2 | Look, tone and screen map of the app.
+> r3 | Look, tone and screen map of the app.
 
 ## decisions
 - DESIGN-1 [o] Concept "warm companion": the dog is the main character and the app speaks to the owner in the dog's name. ← it expresses the product concept; a map-first tool look and a dark sport-tracker look were dropped
@@ -26,12 +26,13 @@ gusta-first: [1, 2]
 - DESIGN-6 [o] Screens and navigation
   - Bottom tabs: Home, History, My dog.
   - Walking and Walk result are full-screen, without tabs.
-  - First visit with no dog saved opens dog setup before Home.
+  - Login is full-screen, without tabs, and comes before every other screen while signed out. →= AUTH-2
+  - Signed in with no dog saved opens dog setup before Home.
 - DESIGN-7 [o] Artwork is one-line pen drawing, produced as →!ARCH-8 requires. ← it looks hand-drawn; painterly, sticker, pixel and geometric styles read as machine-made
   - Every picture looks drawn with one hand-held pen stroke: a slightly wobbly ink line with rounded ends, no fills, no shading, no texture.
   - A picture has exactly one coloured part, in primary: the dog's collar or leash. The rest of the line is ink.
   - Pictures have no background of their own; the page or card shows through.
-  - Dog pictures in v1 show the Maltese: its face as the default dog avatar, the walking dog on the History empty state.
+  - Dog pictures in v1 show the Maltese: its face as the default dog avatar, the walking dog on the History empty state and the login page.
   - The earned stamp is a UI mark in ink-2, not a picture.
   - Where a picture is missing, the screen shows a plain fill block, never a hand-drawn SVG illustration.
 - DESIGN-8 [o] Not in v1: dark mode, themes, animations beyond simple transitions, a picture that follows the dog's breed, a new app icon.
@@ -44,13 +45,15 @@ gusta-first: [1, 2]
 - DESIGN-11 [o] Name and logo
   - The product name shown to the owner is 멍보기, including the page title.
   - Logo: the dog head whose collar line runs on as a leash and writes 멍보기 by hand. Collar, leash and the consonant ㅁ are primary; the rest is ink.
-  - The logo appears on the first-visit dog setup screen.
+  - The logo appears on the login page only, never on another screen. Elsewhere nothing replaces it: the screen title leads.
 
 ## flow
-- first visit: dog setup → Home
+- first visit: login → dog setup → Home
+- log out: My dog → login
 - walk: Home → Walking(pause|resume) → Walk result → Home
 - review: History → walk detail
 
 ## chg
 - r1 261224 initial
 - r2 261225 DESIGN-2✎ cream #fbf5ec, accent #e9773a, soft, leaf → warm grey #f4f2ee, brown steps, primary #aec466; DESIGN-7✎ warm-companion generated artwork → one-line pen drawing; DESIGN-8✎ more exclusions; DESIGN-9+ DESIGN-10+ DESIGN-11+
+- r3 261225 DESIGN-11✎ logo on the dog setup screen → on the login page only; DESIGN-6✎ dog setup first → login first, then dog setup; DESIGN-7✎ walking dog on History → on History and the login page

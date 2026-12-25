@@ -24,17 +24,30 @@ gusta-registered: true
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| VISION | 1 | 1 | - | 0 |
-| ARCH | 3 | 3 | - | 0 |
-| DESIGN | 2 | 2 | - | 0 |
-| WALK | 1 | 1 | - | 1 |
-| DOG | 1 | 1 | - | 0 |
-| MOTIVE | 1 | 1 | - | 0 |
+| VISION | 2 | 2 | - | 0 |
+| ARCH | 4 | 4 | - | 0 |
+| DESIGN | 3 | 3 | - | 0 |
+| WALK | 2 | 2 | - | 1 |
+| DOG | 2 | 2 | - | 0 |
+| MOTIVE | 2 | 2 | - | 0 |
+| AUTH | 1 | 1 | - | 1 |
+
+## review
+| id | st |
+|---|---|
+| yammy-territory | converted@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T030 | Territory on the land branch | WALK MOTIVE DESIGN ARCH | - | todo |
+| T031 | Login page and logout | AUTH ARCH DESIGN WALK | - | todo |
+| T032 | Dog weight, breed and step ratio | DOG ARCH DESIGN | T031 | todo |
+| T033 | Owner's and dog's steps on a walk | WALK ARCH DOG DESIGN MOTIVE | T030 T032 | todo |
+| T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | todo |
 
 ## next
+- gusta-implement-task T030
 - Decide WALK-11 (deleting a walk record) with the owner.
+- Decide AUTH-6 (real authentication, accounts, personal-data policy) with the owner before the first outside user.
 - ideation dog-character stays ready: app icon, breed-specific pictures (DOG) and Yammy candidates 2 and 3 are undecided.
