@@ -34,14 +34,6 @@
   margin-top: auto;
 }
 
-.secondary {
-  align-self: center;
-  padding: var(--space-sm) var(--space-lg);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-sub);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+.noticeAction {
+  margin-top: var(--space-sm);
 }

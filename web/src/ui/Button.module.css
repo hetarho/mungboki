@@ -1,16 +1,35 @@
 .button {
-  width: 100%;
-  padding: var(--space-md) var(--space-lg);
-  border: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-card);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .button:disabled {
-  background: var(--color-sub);
   cursor: default;
+}
+
+.primary {
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-card);
+}
+
+.primary:disabled {
+  background: var(--color-sub);
+}
+
+.secondary {
+  align-self: center;
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-accent);
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+
+.secondary:disabled {
+  border-color: var(--color-sub);
+  color: var(--color-sub);
 }

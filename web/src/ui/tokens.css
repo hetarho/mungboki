@@ -18,4 +18,13 @@
 
   /* DESIGN-5 phone column */
   --column-max-width: 430px;
+
+  /* DESIGN-8 simple transitions; every transition reads this one duration. */
+  --transition-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration: 0s;
+  }
 }
