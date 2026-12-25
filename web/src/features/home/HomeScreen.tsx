@@ -3,6 +3,7 @@ import { withName } from '../../domain/motivation/greetings.ts'
 import type { TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import { MOTIVE_CONFIG } from '../../domain/motivation/motivationConfig.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
+import { Artwork } from '../../ui/Artwork.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { formatKm } from '../../ui/format.ts'
@@ -51,6 +52,7 @@ export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: H
   const { today, streak } = home
   return (
     <Screen title={home.greeting}>
+      <Artwork name="homeHero" className={styles.hero} />
       <DogCard name={home.dogName} photoDataUrl={home.photoDataUrl}>
         {home.firstDay ? (
           <>

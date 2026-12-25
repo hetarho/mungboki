@@ -67,6 +67,7 @@ describe('history (WALK-10)', () => {
 
   it('invites the first walk when there is none', async () => {
     const { onStartWalk } = await open(saved({}))
+    expect(screen.getByAltText('')).toBeDefined()
     expect(screen.getByText('뭉치랑 첫 산책, 가볍게 시작해 볼까요?')).toBeDefined()
     expect(screen.queryByRole('list')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '산책하러 가기' }))
@@ -77,6 +78,7 @@ describe('history (WALK-10)', () => {
     await open(saved({ unreadable: [{ id: '1', error: 'invalid' }] }))
     expect(screen.getByText('읽지 못한 기록이 1개 있어요.')).toBeDefined()
     expect(screen.queryByText(/첫 산책/)).toBeNull()
+    expect(screen.queryByAltText('')).toBeNull()
   })
 
   it('says so when storage cannot be read', async () => {

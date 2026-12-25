@@ -25,10 +25,9 @@
 }
 
 .artwork {
-  height: 160px;
+  width: 100%;
   margin-bottom: var(--space-md);
   border-radius: var(--radius-card);
-  background: var(--color-soft);
 }
 
 .note {

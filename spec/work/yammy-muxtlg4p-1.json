@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T05:32:35.824Z",
-  "sourceCommit": "0dce76da6751fc357148de2e0aae4a06666a5472",
+  "snapshotAt": "2026-12-25T05:37:32.743Z",
+  "sourceCommit": "c04aa91262a167a42fe804813bfede3cd9a81160",
   "group": {
     "id": "yammy-muxtlg4p-1",
     "branch": "yammy/muxtlg4p/1",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T009"
     ],
+    "runner": {
+      "id": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T05:35:49.381Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "d03d182c-fa43-429d-b82c-e36c5fbdda18",
       "adapter": "builtin",
@@ -56,23 +82,14 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T009",
-      "title": "Generated artwork for dog avatar, empty states and stamp",
-      "dep": [
-        "T008"
-      ],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "e9684c44-001a-4559-b6ef-151afbd667d8",
@@ -82,30 +99,76 @@
         "T009"
       ],
       "lane": null,
-      "owner": "d03d182c-fa43-429d-b82c-e36c5fbdda18/worker-1",
+      "owner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e/worker-1",
       "contributors": [
         "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1",
         "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1",
         "54c173f4-0fc3-4954-ab3b-444e2f31a5b2/worker-1",
-        "d03d182c-fa43-429d-b82c-e36c5fbdda18/worker-1"
+        "d03d182c-fa43-429d-b82c-e36c5fbdda18/worker-1",
+        "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e/worker-1"
       ],
-      "status": "blocked",
-      "reason": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-25T05:07:46.212Z",
       "startCommit": "06fea09dda60530e5f3d7b3e49bf74611395971d",
+      "verifiedCommit": "c0aa625114d825816227c51ce1f14f2c31d6e82a",
+      "submittedBase": "c04aa91262a167a42fe804813bfede3cd9a81160",
+      "submissionId": "b478dfd8-2bc2-437d-9f3b-a35ad80940f0",
+      "submittedAt": "2026-12-25T05:36:56.142Z",
+      "risk": null,
       "dispatch": {
-        "id": "b8894267-b1eb-4e6e-84ed-32240e1c630d",
-        "runner": "d03d182c-fa43-429d-b82c-e36c5fbdda18",
-        "role": "worker",
+        "id": "196a1b34-06b8-4fd5-a1da-6108e4cda98e",
+        "runner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "codex",
-        "model": "gpt-6.2-sol",
+        "provider": "claude",
+        "model": "opus",
         "status": "finished",
-        "startedAt": "2026-12-25T05:31:00.853Z",
-        "finishedAt": "2026-12-25T05:32:35.579Z",
-        "error": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
-        "summary": "삽화 테스트가 Vite의 WebP 데이터를 디코딩해 용량을 확인하도록 바꿔 TS2591 오류를 해결했습니다. 앱 TypeScript 설정 변경 없이 타입 검사, 린트, 서버 구문 검사, 삽화 테스트 4건이 통과했습니다. 빌드·전체 테스트·통합 검증은 세션 지침에 따라 공동 최종 관문으로 이관했고, 제출은 호스트 러너에 인계합니다."
-      }
+        "startedAt": "2026-12-25T05:36:56.330Z",
+        "finishedAt": "2026-12-25T05:37:32.559Z",
+        "error": null,
+        "summary": "T009 (c0aa625) meets its acceptance, with no blocking findings. All four WebP files exist at 3x their display size (384x384, 1200x600 twice, 168x168) and are under the 131072-byte limit; the largest is 108,076 B. I viewed all four: they show the same dog in one warm style that fits DESIGN-1 and DESIGN-2. The first worker log shows Codex image generation with four distinct generated PNGs, and the prompts are recorded in the task result. Every DESIGN-7 placeholder in the base commit (dog card, photo field, History empty state, weekly stamps, walk result stamp) now uses the shared `Artwork` component, and no screen imports an image directly. The Home hero sits directly under the greeting and above the dog card, as the coordinator decided. The diff adds no SVG. The remaining tinted blocks are the unearned stamp dots and the RouteMap fallback, neither of which was an artwork placeholder. Owner photos still replace the default avatar, and the tests cover that. The recorded host run on this commit passed lint, build, 166 tests and the server syntax check; I did not rerun it. The layout was checked by reading the CSS only, so the on-device look is left to the owner preview, and the final gate stays with the coordinator host."
+      },
+      "review": {
+        "id": "8cfc2b7d-7349-460e-8277-89ca2daa8258",
+        "owner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T009 (c0aa625) meets its acceptance, with no blocking findings. All four WebP files exist at 3x their display size (384x384, 1200x600 twice, 168x168) and are under the 131072-byte limit; the largest is 108,076 B. I viewed all four: they show the same dog in one warm style that fits DESIGN-1 and DESIGN-2. The first worker log shows Codex image generation with four distinct generated PNGs, and the prompts are recorded in the task result. Every DESIGN-7 placeholder in the base commit (dog card, photo field, History empty state, weekly stamps, walk result stamp) now uses the shared `Artwork` component, and no screen imports an image directly. The Home hero sits directly under the greeting and above the dog card, as the coordinator decided. The diff adds no SVG. The remaining tinted blocks are the unearned stamp dots and the RouteMap fallback, neither of which was an artwork placeholder. Owner photos still replace the default avatar, and the tests cover that. The recorded host run on this commit passed lint, build, 166 tests and the server syntax check; I did not rerun it. The layout was checked by reading the CSS only, so the on-device look is left to the owner preview, and the final gate stays with the coordinator host.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T009 web/src/features/home/DogCard.tsx:20",
+            "message": "Optional: the same default avatar is decorative (alt=\"\") in PhotoField but is announced as \"기본 강아지 그림\" on Home, right before the dog's name heading. If the image is only decoration, dropping the alt here would make the two screens consistent and spare screen reader users an extra announcement; the HomeScreen test that looks it up by that name would need to change with it. No change is required for approval."
+          }
+        ],
+        "commit": "c0aa625114d825816227c51ce1f14f2c31d6e82a",
+        "baseCommit": "c04aa91262a167a42fe804813bfede3cd9a81160",
+        "submissionId": "b478dfd8-2bc2-437d-9f3b-a35ad80940f0",
+        "createdAt": "2026-12-25T05:36:56.233Z",
+        "finishedAt": "2026-12-25T05:37:32.556Z"
+      },
+      "steps": [
+        {
+          "taskId": "T009",
+          "commit": "c0aa625114d825816227c51ce1f14f2c31d6e82a",
+          "at": "2026-12-25T05:36:56.137Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T05:36:52.835Z",
+              "finishedAt": "2026-12-25T05:36:56.073Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T05:36:52.835Z",
+          "finishedAt": "2026-12-25T05:36:56.073Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -1144,6 +1207,359 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 46,
+      "at": "2026-12-25T05:35:48.989Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 47,
+      "at": "2026-12-25T05:35:49.383Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:35:49.381Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 48,
+      "at": "2026-12-25T05:35:49.388Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e/worker-1",
+        "contributors": [
+          "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1",
+          "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1",
+          "54c173f4-0fc3-4954-ab3b-444e2f31a5b2/worker-1",
+          "d03d182c-fa43-429d-b82c-e36c5fbdda18/worker-1",
+          "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 49,
+      "at": "2026-12-25T05:35:49.658Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "abfd55e2-9211-4eac-bac6-48bf507e6b08",
+          "runner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:35:49.658Z"
+        }
+      }
+    },
+    {
+      "sequence": 50,
+      "at": "2026-12-25T05:35:49.666Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "abfd55e2-9211-4eac-bac6-48bf507e6b08",
+          "runner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T05:35:49.658Z"
+        }
+      }
+    },
+    {
+      "sequence": 51,
+      "at": "2026-12-25T05:36:52.658Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 52,
+      "at": "2026-12-25T05:36:52.768Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 53,
+      "at": "2026-12-25T05:36:52.780Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 54,
+      "at": "2026-12-25T05:36:56.142Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "c0aa625114d825816227c51ce1f14f2c31d6e82a",
+        "submittedBase": "c04aa91262a167a42fe804813bfede3cd9a81160",
+        "submissionId": "b478dfd8-2bc2-437d-9f3b-a35ad80940f0",
+        "submittedAt": "2026-12-25T05:36:56.142Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T009",
+            "commit": "c0aa625114d825816227c51ce1f14f2c31d6e82a",
+            "at": "2026-12-25T05:36:56.137Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T05:36:52.835Z",
+                "finishedAt": "2026-12-25T05:36:56.073Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T05:36:52.835Z",
+            "finishedAt": "2026-12-25T05:36:56.073Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 55,
+      "at": "2026-12-25T05:36:56.144Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "abfd55e2-9211-4eac-bac6-48bf507e6b08",
+          "runner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:35:49.658Z",
+          "finishedAt": "2026-12-25T05:36:56.144Z",
+          "error": null,
+          "summary": "사진 선택란의 기본 아바타를 `alt=\"\"`인 장식 이미지로 바꿨습니다. 사진을 읽지 못하면 오류 메시지가 표시되고 사용자 사진은 나타나지 않습니다. 기존 회귀 테스트와 사진 선택란 테스트가 모두 통과했고, 린트와 서버 구문 검사도 통과했습니다. `src/app`은 수정하지 않았습니다. 빌드·전체 테스트·통합 검증은 공동 최종 관문에, 제출은 호스트 러너에 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 56,
+      "at": "2026-12-25T05:36:56.233Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "8cfc2b7d-7349-460e-8277-89ca2daa8258",
+          "owner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e/reviewer-1",
+          "status": "reviewing",
+          "commit": "c0aa625114d825816227c51ce1f14f2c31d6e82a",
+          "baseCommit": "c04aa91262a167a42fe804813bfede3cd9a81160",
+          "submissionId": "b478dfd8-2bc2-437d-9f3b-a35ad80940f0",
+          "createdAt": "2026-12-25T05:36:56.233Z"
+        }
+      }
+    },
+    {
+      "sequence": 57,
+      "at": "2026-12-25T05:36:56.330Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "196a1b34-06b8-4fd5-a1da-6108e4cda98e",
+          "runner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:36:56.330Z"
+        }
+      }
+    },
+    {
+      "sequence": 58,
+      "at": "2026-12-25T05:36:56.338Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "196a1b34-06b8-4fd5-a1da-6108e4cda98e",
+          "runner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T05:36:56.330Z"
+        }
+      }
+    },
+    {
+      "sequence": 59,
+      "at": "2026-12-25T05:37:32.556Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "8cfc2b7d-7349-460e-8277-89ca2daa8258",
+          "owner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T009 (c0aa625) meets its acceptance, with no blocking findings. All four WebP files exist at 3x their display size (384x384, 1200x600 twice, 168x168) and are under the 131072-byte limit; the largest is 108,076 B. I viewed all four: they show the same dog in one warm style that fits DESIGN-1 and DESIGN-2. The first worker log shows Codex image generation with four distinct generated PNGs, and the prompts are recorded in the task result. Every DESIGN-7 placeholder in the base commit (dog card, photo field, History empty state, weekly stamps, walk result stamp) now uses the shared `Artwork` component, and no screen imports an image directly. The Home hero sits directly under the greeting and above the dog card, as the coordinator decided. The diff adds no SVG. The remaining tinted blocks are the unearned stamp dots and the RouteMap fallback, neither of which was an artwork placeholder. Owner photos still replace the default avatar, and the tests cover that. The recorded host run on this commit passed lint, build, 166 tests and the server syntax check; I did not rerun it. The layout was checked by reading the CSS only, so the on-device look is left to the owner preview, and the final gate stays with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T009 web/src/features/home/DogCard.tsx:20",
+              "message": "Optional: the same default avatar is decorative (alt=\"\") in PhotoField but is announced as \"기본 강아지 그림\" on Home, right before the dog's name heading. If the image is only decoration, dropping the alt here would make the two screens consistent and spare screen reader users an extra announcement; the HomeScreen test that looks it up by that name would need to change with it. No change is required for approval."
+            }
+          ],
+          "commit": "c0aa625114d825816227c51ce1f14f2c31d6e82a",
+          "baseCommit": "c04aa91262a167a42fe804813bfede3cd9a81160",
+          "submissionId": "b478dfd8-2bc2-437d-9f3b-a35ad80940f0",
+          "createdAt": "2026-12-25T05:36:56.233Z",
+          "finishedAt": "2026-12-25T05:37:32.556Z"
+        }
+      }
+    },
+    {
+      "sequence": 60,
+      "at": "2026-12-25T05:37:32.559Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "196a1b34-06b8-4fd5-a1da-6108e4cda98e",
+          "runner": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:36:56.330Z",
+          "finishedAt": "2026-12-25T05:37:32.559Z",
+          "error": null,
+          "summary": "T009 (c0aa625) meets its acceptance, with no blocking findings. All four WebP files exist at 3x their display size (384x384, 1200x600 twice, 168x168) and are under the 131072-byte limit; the largest is 108,076 B. I viewed all four: they show the same dog in one warm style that fits DESIGN-1 and DESIGN-2. The first worker log shows Codex image generation with four distinct generated PNGs, and the prompts are recorded in the task result. Every DESIGN-7 placeholder in the base commit (dog card, photo field, History empty state, weekly stamps, walk result stamp) now uses the shared `Artwork` component, and no screen imports an image directly. The Home hero sits directly under the greeting and above the dog card, as the coordinator decided. The diff adds no SVG. The remaining tinted blocks are the unearned stamp dots and the RouteMap fallback, neither of which was an artwork placeholder. Owner photos still replace the default avatar, and the tests cover that. The recorded host run on this commit passed lint, build, 166 tests and the server syntax check; I did not rerun it. The layout was checked by reading the CSS only, so the on-device look is left to the owner preview, and the final gate stays with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 61,
+      "at": "2026-12-25T05:37:32.584Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

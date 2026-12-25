@@ -64,7 +64,7 @@ const stamps = () =>
     .getAllByRole('listitem')
     .map((day) => ({
       day: day.textContent,
-      earned: within(day).queryByRole('img', { name: '도장' }) !== null,
+      earned: Boolean(within(day).queryByRole('img', { name: '도장' })?.getAttribute('src')),
       today: day.getAttribute('aria-current') === 'date',
     }))
 
@@ -111,6 +111,10 @@ describe('home', () => {
     await open([])
 
     expect(greeting()).toBe('뭉치랑 첫 산책, 가볍게 시작해 볼까요?')
+    const hero = screen.getByAltText('')
+    expect(screen.getByRole('heading', { level: 1 }).nextElementSibling).toBe(hero)
+    expect(hero.nextElementSibling).toBe(card('뭉치'))
+    expect(within(card('뭉치')).getByRole('img', { name: '기본 강아지 그림' })).toBeDefined()
     expect(screen.getByText('0.30 km만 걸어도 첫 도장을 받아요.')).toBeDefined()
     expect(card('이번 주 거리').textContent).toBe('이번 주 거리첫 산책을 기다려요')
     expect(card('연속 산책').textContent).toBe('연속 산책첫 도장을 기다려요')
@@ -130,6 +134,7 @@ describe('home', () => {
     expect(screen.getByRole('img', { name: '뭉치 사진' }).getAttribute('src')).toBe(
       'data:image/jpeg;base64,AA==',
     )
+    expect(screen.queryByRole('img', { name: '기본 강아지 그림' })).toBeNull()
   })
 
   it('still offers a walk when the records cannot be read', async () => {

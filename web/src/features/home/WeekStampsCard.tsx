@@ -1,3 +1,4 @@
+import { Artwork } from '../../ui/Artwork.tsx'
 import { Card } from '../../ui/Card.tsx'
 import styles from './Home.module.css'
 
@@ -16,11 +17,10 @@ export function WeekStampsCard({ week }: { week: readonly { earned: boolean; tod
             aria-current={today ? 'date' : undefined}
           >
             {WEEKDAYS[index]}
-            {/* A plain tinted dot until the stamp artwork exists (DESIGN-7). */}
             {earned ? (
-              <span className={`${styles.stamp} ${styles.earned}`} role="img" aria-label="도장" />
+              <Artwork name="earnedStamp" alt="도장" className={styles.stamp} />
             ) : (
-              <span className={styles.stamp} />
+              <span className={`${styles.stamp} ${styles.unearnedStamp}`} />
             )}
           </li>
         ))}

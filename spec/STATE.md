@@ -34,13 +34,12 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| yammy-muxtlg4p-1 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2026-12-25T05:32:35.824Z | [history](work/yammy-muxtlg4p-1.json) |
+| yammy-muxtlg4p-1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T05:37:32.743Z | [history](work/yammy-muxtlg4p-1.json) |
 
 ## next
-- gusta-implement-task T009
+- inspect work board for remaining tasks
 - Decide WALK-11 (deleting a walk record) with the owner.

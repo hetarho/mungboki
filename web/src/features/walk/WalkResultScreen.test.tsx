@@ -64,6 +64,7 @@ describe('walk result (WALK-8)', () => {
     expect(progress()).toBe('50')
     expect(shows('목표 달성!')).toBe(false)
     expect(shows('오늘 도장을 받았어요!')).toBe(true)
+    expect(screen.getByAltText('')).toBeDefined()
     expect(shows('콩이랑 즐거운 산책이었어요!')).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: '홈으로' }))
     expect(onDone).toHaveBeenCalledOnce()
@@ -82,6 +83,7 @@ describe('walk result (WALK-8)', () => {
     await open([walk(120)])
     expect(shows('짧게 바람 쐬고 왔네요. 콩이랑 나간 것만으로도 좋아요!')).toBe(true)
     expect(shows(/도장을 받았어요/)).toBe(false)
+    expect(screen.queryByAltText('')).toBeNull()
     expect(shows('도장은 하루에 모두 합쳐 0.30 km를 걸으면 받아요.')).toBe(true)
   })
 
