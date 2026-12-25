@@ -1,9 +1,15 @@
 :root {
   /* DESIGN-2 colors */
-  --color-bg: #fbf5ec;
-  --color-ink: #3b2a20;
-  --color-sub: #9a8676;
+  --color-bg: #f4f2ee;
   --color-card: #ffffff;
+  --color-ink: #3b2a20;
+  --color-ink-2: #5c483b;
+  --color-sub: #7a685b;
+  --color-line: #b9aca1;
+  --color-fill: #e4ddd5;
+  --color-primary: #aec466;
+
+  /* legacy, removed by T021 */
   --color-accent: #e9773a;
   --color-soft: #fde6d3;
   --color-leaf: #7fa66a;

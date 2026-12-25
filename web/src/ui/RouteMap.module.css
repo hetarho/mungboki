@@ -4,16 +4,16 @@
   height: 36svh;
   border-radius: var(--radius-card);
   overflow: hidden;
-  background: var(--color-soft);
+  background: var(--color-fill);
 }
 
 .route {
-  stroke: var(--color-accent);
+  stroke: var(--color-ink);
   stroke-width: 5px;
 }
 
 .position {
   stroke: var(--color-card);
-  fill: var(--color-accent);
+  fill: var(--color-ink);
   fill-opacity: 1;
 }

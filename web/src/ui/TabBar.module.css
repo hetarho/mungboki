@@ -19,6 +19,6 @@
 }
 
 .active {
-  color: var(--color-accent);
+  color: var(--color-ink);
   font-weight: 700;
 }
