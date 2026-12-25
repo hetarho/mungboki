@@ -43,19 +43,6 @@ gusta-kind: sessions
 - 261225 decided AUTH-7: 확인도 저장도 하지 않는 두 칸의 문구와 자동완성은? → 이름표는 아이디, 비밀번호. 비밀번호 칸의 흐린 안내글은 [아무 글자나 적어도 돼요], 비밀번호는 가려서 표시, 브라우저 자동완성과 저장은 끄도록 요청(대안: 일반 문구인 [비밀번호를 적어 주세요] / 자동완성 허용). 이유: 평소 쓰는 진짜 비밀번호를 적지 않게 하려는 것. 브라우저가 그래도 저장을 권할 수 있음
 - 261225 decided DESIGN-12: 로그인 화면의 세로 배치는? → 로고부터 버튼까지 한 묶음을 화면 위쪽에서 시작하고 남는 공간은 버튼 아래에 둠(대안: 세로 가운데 / 입력칸과 버튼을 화면 맨 아래). 이유: 글자판이 올라오면 화면 아래쪽이 가려짐
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T033 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | e0c644ec3bec | 2026-12-25T19:08Z |
-| T035 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 33184104b813 | 2026-12-25T19:13Z |
-| T036 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 93004fd4e78a | 2026-12-25T19:16Z |
-| T034 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 4f36717c86fe | 2026-12-25T19:18Z |
-| T037 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 8d0df9bdfe6e | 2026-12-25T20:56Z |
-| T038 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | d6c7fb299964 | 2026-12-25T20:59Z |
-| T039 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 87c13eb53eab | 2026-12-25T21:01Z |
-| T040 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 9187e2636f1e | 2026-12-25T21:27Z |
-| T041 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 960364d872e6 | 2026-12-25T21:45Z |
-
 ## log
 - 261225 T041 done
 - 261225 WALK r6 WALK-8✎ → T041 (owner confirmed both decisions of T038/T039)
