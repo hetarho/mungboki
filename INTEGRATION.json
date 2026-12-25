@@ -55,7 +55,31 @@
       "reason": "unfinished"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "77e75e3b-d92b-4ce6-83f8-86ac1dcee63e",
+    "owner": "lgn7mb2k",
+    "ownerId": "2c30c9e7719fcc21868467dc",
+    "via": "merge",
+    "land": "main",
+    "base": "b250e62d70a932b634c2bc549965f5f38ff08096",
+    "closing": {
+      "branch": "main-next",
+      "tip": "05301d9d7e796146de8b2d480baeb5440a1e374b"
+    },
+    "at": "2026-12-25T19:22:49.138Z",
+    "deadline": "2026-12-26T02:51:45.715Z",
+    "executor": {
+      "host": "srv2304254",
+      "pid": 217512
+    },
+    "phase": "preparing",
+    "signal": "2026-12-25T19:22:49.138Z",
+    "cohort": [],
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "5fb0548b-b4c0-422b-ac75-242562d8dfc6",
