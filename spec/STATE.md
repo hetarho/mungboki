@@ -38,7 +38,6 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T018 | Location help with the dog and clear steps | ARCH DESIGN | T017 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -47,6 +46,7 @@ gusta-registered: true
 | yammy-muxtlg4p-4 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T06:10:17.130Z | [history](work/yammy-muxtlg4p-4.json) |
 | yammy-muxtlg4p-5 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T06:20:33.013Z | [history](work/yammy-muxtlg4p-5.json) |
 | yammy-muxtlg4p-6 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T06:29:31.202Z | [history](work/yammy-muxtlg4p-6.json) |
+| yammy-muxtlg4p-7 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T06:37:05.797Z | [history](work/yammy-muxtlg4p-7.json) |
 
 ## next
 - inspect work board for remaining tasks

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PositionFailure, PositionSource } from '../../domain/walk/positionSource.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
@@ -102,6 +102,12 @@ async function startWalk(memory?: ReturnType<typeof memoryRepositories>) {
   return walk
 }
 
+function expectOnlyHelpArtwork(alert: HTMLElement) {
+  const image = screen.getByAltText('')
+  expect(image).toBe(within(alert).getByAltText(''))
+  expect(image.getAttribute('src')).toMatch(/\/location-help\.webp$/)
+}
+
 describe('starting a walk (WALK-4)', () => {
   it('asks for location only when the start button is tapped', async () => {
     const { positions, memory, reading } = await open()
@@ -127,7 +133,9 @@ describe('starting a walk (WALK-4)', () => {
     await tap('산책 시작')
     await fail(error)
     expect(shows(title)).toBe(true)
-    expect(screen.getByRole('alert').textContent).toMatch(/위치/)
+    const alert = screen.getByRole('alert')
+    expect(alert.textContent).toMatch(/위치/)
+    expectOnlyHelpArtwork(alert)
     expect(screen.getByRole('button', { name: '산책 시작' })).toBeDefined()
     expect(positions.isWatched()).toBe(false)
     expect(memory.savedActiveWalk()).toBeNull()
@@ -143,7 +151,9 @@ describe('starting a walk (WALK-4)', () => {
     const { memory } = await open(undefined, unsupported)
     await tap('산책 시작')
     expect(shows('이 브라우저에서는 위치를 쓸 수 없어요')).toBe(true)
-    expect(screen.getByRole('alert').textContent).toMatch(/허용해 주세요/)
+    const alert = screen.getByRole('alert')
+    expect(alert.textContent).toMatch(/허용해 주세요/)
+    expectOnlyHelpArtwork(alert)
     expect(shows('시간')).toBe(false)
     expect(memory.savedActiveWalk()).toBeNull()
   })

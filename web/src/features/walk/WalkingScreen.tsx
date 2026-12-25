@@ -103,7 +103,7 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
     return (
       <>
         {saved.status === 'unreadable' && <Card>이전에 걷던 기록은 읽지 못했어요.</Card>}
-        <Artwork name="walkReady" className={styles.walkArtwork} />
+        {!walk.failure && <Artwork name="walkReady" className={styles.walkArtwork} />}
         <Card>산책한 거리와 길을 기록하려고 위치를 사용해요.</Card>
         <div className={styles.actions}>
           <Button onClick={walk.start}>산책 시작</Button>

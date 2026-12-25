@@ -15,6 +15,7 @@ afterEach(cleanup)
 it.each([
   ['defaultDog', 'default-dog.webp'],
   ['homeHero', 'home-hero.webp'],
+  ['locationHelp', 'location-help.webp'],
   ['historyEmpty', 'history-empty.webp'],
   ['earnedStamp', 'earned-stamp.webp'],
   ['resultGoalMet', 'result-goal-met.webp'],

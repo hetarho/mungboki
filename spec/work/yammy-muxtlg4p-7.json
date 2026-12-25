@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T06:37:05.797Z",
+  "sourceCommit": "349e404a17966cd0205fba2db5b26e9048a88c8a",
+  "group": {
+    "id": "yammy-muxtlg4p-7",
+    "branch": "yammy/muxtlg4p/7",
+    "status": "active",
+    "createdAt": "2026-12-25T06:33:47.678Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T018"
+    ],
+    "runner": {
+      "id": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T06:33:52.891Z",
+      "autopilot": true,
+      "decisionWaitMs": 60000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "group": "yammy-muxtlg4p-7",
+      "taskId": "T018",
+      "tasks": [
+        "T018"
+      ],
+      "lane": null,
+      "owner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc/worker-1",
+      "contributors": [
+        "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T06:33:52.978Z",
+      "startCommit": "349e404a17966cd0205fba2db5b26e9048a88c8a",
+      "verifiedCommit": "200d7d466057bf2ee26f0def40fb6c86b49fb18d",
+      "submittedBase": "349e404a17966cd0205fba2db5b26e9048a88c8a",
+      "submissionId": "f052d9ed-8c9d-4b56-84b3-026035a54a0b",
+      "submittedAt": "2026-12-25T06:36:44.344Z",
+      "risk": null,
+      "dispatch": {
+        "id": "5f178755-b0f6-4247-8a79-856468e18a9b",
+        "runner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-25T06:36:44.609Z",
+        "finishedAt": "2026-12-25T06:37:05.576Z",
+        "error": null,
+        "summary": "T018 at 200d7d4 meets its acceptance; the one finding is optional.\n- Image: `location-help.webp` is 1200x600 and 59,890 B, under the 131,072 B limit. I viewed it: the same dog as the reference set, sitting with its head tilted beside a large orange pin.\n- Help card: all three failures show it above the title with empty alt, inside `role=\"alert\"`. The ready picture is hidden while a failure is set, and `track()` clears the failure when a request starts, so the finding picture never appears beside it.\n- Steps: several steps render as a spaced list and a single step stays a paragraph. The wording, buttons and recording logic are unchanged.\n- Constraints: no SVG and no user-agent detection were added.\n- Evidence: the recorded run on this commit passed lint, build, 177 tests and the server syntax check. I did not rerun it. The new assertions check that only the help picture shows for each failure.\n- Not checked: how the card looks on a real phone. The worker left that to the owner preview."
+      },
+      "review": {
+        "id": "1d7ec357-1a9c-4d54-b1f6-92cfee3f6a1c",
+        "owner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T018 at 200d7d4 meets its acceptance; the one finding is optional.\n- Image: `location-help.webp` is 1200x600 and 59,890 B, under the 131,072 B limit. I viewed it: the same dog as the reference set, sitting with its head tilted beside a large orange pin.\n- Help card: all three failures show it above the title with empty alt, inside `role=\"alert\"`. The ready picture is hidden while a failure is set, and `track()` clears the failure when a request starts, so the finding picture never appears beside it.\n- Steps: several steps render as a spaced list and a single step stays a paragraph. The wording, buttons and recording logic are unchanged.\n- Constraints: no SVG and no user-agent detection were added.\n- Evidence: the recorded run on this commit passed lint, build, 177 tests and the server syntax check. I did not rerun it. The new assertions check that only the help picture shows for each failure.\n- Not checked: how the card looks on a real phone. The worker left that to the owner preview.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "web/src/features/walk/LocationHelp.tsx:33",
+            "message": "T018 (optional): for `denied`, the numbered list presents the iPhone and Android instructions as steps 1 and 2, but they are alternatives and only the reload step follows either one. An owner could read them as a sequence. An unnumbered `<ul>` would keep the items separate and the wording exact without implying an order. The acceptance only asks for a list, so this does not block."
+          }
+        ],
+        "commit": "200d7d466057bf2ee26f0def40fb6c86b49fb18d",
+        "baseCommit": "349e404a17966cd0205fba2db5b26e9048a88c8a",
+        "submissionId": "f052d9ed-8c9d-4b56-84b3-026035a54a0b",
+        "createdAt": "2026-12-25T06:36:44.488Z",
+        "finishedAt": "2026-12-25T06:37:05.569Z"
+      },
+      "steps": [
+        {
+          "taskId": "T018",
+          "commit": "200d7d466057bf2ee26f0def40fb6c86b49fb18d",
+          "at": "2026-12-25T06:36:44.336Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T06:36:40.754Z",
+              "finishedAt": "2026-12-25T06:36:44.268Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T06:36:40.754Z",
+          "finishedAt": "2026-12-25T06:36:44.268Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 258,
+      "at": "2026-12-25T06:33:47.696Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-7",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-muxtlg4p-7",
+        "branch": "yammy/muxtlg4p/7",
+        "status": "preparing",
+        "createdAt": "2026-12-25T06:33:47.678Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T018"
+        ]
+      }
+    },
+    {
+      "sequence": 259,
+      "at": "2026-12-25T06:33:47.727Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-7",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 260,
+      "at": "2026-12-25T06:33:52.897Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T06:33:52.891Z",
+          "autopilot": true,
+          "decisionWaitMs": 60000
+        }
+      }
+    },
+    {
+      "sequence": 261,
+      "at": "2026-12-25T06:33:52.978Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+        "group": "yammy-muxtlg4p-7",
+        "taskId": "T018",
+        "tasks": [
+          "T018"
+        ],
+        "lane": null,
+        "owner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc/worker-1",
+        "contributors": [
+          "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T06:33:52.978Z",
+        "startCommit": "349e404a17966cd0205fba2db5b26e9048a88c8a"
+      }
+    },
+    {
+      "sequence": 262,
+      "at": "2026-12-25T06:33:57.500Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 263,
+      "at": "2026-12-25T06:33:57.818Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "cef56541-952f-4e36-b41f-22a759a2d1d5",
+          "runner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:33:57.818Z"
+        }
+      }
+    },
+    {
+      "sequence": 264,
+      "at": "2026-12-25T06:33:57.837Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "cef56541-952f-4e36-b41f-22a759a2d1d5",
+          "runner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T06:33:57.818Z"
+        }
+      }
+    },
+    {
+      "sequence": 265,
+      "at": "2026-12-25T06:36:40.549Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 266,
+      "at": "2026-12-25T06:36:40.668Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 267,
+      "at": "2026-12-25T06:36:40.691Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 268,
+      "at": "2026-12-25T06:36:44.344Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "200d7d466057bf2ee26f0def40fb6c86b49fb18d",
+        "submittedBase": "349e404a17966cd0205fba2db5b26e9048a88c8a",
+        "submissionId": "f052d9ed-8c9d-4b56-84b3-026035a54a0b",
+        "submittedAt": "2026-12-25T06:36:44.344Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T018",
+            "commit": "200d7d466057bf2ee26f0def40fb6c86b49fb18d",
+            "at": "2026-12-25T06:36:44.336Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T06:36:40.754Z",
+                "finishedAt": "2026-12-25T06:36:44.268Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T06:36:40.754Z",
+            "finishedAt": "2026-12-25T06:36:44.268Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 269,
+      "at": "2026-12-25T06:36:44.352Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "cef56541-952f-4e36-b41f-22a759a2d1d5",
+          "runner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:33:57.818Z",
+          "finishedAt": "2026-12-25T06:36:44.352Z",
+          "error": null,
+          "summary": "T018을 구현했습니다. 위치 오류 세 가지 모두 제목 위에 Codex로 생성한 강아지 삽화를 표시하고 산책 준비 그림을 숨깁니다. 안내 문구를 그대로 유지하면서 여러 단계는 번호 목록으로, 한 단계는 문단으로 표시합니다. 산책 동작과 버튼을 유지했습니다. WebP는 1200×600 px, 59,890 B입니다. `vibe check --tier task`에서 린트, 타입 검사, 서버 구문 검사와 테스트 71개가 통과했습니다. 문서 검사에는 기존 `cfg.level` 경고 1건이 남았습니다. 빌드·전체 테스트·통합 검증은 공동 최종 관문에 이관했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 270,
+      "at": "2026-12-25T06:36:44.488Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1d7ec357-1a9c-4d54-b1f6-92cfee3f6a1c",
+          "owner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc/reviewer-1",
+          "status": "reviewing",
+          "commit": "200d7d466057bf2ee26f0def40fb6c86b49fb18d",
+          "baseCommit": "349e404a17966cd0205fba2db5b26e9048a88c8a",
+          "submissionId": "f052d9ed-8c9d-4b56-84b3-026035a54a0b",
+          "createdAt": "2026-12-25T06:36:44.488Z"
+        }
+      }
+    },
+    {
+      "sequence": 271,
+      "at": "2026-12-25T06:36:44.609Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5f178755-b0f6-4247-8a79-856468e18a9b",
+          "runner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:36:44.609Z"
+        }
+      }
+    },
+    {
+      "sequence": 272,
+      "at": "2026-12-25T06:36:44.619Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5f178755-b0f6-4247-8a79-856468e18a9b",
+          "runner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T06:36:44.609Z"
+        }
+      }
+    },
+    {
+      "sequence": 273,
+      "at": "2026-12-25T06:37:05.569Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "1d7ec357-1a9c-4d54-b1f6-92cfee3f6a1c",
+          "owner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T018 at 200d7d4 meets its acceptance; the one finding is optional.\n- Image: `location-help.webp` is 1200x600 and 59,890 B, under the 131,072 B limit. I viewed it: the same dog as the reference set, sitting with its head tilted beside a large orange pin.\n- Help card: all three failures show it above the title with empty alt, inside `role=\"alert\"`. The ready picture is hidden while a failure is set, and `track()` clears the failure when a request starts, so the finding picture never appears beside it.\n- Steps: several steps render as a spaced list and a single step stays a paragraph. The wording, buttons and recording logic are unchanged.\n- Constraints: no SVG and no user-agent detection were added.\n- Evidence: the recorded run on this commit passed lint, build, 177 tests and the server syntax check. I did not rerun it. The new assertions check that only the help picture shows for each failure.\n- Not checked: how the card looks on a real phone. The worker left that to the owner preview.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "web/src/features/walk/LocationHelp.tsx:33",
+              "message": "T018 (optional): for `denied`, the numbered list presents the iPhone and Android instructions as steps 1 and 2, but they are alternatives and only the reload step follows either one. An owner could read them as a sequence. An unnumbered `<ul>` would keep the items separate and the wording exact without implying an order. The acceptance only asks for a list, so this does not block."
+            }
+          ],
+          "commit": "200d7d466057bf2ee26f0def40fb6c86b49fb18d",
+          "baseCommit": "349e404a17966cd0205fba2db5b26e9048a88c8a",
+          "submissionId": "f052d9ed-8c9d-4b56-84b3-026035a54a0b",
+          "createdAt": "2026-12-25T06:36:44.488Z",
+          "finishedAt": "2026-12-25T06:37:05.569Z"
+        }
+      }
+    },
+    {
+      "sequence": 274,
+      "at": "2026-12-25T06:37:05.576Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "5f178755-b0f6-4247-8a79-856468e18a9b",
+          "runner": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:36:44.609Z",
+          "finishedAt": "2026-12-25T06:37:05.576Z",
+          "error": null,
+          "summary": "T018 at 200d7d4 meets its acceptance; the one finding is optional.\n- Image: `location-help.webp` is 1200x600 and 59,890 B, under the 131,072 B limit. I viewed it: the same dog as the reference set, sitting with its head tilted beside a large orange pin.\n- Help card: all three failures show it above the title with empty alt, inside `role=\"alert\"`. The ready picture is hidden while a failure is set, and `track()` clears the failure when a request starts, so the finding picture never appears beside it.\n- Steps: several steps render as a spaced list and a single step stays a paragraph. The wording, buttons and recording logic are unchanged.\n- Constraints: no SVG and no user-agent detection were added.\n- Evidence: the recorded run on this commit passed lint, build, 177 tests and the server syntax check. I did not rerun it. The new assertions check that only the help picture shows for each failure.\n- Not checked: how the card looks on a real phone. The worker left that to the owner preview."
+        }
+      }
+    },
+    {
+      "sequence": 275,
+      "at": "2026-12-25T06:37:05.612Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "c618fcc2-1915-4180-bf3a-76dea5faa4a2",
+      "taskId": "T018",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
