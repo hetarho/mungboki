@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
+import type { DogRepository } from '../../domain/dog.ts'
+import { diaryLine } from '../../domain/motivation/diary.ts'
+import type { TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { Card } from '../../ui/Card.tsx'
+import { DiaryCard } from '../../ui/DiaryCard.tsx'
 import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Screen } from '../../ui/Screen.tsx'
@@ -12,18 +16,26 @@ type WalkDetailScreenProps = {
   /** `null` when the address names no walk. */
   walkId: string | null
   walks: WalkRepository
+  dog: DogRepository
+  timezoneOffsetAt: TimezoneOffsetAt
   /** The address of the list. */
   listHref: string
 }
 
-export function WalkDetailScreen({ walkId, walks, listHref }: WalkDetailScreenProps) {
-  const saved = useSavedWalk(walkId, walks)
+export function WalkDetailScreen({
+  walkId,
+  walks,
+  dog,
+  timezoneOffsetAt,
+  listHref,
+}: WalkDetailScreenProps) {
+  const saved = useSavedWalk(walkId, walks, dog)
 
   function content() {
     if (saved.status !== 'found') {
       return saved.status === 'missing' ? <Card>산책 기록을 찾지 못했어요.</Card> : null
     }
-    const { walk } = saved
+    const { walk, record, dogName } = saved
     return (
       <>
         <Card>
@@ -35,6 +47,7 @@ export function WalkDetailScreen({ walkId, walks, listHref }: WalkDetailScreenPr
             ]}
           />
         </Card>
+        <DiaryCard dogName={dogName} line={diaryLine(walk, record, timezoneOffsetAt)} />
         {walk.route.length > 0 ? (
           <RouteMap route={walk.route} />
         ) : (

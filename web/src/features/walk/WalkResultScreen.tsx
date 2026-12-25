@@ -1,4 +1,5 @@
 import type { DogRepository } from '../../domain/dog.ts'
+import { diaryLine } from '../../domain/motivation/diary.ts'
 import { withName } from '../../domain/motivation/greetings.ts'
 import { localDayOf, type TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import { MOTIVE_CONFIG } from '../../domain/motivation/motivationConfig.ts'
@@ -6,6 +7,7 @@ import { dayProgress, earnsStamp } from '../../domain/motivation/progress.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
+import { DiaryCard } from '../../ui/DiaryCard.tsx'
 import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Screen } from '../../ui/Screen.tsx'
@@ -73,6 +75,7 @@ export function WalkResultScreen({
       <Card highlighted>
         <strong>{headline()}</strong>
       </Card>
+      <DiaryCard dogName={dogName} line={diaryLine(walk, result.record, timezoneOffsetAt)} />
       <Card>
         <p className={styles.date}>{formatDate(walk.startedAt)}</p>
         <Stats

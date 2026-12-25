@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { dogNameOf, type DogRepository } from '../../domain/dog.ts'
+import { diaryRecordOf, type DiaryRecord } from '../../domain/motivation/diary.ts'
 import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
 
 type WalkResult =
   | { status: 'loading' | 'missing' }
-  /** `walks` holds every saved walk, this one included. */
-  | { status: 'found'; walk: Walk; walks: Walk[]; dogName: string }
+  /** `walks` holds every saved walk that could be read, this one included. */
+  | { status: 'found'; walk: Walk; walks: Walk[]; record: DiaryRecord; dogName: string }
 
 /** Reads the finished walk and what its outcome is judged with. */
 export function useWalkResult(
@@ -23,7 +24,7 @@ export function useWalkResult(
       const walk = all.find(({ id }) => id === walkId)
       setResult(
         walk
-          ? { status: 'found', walk, walks: all, dogName: dogNameOf(loadedDog) }
+          ? { status: 'found', walk, walks: all, record: diaryRecordOf(list), dogName: dogNameOf(loadedDog) }
           : { status: 'missing' },
       )
     })

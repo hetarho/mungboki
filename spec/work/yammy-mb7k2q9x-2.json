@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T16:17:43.544Z",
-  "sourceCommit": "c3e4d58087355079ad5d348a27b7e3b91764f340",
+  "snapshotAt": "2026-12-25T16:19:13.783Z",
+  "sourceCommit": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
   "group": {
     "id": "yammy-mb7k2q9x-2",
     "branch": "yammy/mb7k2q9x/2",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T024"
     ],
+    "runner": {
+      "id": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T16:17:56.398Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
       "adapter": "builtin",
@@ -56,21 +82,14 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T024",
-      "title": "Dog's diary: one line in the dog's voice for every walk",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
@@ -80,31 +99,46 @@
         "T024"
       ],
       "lane": null,
-      "owner": "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1",
+      "owner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21/worker-1",
       "contributors": [
         "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
-        "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1"
+        "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1",
+        "e9e68299-65eb-4fac-9c6f-cdd8060ccf21/worker-1"
       ],
-      "status": "blocked",
-      "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-25T16:10:57.073Z",
       "startCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
-      "submittedBase": "49367a9c6b77c285d69b0c96b03fed40e977a421",
-      "submissionId": "f8534682-d02f-4ca4-b8d3-207a1eafc7ef",
-      "submittedAt": "2026-12-25T16:15:40.553Z",
+      "verifiedCommit": "c392205b69f096b6e598001dd3142786fe5c6f6e",
+      "submittedBase": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
+      "submissionId": "26c1704b-353e-4b54-9831-ace0c7d9de74",
+      "submittedAt": "2026-12-25T16:18:40.485Z",
       "risk": null,
       "dispatch": {
-        "id": "65f7b9ad-004e-4e88-8d01-c8ec3ac3efaf",
-        "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
-        "role": "worker",
+        "id": "d6556700-ad9c-443a-9dd1-00059fff35a0",
+        "runner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "claude",
-        "model": "opus",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-12-25T16:16:21.236Z",
-        "finishedAt": "2026-12-25T16:16:58.999Z",
+        "startedAt": "2026-12-25T16:18:40.809Z",
+        "finishedAt": "2026-12-25T16:19:13.521Z",
         "error": null,
-        "summary": "리뷰에서 지적한 2건은 모두 사실이고, 기획 결정이 있어야 고칠 수 있어 멈췄습니다. 같은 산책의 일기 문구가 바뀌는 경우는 두 가지입니다.\n\n- **읽지 못하는 기록이 생기거나 다시 읽힐 때:** \"첫 산책\", \"제일 멀리\", \"목표 달성\" 문구가 다른 문구로 바뀝니다. 그 산책보다 나중의 기록이 깨져도 바뀝니다.\n- **휴대폰 시간대가 바뀔 때:** 산책의 날짜와 시각이 다르게 계산되어 문구가 바뀔 수 있습니다.\n\nMOTIVE-11은 문구가 바뀌지 않아야 하고 아무것도 저장하지 말라고 합니다. MOTIVE-7은 휴대폰의 현지 날짜를 따르라고 합니다. 세 가지를 모두 지킬 수는 없습니다.\n\n이번에는 코드를 고치지 않았고 검사도 다시 돌리지 않았습니다. 앞서 제출한 구현은 그대로 있습니다. 태스크 문서에는 이 문제를 적고, \"산책은 항상 같은 줄을 받는다\" 완료 기준의 체크를 풀었습니다."
+        "summary": "T024 commit c392205 displays a deterministic diary line on the result, history and detail screens. The current MOTIVE-11 decision resolves the prior findings about unreadable records and time-zone changes. Worker evidence reports lint, build, 196 tests and the server syntax check passed; no real-browser check was reported. The coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "565e6fe5-78c9-46b5-95b8-899c49e654df",
+        "owner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T024 commit c392205 displays a deterministic diary line on the result, history and detail screens. The current MOTIVE-11 decision resolves the prior findings about unreadable records and time-zone changes. Worker evidence reports lint, build, 196 tests and the server syntax check passed; no real-browser check was reported. The coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "c392205b69f096b6e598001dd3142786fe5c6f6e",
+        "baseCommit": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
+        "submissionId": "26c1704b-353e-4b54-9831-ace0c7d9de74",
+        "createdAt": "2026-12-25T16:18:40.673Z",
+        "finishedAt": "2026-12-25T16:19:13.509Z"
       },
       "reviewHistory": [
         {
@@ -168,13 +202,13 @@
       "steps": [
         {
           "taskId": "T024",
-          "commit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c",
-          "at": "2026-12-25T16:15:40.545Z",
+          "commit": "c392205b69f096b6e598001dd3142786fe5c6f6e",
+          "at": "2026-12-25T16:18:40.474Z",
           "verification": [
             {
               "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
-              "startedAt": "2026-12-25T16:15:37.288Z",
-              "finishedAt": "2026-12-25T16:15:40.476Z"
+              "startedAt": "2026-12-25T16:18:37.188Z",
+              "finishedAt": "2026-12-25T16:18:40.400Z"
             }
           ]
         }
@@ -182,8 +216,8 @@
       "verification": [
         {
           "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
-          "startedAt": "2026-12-25T16:15:37.288Z",
-          "finishedAt": "2026-12-25T16:15:40.476Z"
+          "startedAt": "2026-12-25T16:18:37.188Z",
+          "finishedAt": "2026-12-25T16:18:40.400Z"
         }
       ]
     }
@@ -1321,6 +1355,350 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 406,
+      "at": "2026-12-25T16:17:55.970Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 407,
+      "at": "2026-12-25T16:17:56.405Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:17:56.398Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 408,
+      "at": "2026-12-25T16:17:56.424Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21/worker-1",
+        "contributors": [
+          "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
+          "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1",
+          "e9e68299-65eb-4fac-9c6f-cdd8060ccf21/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 409,
+      "at": "2026-12-25T16:17:56.728Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "55ebd4b1-0a9c-419e-9b46-1069a5c3610b",
+          "runner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:17:56.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 410,
+      "at": "2026-12-25T16:17:56.754Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "55ebd4b1-0a9c-419e-9b46-1069a5c3610b",
+          "runner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:17:56.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 411,
+      "at": "2026-12-25T16:18:36.964Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 412,
+      "at": "2026-12-25T16:18:37.095Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 413,
+      "at": "2026-12-25T16:18:37.121Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 414,
+      "at": "2026-12-25T16:18:40.485Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
+        "submissionId": "26c1704b-353e-4b54-9831-ace0c7d9de74",
+        "submittedAt": "2026-12-25T16:18:40.485Z",
+        "steps": [
+          {
+            "taskId": "T024",
+            "commit": "c392205b69f096b6e598001dd3142786fe5c6f6e",
+            "at": "2026-12-25T16:18:40.474Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:18:37.188Z",
+                "finishedAt": "2026-12-25T16:18:40.400Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:18:37.188Z",
+            "finishedAt": "2026-12-25T16:18:40.400Z"
+          }
+        ],
+        "verifiedCommit": "c392205b69f096b6e598001dd3142786fe5c6f6e"
+      }
+    },
+    {
+      "sequence": 415,
+      "at": "2026-12-25T16:18:40.498Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "55ebd4b1-0a9c-419e-9b46-1069a5c3610b",
+          "runner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:17:56.728Z",
+          "finishedAt": "2026-12-25T16:18:40.498Z",
+          "error": null,
+          "summary": "MOTIVE-11에 추가된 결정대로 일기 규칙을 맞췄습니다. `vibe check --tier task`로 lint, build, Vitest 196개, 서버 문법 검사가 통과했고, 실제 브라우저에서는 보지 않았습니다.\n\n- **읽지 못한 산책이 있을 때:** \"첫 산책\"과 \"제일 멀리\"만 말하지 않습니다. 직전 구현에서 함께 막았던 \"목표 달성\"은 다시 평소처럼 나옵니다.\n- **산책 상세에서 목록을 읽지 못할 때:** 그 산책만으로 알 수 있는 짧은 거리, 시간대, 오래 걸음, 느긋함 규칙으로 고른 문구를 보여 줍니다.\n- **문구가 바뀌는 경우:** 읽을 수 있는 기록과 시간대가 같으면 항상 같은 문구가 나옵니다. 둘 중 하나가 바뀌어 문구가 달라지는 것은 결정대로 허용했습니다.\n\n이번에 고친 코드는 `diary.ts`와 그 테스트뿐이고, 태스크의 완료 기준 6개를 모두 체크했습니다.\n\n남은 한계:\n- 태스크에 적힌 24줄 중 12줄은 기록에 없는 내용을 말할 수 있어 원안과 다릅니다.\n- 산책 목록 전체를 읽지 못하면 결과 화면은 이 작업 전과 같이 \"산책 기록을 찾지 못했어요.\"를 보여 줍니다."
+        }
+      }
+    },
+    {
+      "sequence": 416,
+      "at": "2026-12-25T16:18:40.673Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "565e6fe5-78c9-46b5-95b8-899c49e654df",
+          "owner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21/reviewer-1",
+          "status": "reviewing",
+          "commit": "c392205b69f096b6e598001dd3142786fe5c6f6e",
+          "baseCommit": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
+          "submissionId": "26c1704b-353e-4b54-9831-ace0c7d9de74",
+          "createdAt": "2026-12-25T16:18:40.673Z"
+        }
+      }
+    },
+    {
+      "sequence": 417,
+      "at": "2026-12-25T16:18:40.809Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d6556700-ad9c-443a-9dd1-00059fff35a0",
+          "runner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:18:40.809Z"
+        }
+      }
+    },
+    {
+      "sequence": 418,
+      "at": "2026-12-25T16:18:40.823Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d6556700-ad9c-443a-9dd1-00059fff35a0",
+          "runner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:18:40.809Z"
+        }
+      }
+    },
+    {
+      "sequence": 419,
+      "at": "2026-12-25T16:19:13.509Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "565e6fe5-78c9-46b5-95b8-899c49e654df",
+          "owner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T024 commit c392205 displays a deterministic diary line on the result, history and detail screens. The current MOTIVE-11 decision resolves the prior findings about unreadable records and time-zone changes. Worker evidence reports lint, build, 196 tests and the server syntax check passed; no real-browser check was reported. The coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "c392205b69f096b6e598001dd3142786fe5c6f6e",
+          "baseCommit": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
+          "submissionId": "26c1704b-353e-4b54-9831-ace0c7d9de74",
+          "createdAt": "2026-12-25T16:18:40.673Z",
+          "finishedAt": "2026-12-25T16:19:13.509Z"
+        }
+      }
+    },
+    {
+      "sequence": 420,
+      "at": "2026-12-25T16:19:13.521Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "d6556700-ad9c-443a-9dd1-00059fff35a0",
+          "runner": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:18:40.809Z",
+          "finishedAt": "2026-12-25T16:19:13.521Z",
+          "error": null,
+          "summary": "T024 commit c392205 displays a deterministic diary line on the result, history and detail screens. The current MOTIVE-11 decision resolves the prior findings about unreadable records and time-zone changes. Worker evidence reports lint, build, 196 tests and the server syntax check passed; no real-browser check was reported. The coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 421,
+      "at": "2026-12-25T16:19:13.569Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
