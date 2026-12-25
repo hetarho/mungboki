@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T05:37:32.743Z",
-  "sourceCommit": "c04aa91262a167a42fe804813bfede3cd9a81160",
+  "snapshotAt": "2026-12-25T05:37:40.859Z",
+  "sourceCommit": "4a84dc92b46476ff09d061beec3f976c8cf216d8",
   "group": {
     "id": "yammy-muxtlg4p-1",
     "branch": "yammy/muxtlg4p/1",
@@ -12,12 +12,31 @@
       "reviewers": 1,
       "maxPending": 8
     },
+    "ready": {
+      "commit": "4a84dc92b46476ff09d061beec3f976c8cf216d8",
+      "at": "2026-12-25T05:37:40.071Z",
+      "verified": false,
+      "owner": {
+        "tag": "muxtlg4p",
+        "branch": "yammy/muxtlg4p/1"
+      },
+      "checks": [
+        "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
     "push": null,
     "review": "all",
     "taskScope": [
       "T009"
     ],
-    "runner": {
+    "lastRun": {
       "id": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
       "adapter": "builtin",
       "providers": {
@@ -40,42 +59,10 @@
         }
       ],
       "startedAt": "2026-12-25T05:35:49.381Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "d03d182c-fa43-429d-b82c-e36c5fbdda18",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        },
-        "reviewer": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      },
-      "workers": [
-        {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      ],
-      "startedAt": "2026-12-25T05:31:00.577Z",
-      "stoppedAt": "2026-12-25T05:32:35.737Z",
-      "dispatched": 1,
-      "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "e9684c44-001a-4559-b6ef-151afbd667d8",
-          "role": "worker",
-          "error": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
-        }
-      ],
+      "stoppedAt": "2026-12-25T05:37:40.772Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -115,6 +102,9 @@
       "submittedBase": "c04aa91262a167a42fe804813bfede3cd9a81160",
       "submissionId": "b478dfd8-2bc2-437d-9f3b-a35ad80940f0",
       "submittedAt": "2026-12-25T05:36:56.142Z",
+      "integratedCommit": "4a84dc92b46476ff09d061beec3f976c8cf216d8",
+      "integratedAt": "2026-12-25T05:37:39.862Z",
+      "cleanedAt": "2026-12-25T05:37:40.769Z",
       "risk": null,
       "dispatch": {
         "id": "196a1b34-06b8-4fd5-a1da-6108e4cda98e",
@@ -167,6 +157,13 @@
           "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
           "startedAt": "2026-12-25T05:36:52.835Z",
           "finishedAt": "2026-12-25T05:36:56.073Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T05:37:36.231Z",
+          "finishedAt": "2026-12-25T05:37:39.741Z"
         }
       ]
     }
@@ -1560,6 +1557,137 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 62,
+      "at": "2026-12-25T05:37:39.792Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T05:37:36.231Z",
+            "finishedAt": "2026-12-25T05:37:39.741Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 63,
+      "at": "2026-12-25T05:37:39.862Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "4a84dc92b46476ff09d061beec3f976c8cf216d8",
+        "integratedAt": "2026-12-25T05:37:39.862Z"
+      }
+    },
+    {
+      "sequence": 64,
+      "at": "2026-12-25T05:37:40.072Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "4a84dc92b46476ff09d061beec3f976c8cf216d8",
+          "at": "2026-12-25T05:37:40.071Z",
+          "verified": false,
+          "owner": {
+            "tag": "muxtlg4p",
+            "branch": "yammy/muxtlg4p/1"
+          },
+          "checks": [
+            "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 65,
+      "at": "2026-12-25T05:37:40.148Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 66,
+      "at": "2026-12-25T05:37:40.769Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-25T05:37:40.769Z"
+      }
+    },
+    {
+      "sequence": 67,
+      "at": "2026-12-25T05:37:40.772Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "1c98ca4b-9ee4-42d6-a3e2-12f02a8ebd1e",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:35:49.381Z",
+          "stoppedAt": "2026-12-25T05:37:40.772Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
