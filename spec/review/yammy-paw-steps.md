@@ -20,3 +20,7 @@ Yammy run mb7k2q9x, candidate 1 (level product). The owner asked what makes 멍�
 - Paw-step lengths (0.10 / 0.16 / 0.24 m) are starting estimates from typical walking stride lengths divided by four paws; they are not measured values.
 - Verification: unit tests for the estimate and the breed-to-size mapping, component tests for the three screens, ARCH-9 task checks. Independent review by another session before saving.
 - Time left when adopted: about 7h 30m of 8h.
+- Result: T023 built by worker claude/opus, reviewed by reviewer codex/gpt-6.1-terra in three rounds. Round 1 (P2 ×3: Home first day showed no count, 만보 line tied to the shown walk's day, floating-point loss at step boundaries) and round 2 (P2 ×2: tolerance rounded unfinished steps up, breed table tests incomplete) were fixed; round 3 approved at 497ed9b, integrated as 97446fe.
+- Checks at the integrated tree: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js` passed, Vitest 22 files / 204 tests. No file under `web/src/data/` changed.
+- Not verified: how the count reads on a real phone (no browser is run in this session), and whether the paw-step lengths feel right for a real dog. The owner should check both in a preview.
+- Left to the owner: a size choice of its own in the dog profile (storage-format decision); whether a mixed or unlisted breed should default to small.
