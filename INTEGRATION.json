@@ -48,8 +48,8 @@
       "branch": "gusta-session-start-lgn7mb2k-404bf6a4",
       "head": "869424f5dafa0294a118e7df5a4276c54808b4ea",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-25T19:23:17.943Z",
+      "status": "working",
+      "at": "2026-12-25T20:48:12.219Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "session-ended"
