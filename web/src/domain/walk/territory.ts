@@ -1,7 +1,7 @@
 import { distanceMeters, EARTH_RADIUS_METERS, toRadians, type Coordinates } from './distance.ts'
 import { longitudeNear } from './longitude.ts'
 import type { TrackPoint } from './trackPoint.ts'
-import type { Walk } from './walk.ts'
+import type { Walk, WalkList } from './walk.ts'
 import { WALK_CONFIG } from './walkConfig.ts'
 
 type Route = readonly TrackPoint[]
@@ -88,12 +88,19 @@ export function territoryOf(walks: readonly Pick<Walk, 'route'>[]): Territory | 
   return { routes, meters: cellsToMeters(cellsOf(routes).size) }
 }
 
-/** What `walk` added to the walks started before it. `null` when it is too little to mention. */
+/**
+ * What `walk` added to the walks started before it. `null` when it is too little to mention, or
+ * when a saved walk cannot be read: that one may have covered the same ground already.
+ */
 export function territoryGain(
   walk: Pick<Walk, 'startedAt' | 'route'>,
-  walks: readonly Pick<Walk, 'startedAt' | 'route'>[],
+  saved: {
+    walks: readonly Pick<Walk, 'startedAt' | 'route'>[]
+    unreadable: WalkList['unreadable']
+  },
 ): TerritoryGain | null {
-  const earlier = walks.filter(({ startedAt }) => startedAt < walk.startedAt)
+  if (saved.unreadable.length > 0) return null
+  const earlier = saved.walks.filter(({ startedAt }) => startedAt < walk.startedAt)
   const added = newCellsOf(
     walk.route,
     earlier.map(({ route }) => route),

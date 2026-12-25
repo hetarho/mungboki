@@ -5,7 +5,7 @@ import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
 
 type WalkResult =
   | { status: 'loading' | 'missing' }
-  /** `walks` holds every saved walk, this one included. */
+  /** `walks` holds every saved walk that can be read, this one included. */
   | {
       status: 'found'
       walk: Walk
@@ -26,16 +26,16 @@ export function useWalkResult(
     let cancelled = false
     void Promise.all([walks.list(), dog.load()]).then(([list, loadedDog]) => {
       if (cancelled) return
-      const all = list.ok ? list.value.walks : []
-      const walk = all.find(({ id }) => id === walkId)
+      const saved = list.ok ? list.value : { walks: [], unreadable: [] }
+      const walk = saved.walks.find(({ id }) => id === walkId)
       setResult(
         walk
           ? {
               status: 'found',
               walk,
-              walks: all,
+              walks: saved.walks,
               dogName: dogNameOf(loadedDog),
-              territoryGain: territoryGain(walk, all),
+              territoryGain: territoryGain(walk, saved),
             }
           : { status: 'missing' },
       )

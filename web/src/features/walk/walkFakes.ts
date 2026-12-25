@@ -5,7 +5,7 @@ import type { StorageError } from '../../domain/storageError.ts'
 import type { ActiveWalk, ActiveWalkRepository } from '../../domain/walk/activeWalk.ts'
 import type { PositionSource } from '../../domain/walk/positionSource.ts'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
-import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
+import type { Walk, WalkList, WalkRepository } from '../../domain/walk/walk.ts'
 
 type Listener = Parameters<PositionSource['watch']>[0]
 
@@ -29,6 +29,7 @@ export function fakePositions() {
 export function memoryRepositories(seed: {
   dog?: Dog
   walks?: Walk[]
+  unreadable?: WalkList['unreadable']
   activeWalk?: ActiveWalk
   walkSaveError?: StorageError
 } = {}) {
@@ -41,7 +42,7 @@ export function memoryRepositories(seed: {
     save: async () => done,
   }
   const walkRepository: WalkRepository = {
-    list: async () => ({ ok: true, value: { walks: [...walks], unreadable: [] } }),
+    list: async () => ({ ok: true, value: { walks: [...walks], unreadable: seed.unreadable ?? [] } }),
     find: async (id) => ({ ok: true, value: walks.find((walk) => walk.id === id) ?? null }),
     async save(walk): Promise<Result<void, StorageError>> {
       if (seed.walkSaveError) return { ok: false, error: seed.walkSaveError }

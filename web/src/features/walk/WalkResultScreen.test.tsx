@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import { pointAt } from '../../domain/walk/trackPointFixture.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
-import type { Walk } from '../../domain/walk/walk.ts'
+import type { Walk, WalkList } from '../../domain/walk/walk.ts'
 import { memoryRepositories } from './walkFakes.ts'
 import { WalkResultScreen } from './WalkResultScreen.tsx'
 
@@ -30,8 +30,13 @@ function walk(distanceMeters: number, date = 24, hour = 10): Walk {
   }
 }
 
-async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
-  const { repositories } = memoryRepositories({ dog: { name: '콩', dailyGoalKm: 3 }, walks })
+async function open(
+  walks: Walk[],
+  walkId = walks.at(-1)?.id ?? null,
+  unreadable: WalkList['unreadable'] = [],
+) {
+  const dog = { name: '콩', dailyGoalKm: 3 }
+  const { repositories } = memoryRepositories({ dog, walks, unreadable })
   const onDone = vi.fn()
   await act(async () => {
     render(
@@ -132,6 +137,17 @@ describe('walk result (WALK-8)', () => {
     cleanup()
     const oneNewCell = { ...walk(505), route: [pointAt(0, 0), pointAt(5_000, 0)] }
     await open([walk(505, 23), oneNewCell])
+    expect(shows(/영역/)).toBe(false)
+  })
+
+  it('claims no new territory while an earlier walk cannot be read', async () => {
+    const broken: WalkList['unreadable'] = [{ id: 'broken', error: 'invalid' }]
+    await open([walk(505)], undefined, broken)
+    expect(stat('거리 (km)')).toBe('0.50')
+    expect(shows(/영역/)).toBe(false)
+    cleanup()
+    const elsewhere = { ...walk(505), route: [pointAt(5_000, 0), pointAt(6_000, 0)] }
+    await open([walk(505, 23), elsewhere], undefined, broken)
     expect(shows(/영역/)).toBe(false)
   })
 

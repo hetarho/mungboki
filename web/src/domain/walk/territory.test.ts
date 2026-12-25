@@ -26,6 +26,7 @@ function street(fromMeters: number, toMeters: number): TrackPoint[] {
   return Array.from({ length: steps + 1 }, (_, step) => at(fromMeters + step * 50))
 }
 
+const saved = (...walks: ReturnType<typeof walk>[]) => ({ walks, unreadable: [] })
 const walk = (startedAt: number, route: TrackPoint[]) => ({ startedAt, route })
 
 describe('territory cells (WALK-14)', () => {
@@ -98,13 +99,13 @@ describe('territory a walk added (WALK-14)', () => {
   it('compares a walk with the ones started before it only', () => {
     const first = walk(1, street(0, 500))
     const second = walk(2, street(250, 750))
-    const walks = [second, first]
+    const walks = saved(second, first)
     expect(territoryGain(first, walks)).toEqual({ meters: 520, isStart: true })
     expect(territoryGain(second, walks)).toEqual({ meters: 250, isStart: false })
   })
 
   it('mentions two new cells but not one', () => {
-    expect(territoryGain(walk(1, [at(0)]), [])).toBeNull()
-    expect(territoryGain(walk(1, [at(0), at(25)]), [])).toEqual({ meters: 50, isStart: true })
+    expect(territoryGain(walk(1, [at(0)]), saved())).toBeNull()
+    expect(territoryGain(walk(1, [at(0), at(25)]), saved())).toEqual({ meters: 50, isStart: true })
   })
 })
