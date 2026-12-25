@@ -7,11 +7,6 @@
   background: var(--color-soft);
 }
 
-/* Leaflet's zoom has its own 250 ms; here it keeps to the shared duration and reduced motion. */
-.map :global(.leaflet-zoom-anim .leaflet-zoom-animated) {
-  transition-duration: var(--transition-duration);
-}
-
 .route {
   stroke: var(--color-accent);
   stroke-width: 5px;
