@@ -6,6 +6,7 @@ import { Card } from '../../ui/Card.tsx'
 import { formatDuration, formatKm } from '../../ui/format.ts'
 import { Screen } from '../../ui/Screen.tsx'
 import { FinishProblemCard } from './FinishProblemCard.tsx'
+import { KeepWhichWalk } from './KeepWhichWalk.tsx'
 import { LiveWalkView } from './LiveWalkView.tsx'
 import { LocationHelp } from './LocationHelp.tsx'
 import { ScreenOffNotice } from './ScreenOffNotice.tsx'
@@ -77,6 +78,15 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
       )
     }
     if (saved.status === 'loading') return null
+    if (saved.status === 'choose') {
+      return (
+        <KeepWhichWalk
+          choice={saved}
+          onKeepRecord={() => walk.keepRecord(saved)}
+          onKeepCopy={() => walk.keepCopy(saved)}
+        />
+      )
+    }
     if (saved.status === 'found') {
       const { activeWalk, canContinue } = saved
       return (

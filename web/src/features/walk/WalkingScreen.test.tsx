@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { ActiveWalk } from '../../domain/walk/activeWalk.ts'
 import type { PositionFailure, PositionSource } from '../../domain/walk/positionSource.ts'
 import { distanceStepSource } from '../../domain/walk/stepSource.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
@@ -515,5 +516,189 @@ describe('finishing a saved walk again (WALK-8)', () => {
     await tap('여기까지 저장하기')
     expect(memory.savedWalks()).toEqual([record])
     expect(memory.savedActiveWalk()).toBeNull()
+  })
+})
+
+describe('a saved walk and a copy that each hold their own route (WALK-8)', () => {
+  const at = (northMeters: number, seconds: number): TrackPoint => ({
+    ...pointAt(northMeters, 0),
+    timestamp: START + seconds * 1_000,
+  })
+  const shared = [at(0, 0), at(51, 10)]
+  const record: Walk = {
+    id: String(START),
+    startedAt: START,
+    durationMs: 15_000,
+    distanceMeters: 66,
+    route: [...shared, at(66, 14)],
+    goalMetersAtFinish: 1_500,
+    ownerSteps: 94,
+    stepRatio: 3,
+  }
+  const copyOf = (seconds: number, distanceMeters: number, ownPart: TrackPoint[]): ActiveWalk => ({
+    status: 'walking',
+    startedAt: START,
+    durationMs: seconds * 1_000,
+    countedUntil: ownPart[ownPart.length - 1].timestamp,
+    distanceMeters,
+    route: [...shared, ...ownPart],
+  })
+  const brief = copyOf(13, 61, [at(500, 600), at(510, 603)])
+  const long = copyOf(30, 153, [at(500, 600), at(551, 610), at(602, 620)])
+  // Its last point was reached after 14 s, so it was paused for at least 5 s.
+  const paused: Walk = { ...record, durationMs: 9_000 }
+
+  const profile = { ...dog, observedStepRatio: 5, dailyGoalKm: 4 }
+  const seeded = (saved: Walk, activeWalk: ActiveWalk) =>
+    memoryRepositories({ dog: profile, walks: [saved], activeWalk })
+  const question = '같은 산책의 기록이 두 개예요'
+
+  it.each([
+    ['briefly', brief, '0.07 km · 00:15', 76, 15, 108],
+    ['at length', long, '0.16 km · 00:31', 168, 31, 240],
+  ])('are offered and saved as one when the copy was walked on %s', async (...scenario) => {
+    const [, copy, offered, meters, seconds, ownerSteps] = scenario
+    const memory = seeded(record, copy)
+    const { onFinished } = await open(memory)
+    expect(shows(offered)).toBe(true)
+    await tap('여기까지 저장하기')
+    expect(memory.savedWalks()).toHaveLength(1)
+    const [saved] = memory.savedWalks()
+    expect(saved).toMatchObject({
+      route: [...record.route, ...copy.route.slice(shared.length)],
+      durationMs: seconds * 1_000,
+      goalMetersAtFinish: 1_500,
+      stepRatio: 3,
+      ownerSteps,
+    })
+    expect(saved.distanceMeters).toBeCloseTo(meters, 0)
+    expect(memory.savedActiveWalk()).toBeNull()
+    expect(onFinished).toHaveBeenCalledExactlyOnceWith(String(START))
+  })
+
+  it('stay as joined when the copy cannot be cleared and the walk is finished again', async () => {
+    const memory = seeded(record, long)
+    vi.spyOn(memory.repositories.activeWalk, 'clear').mockResolvedValue({
+      ok: false,
+      error: 'unavailable',
+    })
+    const first = await open(memory)
+    await tap('여기까지 저장하기')
+    first.unmount()
+    const joined = structuredClone(memory.savedWalks())
+    expect(memory.savedActiveWalk()).toEqual(long)
+
+    await open(memory)
+    expect(shows('0.16 km · 00:31')).toBe(true)
+    await tap('여기까지 저장하기')
+    expect(memory.savedWalks()).toEqual(joined)
+  })
+
+  it('are both shown and kept while the owner has not chosen', async () => {
+    const memory = seeded(paused, brief)
+    await open(memory)
+    expect(shows(question)).toBe(true)
+    expect(shows(/고르지 않은 기록에만 있는 길은 사라져요/)).toBe(true)
+    expect(shows('0.06 km · 00:09')).toBe(true)
+    expect(shows('여기에만 있는 길 약 15 m')).toBe(true)
+    expect(shows('0.06 km · 00:13')).toBe(true)
+    expect(shows('여기에만 있는 길 약 10 m')).toBe(true)
+    expect(shows('끝내지 않은 산책이 있어요')).toBe(false)
+    expect(screen.queryByRole('button', { name: '여기까지 저장하기' })).toBeNull()
+
+    await tap('이어서 걸은 기록 남기기')
+    expect(shows('끝내지 않은 산책이 있어요')).toBe(true)
+    expect(screen.getByRole('button', { name: '이어서 걷기' })).toBeDefined()
+    expect(memory.savedWalks()).toEqual([paused])
+    expect(memory.savedActiveWalk()).toEqual(brief)
+  })
+
+  it('keep the saved one exactly when the owner chooses it', async () => {
+    const memory = seeded(paused, long)
+    await open(memory)
+    await tap('저장한 기록 남기기')
+    expect(shows('0.06 km · 00:09')).toBe(true)
+    await tap('여기까지 저장하기')
+    expect(memory.savedWalks()).toEqual([paused])
+    expect(memory.savedActiveWalk()).toBeNull()
+  })
+
+  it('keep the copy exactly when the owner chooses it, also when it is shorter', async () => {
+    const memory = seeded(paused, brief)
+    await open(memory)
+    await tap('이어서 걸은 기록 남기기')
+    await tap('여기까지 저장하기')
+    const { durationMs, distanceMeters, route } = brief
+    expect(memory.savedWalks()).toEqual([
+      { ...paused, durationMs, distanceMeters, route, ownerSteps: 87 },
+    ])
+    expect(memory.savedActiveWalk()).toBeNull()
+  })
+
+  it('replace the saved one with the chosen copy after walking on from it', async () => {
+    const memory = seeded(paused, brief)
+    const again = await open(memory)
+    await tap('이어서 걸은 기록 남기기')
+    await tap('이어서 걷기')
+    await again.reading(900)
+    await again.walkTo(951)
+    await tap('산책 끝내기')
+    expect(memory.savedWalks()).toHaveLength(1)
+    const [saved] = memory.savedWalks()
+    expect(saved).toMatchObject({ durationMs: 23_000, goalMetersAtFinish: 1_500, stepRatio: 3 })
+    expect(saved.distanceMeters).toBeCloseTo(112, 0)
+    expect(saved.route.slice(0, brief.route.length)).toEqual(brief.route)
+  })
+
+  describe('when the record is only reached at the finish', () => {
+    async function openWithoutRecord(saved: Walk) {
+      const memory = seeded(saved, brief)
+      const find = vi
+        .spyOn(memory.repositories.walks, 'find')
+        .mockResolvedValue({ ok: false, error: 'unavailable' })
+      await open(memory)
+      expect(shows(/이미 저장한 산책인지 확인하지 못해서/)).toBe(true)
+      find.mockRestore()
+      await tap('여기까지 저장하기')
+      return memory
+    }
+
+    it('are joined', async () => {
+      const memory = await openWithoutRecord(record)
+      expect(memory.savedWalks()).toHaveLength(1)
+      expect(memory.savedWalks()[0].route).toEqual([...record.route, ...brief.route.slice(2)])
+      expect(memory.savedWalks()[0].distanceMeters).toBeCloseTo(76, 0)
+      expect(memory.savedActiveWalk()).toBeNull()
+    })
+
+    it('are asked about, with nothing written before the owner chose', async () => {
+      const memory = await openWithoutRecord(paused)
+      expect(shows(question)).toBe(true)
+      expect(memory.savedWalks()).toEqual([paused])
+      expect(memory.savedActiveWalk()).toEqual(brief)
+
+      await tap('이어서 걸은 기록 남기기')
+      await tap('여기까지 저장하기')
+      expect(memory.savedWalks()).toMatchObject([{ route: brief.route, goalMetersAtFinish: 1_500 }])
+    })
+  })
+
+  it('are asked about when a record turns up during the walk, which keeps its last seconds', async () => {
+    const { walkTo, memory, positions, onFinished } = await startWalk()
+    await walkTo(51)
+    await pass(2_000)
+    const elsewhere: Walk = { ...paused, route: [at(0, 0), at(40, 9), at(66, 14)] }
+    await memory.repositories.walks.save(elsewhere)
+    await tap('산책 끝내기')
+    expect(shows(question)).toBe(true)
+    expect(positions.isWatched()).toBe(false)
+    expect(onFinished).not.toHaveBeenCalled()
+    expect(memory.savedWalks()).toEqual([elsewhere])
+    expect(memory.savedActiveWalk()).toMatchObject({ durationMs: 12_000 })
+
+    await tap('이어서 걸은 기록 남기기')
+    await tap('여기까지 저장하기')
+    expect(memory.savedWalks()).toMatchObject([{ durationMs: 12_000, stepRatio: 3 }])
+    expect(onFinished).toHaveBeenCalledExactlyOnceWith(String(START))
   })
 })

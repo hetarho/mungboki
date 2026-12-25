@@ -15,6 +15,10 @@ export const WALK_CONFIG = {
   tickEveryMs: 1_000,
   /** The walk in progress is saved at most this often, except when it pauses or resumes. */
   persistEveryMs: 5_000,
+  /** A route this much longer or shorter than its counted distance has a break in it (WALK-8). */
+  joinToleranceMeters: 1,
+  /** A walk counting this much less time than its route took has a break in it (WALK-8). */
+  joinToleranceMs: 1_000,
   /** Zoom level of the map that follows the walk. */
   mapZoom: 17,
   /** Radius of the dot that marks where the phone is on the map. */

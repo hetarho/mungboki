@@ -4,8 +4,9 @@ import { stepRatioInForce } from '../../domain/dogSteps.ts'
 import type { Result } from '../../domain/result.ts'
 import type { StorageError } from '../../domain/storageError.ts'
 import type { ActiveWalk, ActiveWalkRepository } from '../../domain/walk/activeWalk.ts'
-import { catchUpWithRecord, finishAgain } from '../../domain/walk/finishAgain.ts'
+import { finishAgain } from '../../domain/walk/finishAgain.ts'
 import type { PositionFailure, PositionSource } from '../../domain/walk/positionSource.ts'
+import { reconcile } from '../../domain/walk/reconcile.ts'
 import type { StepSource } from '../../domain/walk/stepSource.ts'
 import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
 import { WALK_CONFIG } from '../../domain/walk/walkConfig.ts'
@@ -13,9 +14,11 @@ import {
   IDLE_WALK_SESSION,
   restoreWalkSession,
   walkSessionReducer,
+  type FinishedWalkSession,
   type LiveWalkSession,
   type WalkSession,
 } from '../../domain/walk/walkSession.ts'
+import { keepCopy, keepRecord, offerBack, type FoundWalk, type WalkChoice } from './savedWalk.ts'
 import { useActiveWalkAutosave } from './useActiveWalkAutosave.ts'
 
 export type WalkRecordingDeps = {
@@ -33,8 +36,8 @@ export type WalkRecordingDeps = {
 /** What was found saved when the screen opened. */
 type SavedWalk =
   | { status: 'loading' | 'none' | 'unreadable' }
-  /** Without knowing whether the walk has a record, it can be finished but not continued (WALK-8). */
-  | { status: 'found'; activeWalk: ActiveWalk; canContinue: boolean }
+  | FoundWalk
+  | WalkChoice
 
 /** Why a finished walk is not saved yet. */
 export type FinishProblem = 'notSaved' | 'profileUnreadable'
@@ -73,10 +76,12 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
       if (!loaded.ok) return { status: 'unreadable' }
       if (!loaded.value) return { status: 'none' }
       const record = await findRecord(walks, recordIdOf(loaded.value))
+      if (record.ok) return offerBack(record.value, loaded.value)
       return {
         status: 'found',
-        activeWalk: catchUpWithRecord(loaded.value, record.ok ? record.value : null),
-        canContinue: record.ok,
+        activeWalk: loaded.value,
+        canContinue: false,
+        replacesRecord: false,
       }
     }
     void look().then((found) => {
@@ -153,7 +158,8 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
 
   /**
    * Saves the finished walk. While the dog profile cannot be read nothing is saved, unless the
-   * owner chose to go `withoutProfile` (WALK-8).
+   * owner chose to go `withoutProfile` (WALK-8). Nor is anything saved when the walk turns out
+   * to have a record it cannot be joined with: the owner is asked first.
    */
   async function record(live: LiveWalkSession, at: number, withoutProfile: boolean) {
     if (finishing.current) return
@@ -165,33 +171,62 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
       finishing.current = false
       setFinishProblem(problem)
     }
-    const { startedAt, durationMs, distanceMeters, route } = finished
     const id = recordIdOf(finished)
+    const store = async (walk: Walk) => {
+      const written = await walks.save(walk)
+      if (!written.ok) return giveUp('notSaved')
+      // Should this fail, the walk is offered back once more; its record is already safe.
+      await activeWalk.clear()
+      stopWatching.current()
+      onFinished(id)
+    }
     const earlier = await findRecord(walks, id)
     // A record that cannot be reached may hold an earlier finish.
     if (!earlier.ok) return giveUp('notSaved')
-    const saved = earlier.value
+    const first = earlier.value
+    const replacesRecord = saved.status === 'found' && saved.replacesRecord
+    const reconciled = first && !replacesRecord ? reconcile(first, finished) : null
+    if (first && reconciled?.kind === 'choice') return ask(first, live, finished, at)
+    if (first && reconciled?.kind === 'record') return store(first)
+    const { durationMs, distanceMeters, route } =
+      reconciled?.kind === 'joined' ? reconciled : finished
     // The goal and the step ratio in force now stay with the walk, whatever the profile says later.
     // The owner's choice to go without the profile holds even if it can be read again by now.
     const loadedDog = withoutProfile ? NO_PROFILE : await dog.load()
-    if (!saved && !loadedDog.ok) return giveUp('profileUnreadable')
+    if (!first && !loadedDog.ok) return giveUp('profileUnreadable')
     const stepRatio = stepRatioInForce(loadedDog)
     const walk: Walk = {
       id,
-      startedAt,
+      startedAt: finished.startedAt,
       durationMs,
       distanceMeters,
       route,
       goalMetersAtFinish: dailyGoalMetersOf(loadedDog),
-      ownerSteps: steps.stepsOf(finished),
+      ownerSteps: steps.stepsOf({ distanceMeters, durationMs }),
       ...(stepRatio !== null && { stepRatio }),
     }
-    const written = await walks.save(saved ? finishAgain(saved, walk) : walk)
-    if (!written.ok) return giveUp('notSaved')
-    // Should this fail, the walk is offered back once more; its record is already safe.
-    await activeWalk.clear()
-    stopWatching.current()
-    onFinished(id)
+    return store(first ? finishAgain(first, walk) : walk)
+  }
+
+  /** Closes the walk under way, if there is one, and asks which of the two to keep (WALK-8). */
+  async function ask(first: Walk, live: LiveWalkSession, finished: FinishedWalkSession, at: number) {
+    const { startedAt, durationMs, distanceMeters, route } = finished
+    const copy: ActiveWalk = {
+      status: live.status,
+      startedAt,
+      durationMs,
+      countedUntil: at,
+      distanceMeters,
+      route,
+    }
+    if (isLive) {
+      stopWatching.current()
+      // The autosave may be seconds behind, and there is nothing left for it to save from.
+      await activeWalk.save(copy)
+      setSession(IDLE_WALK_SESSION)
+    }
+    finishing.current = false
+    setSaved(offerBack(first, copy))
   }
 
   return {
@@ -217,6 +252,8 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
       setSession((current) => walkSessionReducer(current, { type: 'paused', at: now() })),
     resume: () =>
       setSession((current) => walkSessionReducer(current, { type: 'resumed', at: now() })),
+    keepRecord: ({ record: first, copy }: WalkChoice) => setSaved(keepRecord(first, copy)),
+    keepCopy: ({ copy }: WalkChoice) => setSaved(keepCopy(copy)),
     finish: (live: LiveWalkSession, withoutProfile = false) =>
       void record(live, now(), withoutProfile),
     finishSaved: (walk: ActiveWalk, withoutProfile = false) => {

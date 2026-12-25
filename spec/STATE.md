@@ -40,7 +40,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T037 | Join a saved walk with its unfinished copy | WALK | T033 T035 T036 | todo |
+| T037 | Join a saved walk with its unfinished copy | WALK | T033 T035 T036 | doing@261225.lgn7mb2k |
 
 ## next
 - gusta-implement-task T037
