@@ -15,13 +15,6 @@ export function formatDuration(durationMs: number): string {
   return hours > 0 ? `${hours}:${clock}` : clock
 }
 
-/** Minutes and seconds per kilometer, or a dash while there is no pace yet. */
-export function formatPace(minutesPerKm: number | undefined): string {
-  if (minutesPerKm === undefined) return '–'
-  const totalSeconds = Math.round(minutesPerKm * 60)
-  return `${Math.floor(totalSeconds / 60)}'${twoDigits(totalSeconds % 60)}"`
-}
-
 const DATE_FORMAT = new Intl.DateTimeFormat('ko-KR', {
   year: 'numeric',
   month: 'long',
