@@ -3,9 +3,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* Starts high: the on-screen keyboard covers the lower part (DESIGN-12). */
+  justify-content: flex-start;
   gap: var(--space-lg);
-  padding: var(--space-lg) var(--space-md);
+  padding: 12svh var(--space-md) var(--space-lg);
 }
 
 .logo {
@@ -19,6 +20,40 @@
   text-align: center;
 }
 
-.dog {
-  width: 70%;
+.form {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-weight: 700;
+}
+
+/* At least 1rem, or iOS zooms in on focus. */
+.input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-sub);
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.input::placeholder {
+  color: var(--color-line);
+}
+
+.message {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 700;
+  text-align: center;
 }

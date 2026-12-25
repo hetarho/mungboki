@@ -41,7 +41,8 @@ function deviceRepositories(storage: KeyValueStorage): Repositories {
 }
 
 function Address() {
-  return <output>{useLocation().pathname}</output>
+  const { pathname, search, hash } = useLocation()
+  return <output>{pathname + search + hash}</output>
 }
 
 async function openApp(repositories: Repositories, path: string = ROUTE_PATHS.home) {
@@ -72,6 +73,18 @@ const tap = (name: string) =>
 // The dog form has a status of its own, so the address is found by its element.
 const address = () => document.querySelector('output')?.textContent
 
+const field = (label: string) => screen.getByLabelText<HTMLInputElement>(label)
+const fill = (label: string, value: string) =>
+  fireEvent.change(field(label), { target: { value } })
+
+const TYPED = { id: 'typed-id-7f3a', password: 'typed-password-9c1e' }
+
+async function signInWithBoth() {
+  fill('아이디', TYPED.id)
+  fill('비밀번호', TYPED.password)
+  await tap('로그인')
+}
+
 const signedOut = (seed: Parameters<typeof memoryRepositories>[0] = {}) =>
   memoryRepositories({ ...seed, signedIn: false }).repositories
 
@@ -88,10 +101,35 @@ describe('login (AUTH-1, AUTH-2)', () => {
     expect(screen.getByRole('button', { name: '로그인' })).toBeDefined()
   })
 
-  it('carries the logo and no input field', async () => {
+  it('carries the logo, the two fields and no walking dog', async () => {
     await openApp(signedOut(), ROUTE_PATHS.login)
     expect(screen.getByRole('img', { name: '멍보기' })).toBeDefined()
-    expect(document.querySelector('input, textarea, select')).toBeNull()
+    expect(field('아이디').type).toBe('text')
+    expect(field('비밀번호').type).toBe('password')
+    expect(screen.queryByRole('img', { name: '산책하는 강아지 그림' })).toBeNull()
+  })
+
+  it.each([
+    { id: '', password: '', first: '아이디' },
+    { id: '', password: 'pw', first: '아이디' },
+    { id: '   ', password: 'pw', first: '아이디' },
+    { id: 'me', password: '', first: '비밀번호' },
+  ])('stays and points at $first (id: "$id", password: "$password")', async (typed) => {
+    await openApp(signedOut(), ROUTE_PATHS.login)
+    fill('아이디', typed.id)
+    fill('비밀번호', typed.password)
+    await tap('로그인')
+    expect(address()).toBe(ROUTE_PATHS.login)
+    expect(screen.getByRole('alert').textContent).toContain(`${typed.first}를 적어 주세요`)
+    expect(document.activeElement).toBe(field(typed.first))
+  })
+
+  it('leads on when the form is submitted', async () => {
+    await openApp(signedOut({ dog }), ROUTE_PATHS.login)
+    fill('아이디', TYPED.id)
+    fill('비밀번호', TYPED.password)
+    await act(async () => void fireEvent.submit(field('비밀번호').closest('form')!))
+    expect(address()).toBe(ROUTE_PATHS.home)
   })
 
   it.each([
@@ -99,7 +137,7 @@ describe('login (AUTH-1, AUTH-2)', () => {
     { saved: dog, path: ROUTE_PATHS.home },
   ])('leads to $path after pressing 로그인', async ({ saved, path }) => {
     await openApp(signedOut({ dog: saved }))
-    await tap('로그인')
+    await signInWithBoth()
     expect(address()).toBe(path)
   })
 
@@ -113,7 +151,7 @@ describe('login (AUTH-1, AUTH-2)', () => {
     expect(address()).toBe(ROUTE_PATHS.login)
     expect(screen.queryByRole('button', { name: '이어서 걷기' })).toBeNull()
 
-    await tap('로그인')
+    await signInWithBoth()
     expect(address()).toBe(ROUTE_PATHS.walking)
     expect(screen.getByRole('button', { name: '이어서 걷기' })).toBeDefined()
   })
@@ -128,10 +166,22 @@ describe('signed-in state on the device (AUTH-2)', () => {
   it('survives a reload', async () => {
     const storage = await savedDog()
     await openApp(deviceRepositories(storage))
-    await tap('로그인')
+    await signInWithBoth()
     cleanup()
     await openApp(deviceRepositories(storage))
     expect(address()).toBe(ROUTE_PATHS.home)
+  })
+
+  it('keeps neither the ID nor the password (AUTH-7)', async () => {
+    const storage = await savedDog()
+    await openApp(deviceRepositories(storage))
+    await signInWithBoth()
+    expect(address()).toBe(ROUTE_PATHS.home)
+    const stored = [...storage.items].flat().join('\n')
+    for (const typed of Object.values(TYPED)) {
+      expect(stored).not.toContain(typed)
+      expect(address()).not.toContain(typed)
+    }
   })
 
   it('counts as signed out when it cannot be read', async () => {
@@ -150,7 +200,7 @@ describe('signed-in state on the device (AUTH-2)', () => {
       },
     }
     await openApp(deviceRepositories(full))
-    await tap('로그인')
+    await signInWithBoth()
     expect(address()).toBe(ROUTE_PATHS.home)
     expect(storage.items.has(STORAGE_KEYS.signedIn)).toBe(false)
   })
@@ -187,7 +237,7 @@ describe('logout (AUTH-3)', () => {
     expect(storage.items.has(STORAGE_KEYS.signedIn)).toBe(false)
     expect(records(storage)).toEqual(before)
 
-    await tap('로그인')
+    await signInWithBoth()
     expect(address()).toBe(ROUTE_PATHS.walking)
   })
 

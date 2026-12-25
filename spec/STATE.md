@@ -40,7 +40,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T040 | ID and password fields on the login page | AUTH DESIGN | - | todo |
+| T040 | ID and password fields on the login page | AUTH DESIGN | - | doing@261225.lgn7mb2k |
 
 ## next
 - gusta-implement-task T040
