@@ -13,6 +13,14 @@
   object-fit: cover;
 }
 
+/* The drawing, kept clear of the round edge. */
+.avatarArtwork {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: var(--space-sm);
+}
+
 .name {
   min-width: 0;
   margin: 0;

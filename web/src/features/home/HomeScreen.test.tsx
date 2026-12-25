@@ -132,6 +132,11 @@ describe('home', () => {
     )
   })
 
+  it('draws the dog when no photo is set', async () => {
+    await open([])
+    expect(screen.getByRole('img', { name: '뭉치 그림' })).toBeDefined()
+  })
+
   it('still offers a walk when the records cannot be read', async () => {
     await open({ ok: false, error: 'unavailable' })
     expect(screen.getByText(/산책 기록을 불러오지 못했어요/)).toBeDefined()

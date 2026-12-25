@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { DogRepository } from '../../domain/dog.ts'
 import { withName } from '../../domain/motivation/greetings.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
+import { Artwork } from '../../ui/Artwork.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
@@ -31,8 +32,9 @@ export function HistoryScreen({ walks, dog, walkHref, onStartWalk }: HistoryScre
       return (
         <>
           <Card>
-            {/* Tinted block until the artwork exists (DESIGN-7). */}
-            <div className={styles.artwork} />
+            <div className={styles.artwork}>
+              <Artwork name="dogWalking" label="산책하는 강아지 그림" />
+            </div>
             <strong>{withName(history.dogName)} 첫 산책, 가볍게 시작해 볼까요?</strong>
             <p className={styles.note}>다녀온 산책이 여기에 차곡차곡 쌓여요.</p>
           </Card>

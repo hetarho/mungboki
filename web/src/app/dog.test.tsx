@@ -170,7 +170,7 @@ describe('My dog (DOG-1, DOG-2, DOG-3)', () => {
     }))
     await pickPhoto()
     expect(screen.getByRole('alert').textContent).toContain('불러오지 못했어요')
-    expect(screen.queryByRole('img')).toBeNull()
+    expect(screen.queryByRole('img', { name: '강아지 사진' })).toBeNull()
   })
 
   it('says that records live on this device', async () => {

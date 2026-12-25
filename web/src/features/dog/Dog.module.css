@@ -19,6 +19,14 @@
   object-fit: cover;
 }
 
+/* The drawing, kept clear of the round edge. */
+.photoArtwork {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: var(--space-md);
+}
+
 .photoButton {
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-pill);
