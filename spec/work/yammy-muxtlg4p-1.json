@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T05:20:01.648Z",
-  "sourceCommit": "c8f94cbd6c3d50bf6782e86a93c0c7e3a155b3d1",
+  "snapshotAt": "2026-12-25T05:24:58.196Z",
+  "sourceCommit": "d7112edf81c00328810706702b629bbfc7a5b3b0",
   "group": {
     "id": "yammy-muxtlg4p-1",
     "branch": "yammy/muxtlg4p/1",
@@ -18,7 +18,7 @@
       "T009"
     ],
     "lastRun": {
-      "id": "ff67e7a3-f7a3-486b-aba9-bcd726583145",
+      "id": "906c855a-e683-4d7a-8e73-561a3cfad431",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,15 +39,15 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-25T05:07:46.175Z",
-      "stoppedAt": "2026-12-25T05:20:01.558Z",
-      "dispatched": 2,
+      "startedAt": "2026-12-25T05:24:57.976Z",
+      "stoppedAt": "2026-12-25T05:24:58.109Z",
+      "dispatched": 0,
       "outcome": "needs-attention",
       "failures": [
         {
           "attempt": "e9684c44-001a-4559-b6ef-151afbd667d8",
           "role": "worker",
-          "error": "T009: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
         }
       ],
       "autopilot": true,
@@ -82,12 +82,13 @@
         "T009"
       ],
       "lane": null,
-      "owner": "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1",
+      "owner": "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1",
       "contributors": [
-        "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1"
+        "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1",
+        "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1"
       ],
       "status": "blocked",
-      "reason": "T009: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+      "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요.",
       "createdAt": "2026-12-25T05:07:46.212Z",
       "startCommit": "06fea09dda60530e5f3d7b3e49bf74611395971d",
       "dispatch": {
@@ -533,6 +534,134 @@
               "attempt": "e9684c44-001a-4559-b6ef-151afbd667d8",
               "role": "worker",
               "error": "T009: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 19,
+      "at": "2026-12-25T05:24:57.611Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 20,
+      "at": "2026-12-25T05:24:57.979Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "906c855a-e683-4d7a-8e73-561a3cfad431",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:24:57.976Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 21,
+      "at": "2026-12-25T05:24:57.983Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1",
+        "contributors": [
+          "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1",
+          "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 22,
+      "at": "2026-12-25T05:24:57.992Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+      }
+    },
+    {
+      "sequence": 23,
+      "at": "2026-12-25T05:24:58.109Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "906c855a-e683-4d7a-8e73-561a3cfad431",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:24:57.976Z",
+          "stoppedAt": "2026-12-25T05:24:58.109Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "e9684c44-001a-4559-b6ef-151afbd667d8",
+              "role": "worker",
+              "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
             }
           ],
           "autopilot": true,
