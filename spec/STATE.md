@@ -33,10 +33,12 @@ gusta-registered: true
 | yammy-result-celebration-261225 | converted@261225 |
 | yammy-setup-welcome-261225 | converted@261225 |
 | yammy-walk-screen-261225 | converted@261225 |
+| yammy-location-help-261225 | converted@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T018 | Location help with the dog and clear steps | ARCH DESIGN | T017 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
