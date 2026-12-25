@@ -40,10 +40,8 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T038 | Fix review findings of T037 | ARCH | - | doing@261225.lgn7mb2k |
 
 ## next
-- gusta-implement-task T038
 - Decide WALK-11 (deleting a walk record) with the owner.
 - Decide AUTH-6 (real authentication, accounts, personal-data policy) with the owner before the first outside user.
 - ideation dog-character stays ready: app icon, breed-specific pictures (DOG) and Yammy candidates 2 and 3 are undecided.
