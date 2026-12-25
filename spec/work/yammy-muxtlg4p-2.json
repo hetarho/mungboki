@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T05:45:14.925Z",
-  "sourceCommit": "db8beada0d8d519ef81906498529dfd4b965da1f",
+  "snapshotAt": "2026-12-25T05:47:18.968Z",
+  "sourceCommit": "183a72be932792a53fba398865c3532692901f1d",
   "group": {
     "id": "yammy-muxtlg4p-2",
     "branch": "yammy/muxtlg4p/2",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T012"
     ],
+    "runner": {
+      "id": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T05:46:01.454Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
       "adapter": "builtin",
@@ -56,21 +82,14 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T012",
-      "title": "App identity: generated icon, favicon and theme colour",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
@@ -80,27 +99,73 @@
         "T012"
       ],
       "lane": null,
-      "owner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1",
+      "owner": "59184d26-c88f-4b9c-a26c-0d6a287d7711/worker-1",
       "contributors": [
-        "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1"
+        "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1",
+        "59184d26-c88f-4b9c-a26c-0d6a287d7711/worker-1"
       ],
-      "status": "blocked",
-      "reason": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-25T05:41:37.563Z",
       "startCommit": "db8beada0d8d519ef81906498529dfd4b965da1f",
+      "verifiedCommit": "258738fd0edde20f1139b00a38d944ee1a8f485b",
+      "submittedBase": "183a72be932792a53fba398865c3532692901f1d",
+      "submissionId": "574ad045-2845-4589-8552-155a15bc2aa7",
+      "submittedAt": "2026-12-25T05:46:46.893Z",
+      "risk": null,
       "dispatch": {
-        "id": "76ceddd1-1ffb-4907-a180-9294b248d651",
-        "runner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
-        "role": "worker",
+        "id": "3cd0a096-ca70-4104-afdd-aa0c81e4bc91",
+        "runner": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "codex",
-        "model": "gpt-6.2-sol",
+        "provider": "claude",
+        "model": "opus",
         "status": "finished",
-        "startedAt": "2026-12-25T05:41:41.238Z",
-        "finishedAt": "2026-12-25T05:45:14.682Z",
-        "error": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
-        "summary": "T012에 Codex로 생성한 강아지 아이콘 4종과 웹 매니페스트를 추가하고, 파비콘·홈 화면 아이콘·크림색 테마를 연결했습니다. PNG 4종은 모두 150 kB 미만입니다. 작업 검증에서 웹 린트, 저장소 단위 테스트 35건, 서버 구문 검사가 통과했습니다. 빌드와 배포 파일 확인, 전체 테스트 및 통합 검증은 공동 최종 관문에 인계했습니다."
-      }
+        "startedAt": "2026-12-25T05:46:47.085Z",
+        "finishedAt": "2026-12-25T05:47:18.777Z",
+        "error": null,
+        "summary": "T012 at 258738f meets its four acceptance criteria. The browser tab and saved home-screen shortcuts now get a dog icon, and the browser bar colour matches the cream page background.\n- Icons: I decoded the four PNGs. They are 32, 180, 192 and 512 px, opaque, 1,897 to 95,006 B (limit 150 kB), and match the listing in the result. The artwork is the described puppy with an orange bandana, and it still reads at 32 px. It is raster art, and the result records the Codex generation prompt.\n- Links: `web/index.html` links the favicon, apple-touch-icon and manifest. Its `theme-color` is `#fbf5ec`, equal to DESIGN-2 `bg`. The manifest names the app and the 192 and 512 px icons, with `display` set to `browser`.\n- Scope: the only other change is the task file. There is no service worker, standalone mode, `apple-mobile-web-app-capable`, SVG or new dependency.\n- Test evidence: the host's recorded run on this commit passed lint, build, all 161 tests and the server syntax check. The worker's `web/dist` contains all five new files. I did not rerun the suites; the final gate stays with the coordinator.\nOne optional P3 note on the icon margin does not block approval."
+      },
+      "review": {
+        "id": "c91b148a-79b9-4c37-a5e0-99800ea8ca80",
+        "owner": "59184d26-c88f-4b9c-a26c-0d6a287d7711/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T012 at 258738f meets its four acceptance criteria. The browser tab and saved home-screen shortcuts now get a dog icon, and the browser bar colour matches the cream page background.\n- Icons: I decoded the four PNGs. They are 32, 180, 192 and 512 px, opaque, 1,897 to 95,006 B (limit 150 kB), and match the listing in the result. The artwork is the described puppy with an orange bandana, and it still reads at 32 px. It is raster art, and the result records the Codex generation prompt.\n- Links: `web/index.html` links the favicon, apple-touch-icon and manifest. Its `theme-color` is `#fbf5ec`, equal to DESIGN-2 `bg`. The manifest names the app and the 192 and 512 px icons, with `display` set to `browser`.\n- Scope: the only other change is the task file. There is no service worker, standalone mode, `apple-mobile-web-app-capable`, SVG or new dependency.\n- Test evidence: the host's recorded run on this commit passed lint, build, all 161 tests and the server syntax check. The worker's `web/dist` contains all five new files. I did not rerun the suites; the final gate stays with the coordinator.\nOne optional P3 note on the icon margin does not block approval.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T012 web/public/icon-512.png",
+            "message": "Optional: the round-mask margin is thin. The prompt asked for the subject to fit a centred circle of 80% of the canvas, but the ears and bandana reach about 239 px of the 256 px radius (about 94%). A plain inscribed-circle mask does not clip it, so the acceptance holds. If the icon is regenerated, or a `maskable` manifest entry is added later, scale the subject down to about 80% first."
+          }
+        ],
+        "commit": "258738fd0edde20f1139b00a38d944ee1a8f485b",
+        "baseCommit": "183a72be932792a53fba398865c3532692901f1d",
+        "submissionId": "574ad045-2845-4589-8552-155a15bc2aa7",
+        "createdAt": "2026-12-25T05:46:46.985Z",
+        "finishedAt": "2026-12-25T05:47:18.773Z"
+      },
+      "steps": [
+        {
+          "taskId": "T012",
+          "commit": "258738fd0edde20f1139b00a38d944ee1a8f485b",
+          "at": "2026-12-25T05:46:46.888Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T05:46:43.403Z",
+              "finishedAt": "2026-12-25T05:46:46.825Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T05:46:43.403Z",
+          "finishedAt": "2026-12-25T05:46:46.825Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -355,6 +420,356 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 79,
+      "at": "2026-12-25T05:46:00.984Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 80,
+      "at": "2026-12-25T05:46:01.457Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:46:01.454Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 81,
+      "at": "2026-12-25T05:46:01.464Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "59184d26-c88f-4b9c-a26c-0d6a287d7711/worker-1",
+        "contributors": [
+          "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1",
+          "59184d26-c88f-4b9c-a26c-0d6a287d7711/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 82,
+      "at": "2026-12-25T05:46:01.726Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8b4e4866-3c20-49e9-86b4-1359df0ba28f",
+          "runner": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:46:01.726Z"
+        }
+      }
+    },
+    {
+      "sequence": 83,
+      "at": "2026-12-25T05:46:01.736Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8b4e4866-3c20-49e9-86b4-1359df0ba28f",
+          "runner": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T05:46:01.726Z"
+        }
+      }
+    },
+    {
+      "sequence": 84,
+      "at": "2026-12-25T05:46:43.238Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 85,
+      "at": "2026-12-25T05:46:43.342Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 86,
+      "at": "2026-12-25T05:46:43.354Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 87,
+      "at": "2026-12-25T05:46:46.893Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "258738fd0edde20f1139b00a38d944ee1a8f485b",
+        "submittedBase": "183a72be932792a53fba398865c3532692901f1d",
+        "submissionId": "574ad045-2845-4589-8552-155a15bc2aa7",
+        "submittedAt": "2026-12-25T05:46:46.893Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T012",
+            "commit": "258738fd0edde20f1139b00a38d944ee1a8f485b",
+            "at": "2026-12-25T05:46:46.888Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T05:46:43.403Z",
+                "finishedAt": "2026-12-25T05:46:46.825Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T05:46:43.403Z",
+            "finishedAt": "2026-12-25T05:46:46.825Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 88,
+      "at": "2026-12-25T05:46:46.896Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "8b4e4866-3c20-49e9-86b4-1359df0ba28f",
+          "runner": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:46:01.726Z",
+          "finishedAt": "2026-12-25T05:46:46.896Z",
+          "error": null,
+          "summary": "T012의 변경분을 검토해 아이콘·테마·매니페스트 설정과 웹 변경 범위를 확인했습니다. 완료 기준 2·3번은 문구를 유지하고 [v]로 표시했습니다. 기존 작업 검증 결과를 재사용했으며, 빌드·배포 파일 확인·전체 테스트는 공동 최종 관문에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 89,
+      "at": "2026-12-25T05:46:46.985Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c91b148a-79b9-4c37-a5e0-99800ea8ca80",
+          "owner": "59184d26-c88f-4b9c-a26c-0d6a287d7711/reviewer-1",
+          "status": "reviewing",
+          "commit": "258738fd0edde20f1139b00a38d944ee1a8f485b",
+          "baseCommit": "183a72be932792a53fba398865c3532692901f1d",
+          "submissionId": "574ad045-2845-4589-8552-155a15bc2aa7",
+          "createdAt": "2026-12-25T05:46:46.985Z"
+        }
+      }
+    },
+    {
+      "sequence": 90,
+      "at": "2026-12-25T05:46:47.085Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "3cd0a096-ca70-4104-afdd-aa0c81e4bc91",
+          "runner": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:46:47.085Z"
+        }
+      }
+    },
+    {
+      "sequence": 91,
+      "at": "2026-12-25T05:46:47.093Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "3cd0a096-ca70-4104-afdd-aa0c81e4bc91",
+          "runner": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T05:46:47.085Z"
+        }
+      }
+    },
+    {
+      "sequence": 92,
+      "at": "2026-12-25T05:47:18.773Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c91b148a-79b9-4c37-a5e0-99800ea8ca80",
+          "owner": "59184d26-c88f-4b9c-a26c-0d6a287d7711/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T012 at 258738f meets its four acceptance criteria. The browser tab and saved home-screen shortcuts now get a dog icon, and the browser bar colour matches the cream page background.\n- Icons: I decoded the four PNGs. They are 32, 180, 192 and 512 px, opaque, 1,897 to 95,006 B (limit 150 kB), and match the listing in the result. The artwork is the described puppy with an orange bandana, and it still reads at 32 px. It is raster art, and the result records the Codex generation prompt.\n- Links: `web/index.html` links the favicon, apple-touch-icon and manifest. Its `theme-color` is `#fbf5ec`, equal to DESIGN-2 `bg`. The manifest names the app and the 192 and 512 px icons, with `display` set to `browser`.\n- Scope: the only other change is the task file. There is no service worker, standalone mode, `apple-mobile-web-app-capable`, SVG or new dependency.\n- Test evidence: the host's recorded run on this commit passed lint, build, all 161 tests and the server syntax check. The worker's `web/dist` contains all five new files. I did not rerun the suites; the final gate stays with the coordinator.\nOne optional P3 note on the icon margin does not block approval.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T012 web/public/icon-512.png",
+              "message": "Optional: the round-mask margin is thin. The prompt asked for the subject to fit a centred circle of 80% of the canvas, but the ears and bandana reach about 239 px of the 256 px radius (about 94%). A plain inscribed-circle mask does not clip it, so the acceptance holds. If the icon is regenerated, or a `maskable` manifest entry is added later, scale the subject down to about 80% first."
+            }
+          ],
+          "commit": "258738fd0edde20f1139b00a38d944ee1a8f485b",
+          "baseCommit": "183a72be932792a53fba398865c3532692901f1d",
+          "submissionId": "574ad045-2845-4589-8552-155a15bc2aa7",
+          "createdAt": "2026-12-25T05:46:46.985Z",
+          "finishedAt": "2026-12-25T05:47:18.773Z"
+        }
+      }
+    },
+    {
+      "sequence": 93,
+      "at": "2026-12-25T05:47:18.777Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "3cd0a096-ca70-4104-afdd-aa0c81e4bc91",
+          "runner": "59184d26-c88f-4b9c-a26c-0d6a287d7711",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:46:47.085Z",
+          "finishedAt": "2026-12-25T05:47:18.777Z",
+          "error": null,
+          "summary": "T012 at 258738f meets its four acceptance criteria. The browser tab and saved home-screen shortcuts now get a dog icon, and the browser bar colour matches the cream page background.\n- Icons: I decoded the four PNGs. They are 32, 180, 192 and 512 px, opaque, 1,897 to 95,006 B (limit 150 kB), and match the listing in the result. The artwork is the described puppy with an orange bandana, and it still reads at 32 px. It is raster art, and the result records the Codex generation prompt.\n- Links: `web/index.html` links the favicon, apple-touch-icon and manifest. Its `theme-color` is `#fbf5ec`, equal to DESIGN-2 `bg`. The manifest names the app and the 192 and 512 px icons, with `display` set to `browser`.\n- Scope: the only other change is the task file. There is no service worker, standalone mode, `apple-mobile-web-app-capable`, SVG or new dependency.\n- Test evidence: the host's recorded run on this commit passed lint, build, all 161 tests and the server syntax check. The worker's `web/dist` contains all five new files. I did not rerun the suites; the final gate stays with the coordinator.\nOne optional P3 note on the icon margin does not block approval."
+        }
+      }
+    },
+    {
+      "sequence": 94,
+      "at": "2026-12-25T05:47:18.802Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

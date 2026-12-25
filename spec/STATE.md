@@ -35,14 +35,14 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
-| T012 | App identity: generated icon, favicon and theme colour | ARCH DESIGN | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
-| yammy-muxtlg4p-2 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2026-12-25T05:45:14.925Z | [history](work/yammy-muxtlg4p-2.json) |
+| yammy-muxtlg4p-2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T05:47:18.968Z | [history](work/yammy-muxtlg4p-2.json) |
 
 ## next
+- inspect work board for remaining tasks
 - gusta-implement-task T009
 - Decide WALK-11 (deleting a walk record) with the owner.
 - T009 waits for the Codex CLI on this machine.
