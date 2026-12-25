@@ -20,6 +20,7 @@ gusta-kind: sessions
 - 261225 suggest DESIGN-8: Yammy muxtlg4p: 지도 확대·축소 애니메이션(250ms)은 '동작 줄이기' 설정에서도 그대로입니다. 설정을 따르게 할지 정해 주세요. 불러오기 실패·기록 없음 화면 5곳에 그림을 넣는 안도 제안으로 남겼습니다
 
 ## log
+- 261225 sketch dog-character start
 - 261224 T008 done
 - 261224 T005 done
 - 261224 T007 done
