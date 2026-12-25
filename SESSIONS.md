@@ -38,6 +38,7 @@ gusta-kind: sessions
 - 261225 parked AUTH-6: 실제 로그인(계정·비밀번호·소셜 로그인)과 개인정보 정책은 정하지 않았습니다. 첫 외부 사용자 전에 사용자의 결정이 필요합니다. 지금 요청한 태스크는 이 결정 없이 진행됩니다
 
 ## log
+- 261225 gusta-create-task T030 T031 T032 T033 T034 from VISION@2 ARCH@4 DESIGN@3 WALK@2 DOG@2 MOTIVE@2 AUTH@1
 - 261225 gusta-update-ssot VISION ARCH DESIGN DOG WALK MOTIVE + gusta-create-ssot AUTH start
 - 261225 T022 done
 - 261225 T021 done
@@ -57,4 +58,3 @@ gusta-kind: sessions
 - 261224 T002 done
 - 261224 T001 done
 - 261224 sketch walk-design-concept converted; ssot DESIGN WALK DOG MOTIVE r1, ARCH r3; tasks T001-T009
-- 261224 gusta-create-ssot DESIGN WALK DOG MOTIVE start
