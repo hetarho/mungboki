@@ -15,6 +15,8 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - [x] Welsh corgi and golden retriever drawings (round 4 ids 05, 08) ← owner dropped them
 - [o] Logos kept: L1 (dog head whose line writes 멍보기, small mungboki below) and L3 (stacked dog head over 멍보기, for the app icon), on branch ab/dog-character-4/f ← owner adopted both
 - [x] Logos L2 (cursive Latin wordmark) and L4 (dog inside the letter) ← owner kept L1 and L3
+- [x] Logos M1-M4 (dog joined to block-print 멍보기 by an added underline, branch ab/dog-character-4/f) ← owner: joining dog and Korean letters made the quality drop
+- [?] Logos with the join kept and the letters as thin pen handwriting in the dog's line weight: N1 (leash writes 멍보기) and N2 (walking dog, tail writes 멍보기) read correctly; N3 (stacked) and N4 (signature) read 엉보기 and are reference only. The Codex session rejected its own takes, so they exist only in the sketch page, not on a branch. Owner asked for Gemini first; it is not installed or signed in on this server
 - [?] Primary color: ten candidates compared on a login-page mock with the L3 logo — orange #e9773a (current), terracotta #c2543a, honey yellow #e2a41f, grass green #5c9a4a, forest green #2f6b4f, sky blue #3a8fd0, sunset coral #ea6a5a, ballpoint blue #2f4fb5, leash red #d2423a, pen brown #3b2a20
 - [x] Painterly gouache and crayon picture-book illustrations (Yammy muxtlg4p candidates 1, 4, 5, 6, 7) ← owner: they look AI-made
 - [x] Flat sticker, pixel art and geometric logo mascots (round 1 a, d, e) ← owner kept only the hand-drawn-looking styles
