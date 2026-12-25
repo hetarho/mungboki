@@ -48,6 +48,7 @@ gusta-kind: sessions
 | T034 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 4f36717c86fe | 2026-12-25T19:18Z |
 
 ## log
+- 261225 gusta-update-ssot WALK start
 - 261225 owner: one more fix round for the T033 review finding (finishAgain.ts:13), land once approved
 - 261225 T034 done
 - 261225 T036 done
@@ -67,4 +68,3 @@ gusta-kind: sessions
 - 261225 gusta-update-ssot DESIGN start
 - 261225 sketch dog-character start
 - 261224 T008 done
-- 261224 T005 done
