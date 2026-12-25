@@ -34,9 +34,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T022 | Pictures, logo and the name 멍보기 on the screens | DESIGN | T009 T021 | todo |
 
 ## next
-- gusta-implement-task T022
 - Decide WALK-11 (deleting a walk record) with the owner.
 - ideation dog-character stays ready: app icon, breed-specific pictures (DOG) and Yammy candidates 2 and 3 are undecided.
