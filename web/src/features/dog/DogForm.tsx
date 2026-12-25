@@ -1,6 +1,8 @@
 import type { Dog } from '../../domain/dog.ts'
 import { DOG_CONFIG } from '../../domain/dogConfig.ts'
 import { withName } from '../../domain/motivation/greetings.ts'
+import { dogSizeOfBreed } from '../../domain/pawSteps/dogSizeOfBreed.ts'
+import type { DogSize } from '../../domain/pawSteps/pawStepConfig.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import styles from './Dog.module.css'
@@ -12,6 +14,12 @@ type DogFormProps = DogFormDeps & {
   /** The profile being edited, or `null` on first setup. */
   saved: Dog | null
   submitLabel: string
+}
+
+const SIZE_LABELS: Record<DogSize, string> = {
+  small: '소형견',
+  medium: '중형견',
+  large: '대형견',
 }
 
 function messageFor(outcome: DogFormOutcome, currentYear: number): string {
@@ -71,6 +79,11 @@ export function DogForm({ saved, submitLabel, ...deps }: DogFormProps) {
               onChange={(event) => form.change({ breed: event.target.value })}
             />
           </label>
+          {saved && (
+            <p className={styles.hint}>
+              멍보는 {SIZE_LABELS[dogSizeOfBreed(form.savedBreed)]} 걸음으로 어림해서 세요.
+            </p>
+          )}
           <label className={styles.field}>
             태어난 해 (선택)
             <input

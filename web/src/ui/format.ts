@@ -22,6 +22,13 @@ export function formatPace(minutesPerKm: number | undefined): string {
   return `${Math.floor(totalSeconds / 60)}'${twoDigits(totalSeconds % 60)}"`
 }
 
+const COUNT_FORMAT = new Intl.NumberFormat('ko-KR')
+
+/** Paw steps with thousands separators, always marked as an estimate (MOTIVE-10). */
+export function formatPawSteps(steps: number): string {
+  return `약 ${COUNT_FORMAT.format(steps)}`
+}
+
 const DATE_FORMAT = new Intl.DateTimeFormat('ko-KR', {
   year: 'numeric',
   month: 'long',

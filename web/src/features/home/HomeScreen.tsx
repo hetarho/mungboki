@@ -7,6 +7,8 @@ import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { formatKm } from '../../ui/format.ts'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
+import { PawStepCelebration } from '../../ui/PawStepCelebration.tsx'
+import { PawSteps } from '../../ui/PawSteps.tsx'
 import { Screen } from '../../ui/Screen.tsx'
 import { DogCard } from './DogCard.tsx'
 import styles from './Home.module.css'
@@ -58,9 +60,14 @@ export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: H
             <p className={styles.line}>
               {formatKm(MOTIVE_CONFIG.minCountedMeters)} km만 걸어도 첫 도장을 받아요.
             </p>
+            <p className={styles.line}>
+              산책하면 {home.dogName}의 발걸음을 멍보로 세어 줄게요.
+            </p>
           </>
         ) : (
           <>
+            <PawSteps label="오늘 멍보" steps={home.todayPawSteps} />
+            <PawStepCelebration dogName={home.dogName} steps={home.todayPawSteps} />
             <GoalProgress
               label="오늘 목표"
               distanceMeters={today.distanceMeters}

@@ -177,6 +177,18 @@ describe('live numbers (WALK-3)', () => {
     expect(progress()).toBe('35')
     expect(keepScreenAwake).toHaveBeenCalledTimes(2)
   })
+
+  it.each([
+    { breed: undefined, steps: '약 1,010' },
+    { breed: '골든 리트리버', steps: '약 421' },
+  ])('counts paw steps for breed $breed as the walk grows (MOTIVE-10)', async ({ breed, steps }) => {
+    const { walkTo } = await startWalk(memoryRepositories({ dog: { ...dog, breed } }))
+    expect(stat('이번 산책 멍보')).toBe('약 0')
+    await walkTo(51)
+    // Just past the last step, so that rounding in the measured distance cannot lose it.
+    await walkTo(101.05)
+    expect(stat('이번 산책 멍보')).toBe(steps)
+  })
 })
 
 describe('GPS signal (WALK-5)', () => {

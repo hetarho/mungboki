@@ -1,9 +1,12 @@
+import type { DogSize } from '../../domain/pawSteps/pawStepConfig.ts'
+import { pawSteps } from '../../domain/pawSteps/pawSteps.ts'
 import { paceMinutesPerKm } from '../../domain/walk/pace.ts'
 import { signalState, type SignalState } from '../../domain/walk/signalState.ts'
 import type { LiveWalkSession } from '../../domain/walk/walkSession.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { formatDuration, formatKm, formatPace } from '../../ui/format.ts'
+import { PawSteps } from '../../ui/PawSteps.tsx'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Stats } from '../../ui/Stats.tsx'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
@@ -19,6 +22,8 @@ type LiveWalkViewProps = {
   session: LiveWalkSession
   /** The time the signal state is judged at. */
   clock: number
+  /** The size the paw steps are counted with. */
+  dogSize: DogSize
   /** Distance walked today, this walk included, against the goal. `null` while unknown. */
   today: { distanceMeters: number; goalMeters: number } | null
   onPause: () => void
@@ -29,6 +34,7 @@ type LiveWalkViewProps = {
 export function LiveWalkView({
   session,
   clock,
+  dogSize,
   today,
   onPause,
   onResume,
@@ -52,6 +58,7 @@ export function LiveWalkView({
       </p>
       <RouteMap route={session.route} position={session.lastReading} />
       <Card>
+        <PawSteps label="이번 산책 멍보" steps={pawSteps(session.distanceMeters, dogSize)} />
         <Stats items={stats} />
       </Card>
       {today && (

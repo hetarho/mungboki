@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { Dog } from '../../domain/dog.ts'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import { pointAt } from '../../domain/walk/trackPointFixture.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
@@ -30,8 +31,8 @@ function walk(distanceMeters: number, date = 24, hour = 10): Walk {
   }
 }
 
-async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
-  const { repositories } = memoryRepositories({ dog: { name: '콩', dailyGoalKm: 3 }, walks })
+async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null, breed?: Dog['breed']) {
+  const { repositories } = memoryRepositories({ dog: { name: '콩', breed, dailyGoalKm: 3 }, walks })
   const onDone = vi.fn()
   await act(async () => {
     render(
@@ -102,6 +103,23 @@ describe('walk result (WALK-8)', () => {
     expect(shows('콩이랑 이날 목표를 다 걸었어요. 정말 멋져요!')).toBe(true)
     expect(shows('이날 도장을 받았어요!')).toBe(true)
     expect(shows(/오늘/)).toBe(false)
+  })
+
+  it("shows the walk's paw steps and celebrates 만보 of the whole day (MOTIVE-10)", async () => {
+    await open([walk(600, 24, 8), walk(400)])
+    expect(stat('이번 산책 멍보')).toBe('약 4,000')
+    expect(screen.getAllByText(/만보/).map((line) => line.textContent)).toEqual([
+      '콩이랑 오늘 만보를 채웠어요. 대단한 발걸음이에요!',
+    ])
+  })
+
+  it.each([
+    { why: 'the day is just short of it', walks: [walk(600, 24, 8), walk(399)], breed: undefined },
+    { why: 'a larger dog takes fewer steps', walks: [walk(1_000)], breed: '비글' },
+    { why: 'the walk belongs to an earlier day', walks: [walk(1_200, 23)], breed: undefined },
+  ])('says nothing about 만보 when $why', async ({ walks, breed }) => {
+    await open(walks, walks.at(-1)?.id, breed)
+    expect(shows(/만보/)).toBe(false)
   })
 
   it('says so when the walk is not there', async () => {
