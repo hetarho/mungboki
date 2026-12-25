@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "dog-character-3",
+  "base": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+  "createdAt": "2026-12-25T08:46:49.796Z",
+  "mode": "speed",
+  "shared": "# Dog character candidates, round 3 — shared brief\n\nGoal: the owner is choosing ONE cute mascot dog for a dog-walk app. After two rounds they like only one style, because it looks drawn by hand: the quick pen doodle. The two drawings they liked are in this workspace as style references:\n- `.tmp/ref/liked-1-avatar.png`, `.tmp/ref/liked-1-hero.png` — a puppy doodled with a wobbly dark-brown pen line, one ear filled orange, an orange collar, tongue out.\n- `.tmp/ref/liked-2-avatar.png`, `.tmp/ref/liked-2-hero.png` — a bean-shaped dog made of a handful of pen strokes, dot eyes, one orange patch.\nLook at them first and pass them to the image tool as STYLE references (line quality, simplicity, color use). Do not copy those two dogs: make new ones in the same hand.\n\nThe style, precisely: a real person's quick pen drawing in a diary. Dark-brown line (ink #3b2a20) that wobbles a little, varies slightly, with small gaps and overshoots; never a clean vector line. Very few strokes. Dot eyes. Color only as one or two flat orange #e9773a patches that do not quite fill the lines. No shading, no texture fills, no blush gradients, no outlines of constant perfect weight, no sticker borders. Everything the owner rejected looked computer-made: clean vector mascots, geometric shapes, thick sticker outlines, pixel art, painterly illustration.\n\nYou make exactly TWO characters, described in your own approach, each with its own id. They must be clearly different dogs.\n\nDeliver for each character id `<id>`, in a new folder `character-candidates/<id>/` at the repository root:\n- `avatar.webp` — 384x384, face or bust, centred, the drawing filling about two thirds of the frame.\n- `hero.webp` — 1200x600, the whole dog in a happy \"let's go for a walk\" pose, centred, the dog about two thirds of the frame height (not tiny), with at most a wobbly ground line.\n\nRules:\n- Generate every image with Codex's built-in image generation tool. For each character generate the avatar first and pass it as the reference for its hero so it is the same dog. If the tool is unavailable, stop and say so: never substitute SVG, canvas or script-drawn art, stock downloads or solid-color files.\n- The background of every image must be exactly flat cream #fbf5ec so it disappears on the app's page.\n- No text, letters, logos or watermark.\n- Convert and resize with the Node module `sharp` at `/tmp/t009-artwork.0Vaw6y/node_modules/sharp`, loaded from a script kept in a new folder under /tmp, not in the repository. If that path does not load, install `sharp` into a fresh folder under /tmp. Crop around the character to the target aspect ratio; do not stretch. Each file under 131072 bytes.\n- Add only those four files. Change nothing else: no code, no `spec/`, no existing assets, and do not commit `.tmp/`.\n- Report pixel size and bytes of each file and the prompts you used.\n",
+  "prep": {
+    "copy": [
+      ".tmp/ref/liked-1-avatar.png",
+      ".tmp/ref/liked-1-hero.png",
+      ".tmp/ref/liked-2-avatar.png",
+      ".tmp/ref/liked-2-hero.png"
+    ],
+    "basePort": 4101
+  },
+  "variants": {
+    "a": {
+      "branch": "ab/dog-character-3/a",
+      "runs": []
+    },
+    "b": {
+      "branch": "ab/dog-character-3/b",
+      "runs": []
+    },
+    "c": {
+      "branch": "ab/dog-character-3/c",
+      "runs": []
+    },
+    "d": {
+      "branch": "ab/dog-character-3/d",
+      "runs": []
+    },
+    "e": {
+      "branch": "ab/dog-character-3/e",
+      "runs": []
+    }
+  }
+}
