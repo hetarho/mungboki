@@ -14,6 +14,7 @@ import { Screen } from '../../ui/Screen.tsx'
 import { Stats } from '../../ui/Stats.tsx'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
 import { TodayWish } from '../../ui/TodayWish.tsx'
+import { useLocalDay } from '../useLocalDay.ts'
 import { useWalkResult } from './useWalkResult.ts'
 import styles from './WalkResultScreen.module.css'
 
@@ -37,6 +38,7 @@ export function WalkResultScreen({
   onDone,
 }: WalkResultScreenProps) {
   const result = useWalkResult(walkId, walks, dog)
+  const today = useLocalDay(now, timezoneOffsetAt)
   const done = (
     <div className={styles.actions}>
       <Button onClick={onDone}>홈으로</Button>
@@ -59,8 +61,7 @@ export function WalkResultScreen({
   const { walk, dogName } = result
   const day = dayProgress(result.walks, walk.goalMetersAtFinish, walk.startedAt, timezoneOffsetAt)
   // A walk finished from a saved session can belong to an earlier day (MOTIVE-7).
-  const isToday =
-    localDayOf(walk.startedAt, timezoneOffsetAt) === localDayOf(now(), timezoneOffsetAt)
+  const isToday = localDayOf(walk.startedAt, timezoneOffsetAt) === today
   const wish = wishOfDay(result.walks, walk.startedAt, timezoneOffsetAt)
   const wishGranted =
     isToday && isWishGranted(wish, result.walks, walk.startedAt, timezoneOffsetAt)

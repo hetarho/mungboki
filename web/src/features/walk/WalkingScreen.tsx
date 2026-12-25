@@ -67,7 +67,7 @@ export function WalkingScreen({
           wish={
             day && {
               dogName: day.dogName,
-              text: WISHES[wishOfDay(day.walks, session.startedAt, timezoneOffsetAt)].ask,
+              text: WISHES[wishOfDay(day.walks, walk.clock, timezoneOffsetAt)].ask,
             }
           }
           onPause={walk.pause}

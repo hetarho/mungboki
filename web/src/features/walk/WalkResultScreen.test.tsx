@@ -30,7 +30,11 @@ function walk(distanceMeters: number, date = 24, hour = 10): Walk {
   }
 }
 
-async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
+async function open(
+  walks: Walk[],
+  walkId = walks.at(-1)?.id ?? null,
+  now = () => koreaTime(24, 11),
+) {
   const { repositories } = memoryRepositories({ dog: { name: '콩', dailyGoalKm: 3 }, walks })
   const onDone = vi.fn()
   await act(async () => {
@@ -39,7 +43,7 @@ async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
         walkId={walkId}
         walks={repositories.walks}
         dog={repositories.dog}
-        now={() => koreaTime(24, 11)}
+        now={now}
         timezoneOffsetAt={koreaOffset}
         onDone={onDone}
       />,
@@ -118,6 +122,22 @@ describe('walk result (WALK-8)', () => {
     await open(walks)
     expect(shows('산책 결과')).toBe(true)
     expect(shows(/소원|어제/)).toBe(false)
+  })
+
+  it('drops the wish line when it stays open past midnight', async () => {
+    vi.useFakeTimers()
+    try {
+      let at = koreaTime(23, 23, 59)
+      await open([walk(600, 23)], undefined, () => at)
+      expect(shows('0.5 km를 같이 걸었어요. 오늘 소원을 이뤘어요!')).toBe(true)
+
+      at = koreaTime(24, 0)
+      await act(() => vi.advanceTimersByTimeAsync(1_000))
+      expect(shows(/소원|오늘/)).toBe(false)
+      expect(shows('이날 도장을 받았어요!')).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('says so when the walk is not there', async () => {

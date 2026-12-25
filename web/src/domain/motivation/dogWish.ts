@@ -38,10 +38,14 @@ export function wishOfDay(
   return wish
 }
 
-/** An unhurried walk may well be too short to have a pace at all. */
+/**
+ * Any counted distance is real movement (WALK-2), so a walk too short for a shown pace is a slow
+ * one. Without any distance nothing tells that there was a walk.
+ */
 function isUnhurried({ durationMs, distanceMeters }: WishWalk): boolean {
   const pace = paceMinutesPerKm(durationMs, distanceMeters) ?? Infinity
   return (
+    distanceMeters > 0 &&
     durationMs >= MOTIVE_CONFIG.wishUnhurriedMinutes * MS_PER_MINUTE &&
     pace > MOTIVE_CONFIG.wishUnhurriedPaceMinutesPerKm
   )

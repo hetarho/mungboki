@@ -101,8 +101,9 @@ describe('granting a wish (MOTIVE-12)', () => {
     expect(granted(wish, short)).toBe(false)
   })
 
-  it('takes a slow walk that hardly moved for an unhurried one', () => {
-    expect(granted('unhurried', [walked(30, 10)])).toBe(true)
+  it('needs some distance for an unhurried walk, however little', () => {
+    expect(granted('unhurried', [walked(3, 10)])).toBe(true)
+    expect(granted('unhurried', [walked(0, 10)])).toBe(false)
   })
 })
 

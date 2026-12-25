@@ -6,6 +6,8 @@ export const MOTIVE_CONFIG = {
   afternoonFromHour: 12,
   eveningFromHour: 18,
   nightFromHour: 22,
+  /** How often an open screen looks whether a new local day has begun. */
+  dayCheckEveryMs: 1_000,
   /** What grants the dog's wishes (MOTIVE-12). */
   wishTogetherMinutes: 15,
   /** Never more than the smallest daily goal, `DOG_CONFIG.goalMinKm`. */

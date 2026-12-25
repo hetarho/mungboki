@@ -22,7 +22,7 @@ type LiveWalkViewProps = {
   clock: number
   /** Distance walked today, this walk included, against the goal. `null` while unknown. */
   today: { distanceMeters: number; goalMeters: number } | null
-  /** What the dog wished for on the day of this walk. `null` while unknown. */
+  /** The dog's wish of today, also when the walk began on an earlier day. `null` while unknown. */
   wish: { dogName: string; text: string } | null
   onPause: () => void
   onResume: () => void

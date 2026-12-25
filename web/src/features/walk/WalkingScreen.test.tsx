@@ -192,6 +192,29 @@ describe("today's wish while walking (MOTIVE-12)", () => {
     await tap('일시정지')
     expect(shows('어제보다 딱 한 걸음만 더 걷고 싶어요.')).toBe(true)
   })
+
+  it("becomes the new day's wish when the walk goes on past midnight", async () => {
+    vi.setSystemTime(new Date(2026, 11, 22, 23, 59, 50))
+    await startWalk()
+    expect(shows('오늘은 15분만 같이 걷고 싶어요.')).toBe(true)
+    await pass(10_000)
+    expect(shows('오늘은 0.5 km만 같이 걸어요.')).toBe(true)
+    expect(shows(/15분/)).toBe(false)
+  })
+
+  it('is the wish of today for a walk resumed from the day before', async () => {
+    vi.setSystemTime(new Date(2026, 11, 22, 23, 0))
+    const first = await startWalk()
+    await first.walkTo(600)
+    first.unmount()
+
+    vi.setSystemTime(new Date(2026, 11, 23, 8, 0))
+    const again = await open(first.memory)
+    await tap('이어서 걷기')
+    await again.reading(600)
+    expect(shows('오늘은 0.5 km만 같이 걸어요.')).toBe(true)
+    expect(shows(/15분/)).toBe(false)
+  })
 })
 
 describe('GPS signal (WALK-5)', () => {

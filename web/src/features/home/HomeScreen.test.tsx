@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Dog, DogRepository } from '../../domain/dog.ts'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
@@ -23,10 +23,11 @@ function walk(date: number, distanceMeters: number, hour = 12): Walk {
 
 const mungchi: Dog = { name: '뭉치', dailyGoalKm: 2 }
 
-/** Opens Home on Thursday the 24th at 15:00. */
+/** Opens Home, on Thursday the 24th at 15:00 unless told otherwise. */
 async function open(
   list: Awaited<ReturnType<WalkRepository['list']>> | Walk[],
   dog: Dog = mungchi,
+  now = () => koreaTime(24, 15),
 ) {
   const result = Array.isArray(list)
     ? { ok: true as const, value: { walks: list, unreadable: [] } }
@@ -45,7 +46,7 @@ async function open(
       <HomeScreen
         walks={walks}
         dog={dogs}
-        now={() => koreaTime(24, 15)}
+        now={now}
         timezoneOffsetAt={koreaOffset}
         onStartWalk={() => {}}
       />,
@@ -107,6 +108,23 @@ describe('home', () => {
     await open([walk(24, 401), walk(23, 400)])
     expect(screen.getByText(granted)).toBeDefined()
     expect(screen.queryByText(ask)).toBeNull()
+  })
+
+  it("turns to the new day's wish when it stays open past midnight (MOTIVE-7, 12)", async () => {
+    vi.useFakeTimers()
+    try {
+      let at = koreaTime(22, 23, 59)
+      await open([walk(22, 600)], mungchi, () => at)
+      expect(screen.getByText('오늘은 15분만 같이 걷고 싶어요.')).toBeDefined()
+
+      at = koreaTime(23, 0)
+      await act(() => vi.advanceTimersByTimeAsync(1_000))
+      expect(screen.getByText('오늘은 0.5 km만 같이 걸어요.')).toBeDefined()
+      expect(screen.queryByText(/15분/)).toBeNull()
+      expect(stamps().filter((day) => day.today)).toMatchObject([{ day: '수', earned: false }])
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('celebrates a met goal (MOTIVE-3)', async () => {

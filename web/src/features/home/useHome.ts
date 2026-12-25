@@ -9,6 +9,7 @@ import { weekStamps } from '../../domain/motivation/stamps.ts'
 import { walkStreak } from '../../domain/motivation/streak.ts'
 import { WISHES } from '../../domain/motivation/wishes.ts'
 import type { WalkList, WalkRepository } from '../../domain/walk/walk.ts'
+import { useLocalDay } from '../useLocalDay.ts'
 
 function summarize(
   { walks, unreadable }: WalkList,
@@ -37,7 +38,7 @@ type Home = { dogName: string; photoDataUrl: string | undefined } & (
   | ({ status: 'loaded' } & ReturnType<typeof summarize>)
 )
 
-/** Reads the dog and the saved walks, and sums them up as of now. `null` until both are read. */
+/** Reads the dog and the saved walks, and sums them up as of now, again on each new day. `null` until both are read. */
 export function useHome(
   walks: WalkRepository,
   dogs: DogRepository,
@@ -45,6 +46,7 @@ export function useHome(
   offsetAt: TimezoneOffsetAt,
 ): Home | null {
   const [home, setHome] = useState<Home | null>(null)
+  const today = useLocalDay(now, offsetAt)
 
   useEffect(() => {
     let cancelled = false
@@ -65,7 +67,7 @@ export function useHome(
     return () => {
       cancelled = true
     }
-  }, [walks, dogs, now, offsetAt])
+  }, [walks, dogs, now, offsetAt, today])
 
   return home
 }
