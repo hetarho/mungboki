@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2]
 ---
 # DESIGN Visual concept and screens
-> r1 | Look, tone and screen map of the app.
+> r2 | Look, tone and screen map of the app.
 
 ## decisions
 - DESIGN-1 [o] Concept "warm companion": the dog is the main character and the app speaks to the owner in the dog's name. ← it expresses the product concept; a map-first tool look and a dark sport-tracker look were dropped
@@ -20,6 +20,7 @@ gusta-first: [1, 2]
   | leaf | #7fa66a | earned stamp, healthy status |
 - DESIGN-3 [o] Shape: rounded cards (radius 18-26px) and pill buttons. The primary action is one full-width button per screen.
 - DESIGN-4 [o] Tone of voice: friendly informal-polite Korean, addressing the owner about the dog by name. Never scolds for a missed walk.
+  - The weekly letter is written by the dog itself, in the first person and the same informal-polite Korean. →=MOTIVE-13
 - DESIGN-5 [o] Layout: mobile portrait only, one column, content width capped for phones. No desktop layout.
 - DESIGN-6 [o] Screens and navigation
   - Bottom tabs: Home, History, My dog.
@@ -35,3 +36,4 @@ gusta-first: [1, 2]
 
 ## chg
 - r1 261224 initial
+- r2 261225 DESIGN-4✎ owner-addressed voice only→the weekly letter speaks as the dog in the first person
