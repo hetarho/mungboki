@@ -18,3 +18,7 @@ Yammy run mb7k2q9x, candidate 5 (level product). The owner asked what sets Î©çÎ≥
 - Expected effect (inference, not measured): the live screen stops grading the walk. No usage data exists to measure it.
 - Owner decision carried by selecting this candidate: the pace number leaves the Walking screen. An owner who wants the number keeps the current screen by not selecting it.
 - Verification: unit tests for the gait limits, component test for the Walking screen, ARCH-9 task checks. Independent review by another session before saving.
+- Result: T027 built by worker claude/opus, reviewed by reviewer codex/gpt-6.1-terra in three rounds. Rounds 1 and 2 (P2 each): a pace of exactly 12 or 20 minutes per km fell on the wrong side of its limit through floating-point error, first for whole and then for fractional distances. Fixed; approved at deb55eb, integrated as c8afcf5.
+- Checks at the integrated tree: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js` passed, Vitest 22 files / 168 tests. `formatPace` was removed with its only caller. No file under `web/src/data/` changed.
+- Not verified: how the word reads on a real phone, and whether 12 and 20 minutes per km separate real dog walks well (no browser or outdoor walk in this session).
+- Time left when adopted: about 7h of 8h.
