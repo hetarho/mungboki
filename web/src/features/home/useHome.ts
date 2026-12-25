@@ -8,6 +8,7 @@ import { selectGreeting } from '../../domain/motivation/selectGreeting.ts'
 import { weekStamps } from '../../domain/motivation/stamps.ts'
 import { walkStreak } from '../../domain/motivation/streak.ts'
 import type { WalkList, WalkRepository } from '../../domain/walk/walk.ts'
+import { useSummaryTime } from './useSummaryTime.ts'
 
 function summarize(
   { walks, unreadable }: WalkList,
@@ -34,7 +35,10 @@ type Home = { dogName: string; photoDataUrl: string | undefined } & (
   | ({ status: 'loaded' } & ReturnType<typeof summarize>)
 )
 
-/** Reads the dog and the saved walks, and sums them up as of now. `null` until both are read. */
+/**
+ * Reads the dog and the saved walks, and sums them up as of now; again on a new local date and when
+ * the page is shown again. `null` until both are read.
+ */
 export function useHome(
   walks: WalkRepository,
   dogs: DogRepository,
@@ -42,6 +46,7 @@ export function useHome(
   offsetAt: TimezoneOffsetAt,
 ): Home | null {
   const [home, setHome] = useState<Home | null>(null)
+  const at = useSummaryTime(now, offsetAt)
 
   useEffect(() => {
     let cancelled = false
@@ -55,14 +60,14 @@ export function useHome(
       const goalMeters = dailyGoalMetersOf(loadedDog)
       setHome(
         list.ok
-          ? { status: 'loaded', ...dog, ...summarize(list.value, { name, goalMeters }, now(), offsetAt) }
+          ? { status: 'loaded', ...dog, ...summarize(list.value, { name, goalMeters }, at, offsetAt) }
           : { status: 'failed', ...dog },
       )
     })
     return () => {
       cancelled = true
     }
-  }, [walks, dogs, now, offsetAt])
+  }, [walks, dogs, at, offsetAt])
 
   return home
 }

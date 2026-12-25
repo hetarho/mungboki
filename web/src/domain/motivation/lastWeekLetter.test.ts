@@ -89,15 +89,15 @@ describe('letter texts (MOTIVE-1, DESIGN-4)', () => {
     expect(single).toContain('우리 한 번 나가서')
   })
 
-  it('leaves the stamps out instead of counting zero', () => {
-    expect(withoutStamp).not.toContain('도장')
+  it('states a zero stamp count together with gladness about the walks', () => {
+    expect(withoutStamp).toContain('도장은 0개여도 같이 걸어서 정말 좋았고, 제일 멀리')
   })
 
   it.each([body, single, withoutStamp, ...Object.values(LETTER_CLOSINGS)])(
     'never mentions a missed day or walking less: %s',
     (text) => {
       expect(text).not.toMatch(
-        /안 |않|못|없|빠[지진졌]|빼먹|거르|걸렀|쉬었|쉰|덜|적게|줄었|줄어|짧|아쉽|아쉬|놓치|끊|잊|실패|겨우|(?<!\d)0개/,
+        /안 |않|못|없|빠[지진졌]|빼먹|거르|걸렀|쉬었|쉰|덜|적게|줄었|줄어|짧|아쉽|아쉬|놓치|끊|잊|실패|겨우/,
       )
       expect(text).toMatch(/요[.!]$/)
     },
