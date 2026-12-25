@@ -44,6 +44,7 @@ gusta-kind: sessions
 - 261225 decided DESIGN-12: 로그인 화면의 세로 배치는? → 로고부터 버튼까지 한 묶음을 화면 위쪽에서 시작하고 남는 공간은 버튼 아래에 둠(대안: 세로 가운데 / 입력칸과 버튼을 화면 맨 아래). 이유: 글자판이 올라오면 화면 아래쪽이 가려짐
 
 ## log
+- 261225 gusta-update-ssot DOG start
 - 261225 T041 done
 - 261225 WALK r6 WALK-8✎ → T041 (owner confirmed both decisions of T038/T039)
 - 261225 gusta-update-ssot WALK start
@@ -63,4 +64,3 @@ gusta-kind: sessions
 - 261225 gusta-update-ssot WALK r3: WALK-8 finish with unreadable profile / finish again (implemented in T035)
 - 261225 T033 done
 - 261225 T032 done
-- 261225 T031 done
