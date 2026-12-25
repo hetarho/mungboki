@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2, 3]
 ---
 # WALK Walk session and records
-> r3 | Recording a walk by GPS, keeping its record, the dog's steps and the territory the walks add up to.
+> r4 | Recording a walk by GPS, keeping its record, the dog's steps and the territory the walks add up to.
 
 ## decisions
 - WALK-1 [o] A walk is one session: start → walking → (paused ↔ walking) → finished. Only one session runs at a time.
@@ -22,6 +22,7 @@ gusta-first: [1, 2, 3]
 - WALK-8 [o] Finishing a walk saves a record: start time, duration, distance, route, the owner's steps and the step ratio →= WALK-16. The result screen shows them with the goal outcome, today's stamp →= MOTIVE-2 and the territory the walk added →= WALK-14.
   - While the dog profile cannot be read, the walk is not saved yet and stays unfinished. The owner tries again, or chooses to save it without the dog's steps and with the default goal →= DOG-2.
   - A saved walk whose unfinished copy is still offered back →= WALK-7 can be finished again. It stays one record, keeps the goal and the step ratio of its first finish, and never gets shorter.
+  - Continuing such a walk goes on from the saved record, not from the older copy. While it cannot be checked whether the walk was saved, it can be finished but not continued. ← the copy may lack the last seconds of the record
 - WALK-9 [o] A walk shorter than the minimum counted distance is saved to History but earns nothing. →= MOTIVE-2
 - WALK-10 [o] History opens with the territory card →=WALK-14 and lists finished walks, newest first: date, distance, duration. A walk opens to its route on the map.
 - WALK-11 [?] Deleting a walk record. Not offered in v1 until the owner decides how deletion affects stamps and streaks.
@@ -55,3 +56,4 @@ gusta-first: [1, 2, 3]
 - r1 261224 initial
 - r2 261225 WALK-14+ territory from all saved routes; WALK-15+ WALK-16+ owner's steps and dog's steps; WALK-3✎ + dog's steps live; WALK-8✎ goal outcome and stamp → also added territory, steps and ratio; WALK-10✎ list only → territory card above the list; WALK-13✎ step counting no longer excluded
 - r3 261225 WALK-8✎ finishing always saves and replaces → not saved while the profile cannot be read, and a second finish keeps the first goal and ratio
+- r4 261225 WALK-8✎ a saved walk offered back continues from its unfinished copy → from the saved record
