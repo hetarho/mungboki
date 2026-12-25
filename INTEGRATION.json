@@ -36,6 +36,22 @@
       "verificationCommands": [],
       "reason": "merged",
       "landed": "c0a5074683bf0e5b4dca2d3f95eb6c7e970b3578"
+    },
+    "2c30c9e7719fcc21868467dc": {
+      "id": "2c30c9e7719fcc21868467dc",
+      "owner": "2502220d-b07f-4633-9f03-3e433965e1e8",
+      "tag": "lgn7mb2k",
+      "kind": "start",
+      "publication": "merge",
+      "host": "srv2304254",
+      "device": "srv2304254",
+      "branch": "gusta-session-start-lgn7mb2k-404bf6a4",
+      "head": "b26cbdd45b8d6e5808b0c82aaf8a61ebc16c4815",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-25T18:51:26.940Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
