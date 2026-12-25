@@ -23,6 +23,7 @@ gusta-kind: sessions
 - 261224 decided T008: T008의 홈 화면 배치 확인(위에서부터 인사말, 강아지 카드, 통계 카드 2개, 주간 도장, 시작 버튼)을 어떻게 닫나? 선택: 반영 후 사람이 확인하는 항목으로 인계(미확인 상태). 대안: 태스크를 열어 둠. 이유: 이 세션은 브라우저를 띄우지 않으며 원래 post-land 항목임. 미리보기에서 직접 확인해 주세요
 - 261225 suggest DESIGN-2: Yammy muxtlg4p: 보조 글자색(sub)과 주황 버튼 위 흰 글자의 대비가 낮을 수 있습니다(색상값으로 추정, 미측정). 바꾸려면 DESIGN-2 색 토큰을 고쳐야 해 후보에 넣지 않았습니다
 - 261225 suggest DESIGN-8: Yammy muxtlg4p: 지도 확대·축소 애니메이션(250ms)은 '동작 줄이기' 설정에서도 그대로입니다. 설정을 따르게 할지 정해 주세요. 불러오기 실패·기록 없음 화면 5곳에 그림을 넣는 안도 제안으로 남겼습니다
+- 261225 decided T020: 비활성 버튼 배경 색은? → line 배경에 ink 글자. 대안: sub 배경 유지. 이유: DESIGN-2가 비활성 상태를 line으로 정함
 
 ## log
 - 261225 gusta-update-ssot DESIGN r2 + gusta-create-task T009 T020 T021 T022 (ideation dog-character ready)
