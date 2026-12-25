@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react'
 import { dogNameOf, type DogRepository } from '../../domain/dog.ts'
+import { territoryGain, type TerritoryGain } from '../../domain/walk/territory.ts'
 import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
 
 type WalkResult =
   | { status: 'loading' | 'missing' }
-  /** `walks` holds every saved walk, this one included. */
-  | { status: 'found'; walk: Walk; walks: Walk[]; dogName: string }
+  /** `walks` holds every saved walk that can be read, this one included. */
+  | {
+      status: 'found'
+      walk: Walk
+      walks: Walk[]
+      dogName: string
+      territoryGain: TerritoryGain | null
+    }
 
 /** Reads the finished walk and what its outcome is judged with. */
 export function useWalkResult(
@@ -19,11 +26,17 @@ export function useWalkResult(
     let cancelled = false
     void Promise.all([walks.list(), dog.load()]).then(([list, loadedDog]) => {
       if (cancelled) return
-      const all = list.ok ? list.value.walks : []
-      const walk = all.find(({ id }) => id === walkId)
+      const saved = list.ok ? list.value : { walks: [], unreadable: [] }
+      const walk = saved.walks.find(({ id }) => id === walkId)
       setResult(
         walk
-          ? { status: 'found', walk, walks: all, dogName: dogNameOf(loadedDog) }
+          ? {
+              status: 'found',
+              walk,
+              walks: saved.walks,
+              dogName: dogNameOf(loadedDog),
+              territoryGain: territoryGain(walk, saved),
+            }
           : { status: 'missing' },
       )
     })

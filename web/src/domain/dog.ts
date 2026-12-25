@@ -5,6 +5,9 @@ import type { StorageError } from './storageError.ts'
 export type Dog = {
   name: string
   breed?: string
+  weightKg?: number
+  /** The dog's steps per owner's step, as the owner counted them (DOG-8). */
+  observedStepRatio?: number
   birthYear?: number
   /** Downscaled image as a data URL. */
   photoDataUrl?: string

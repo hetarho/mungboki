@@ -8,7 +8,7 @@ import { AppShell } from './AppShell.tsx'
 import { DevicesContext, RepositoriesContext } from './composition.ts'
 import { ROUTE_PATHS } from './routePaths.ts'
 
-/** Setup opens only while no dog is saved; every other screen is read with one. */
+/** Setup opens only while no dog is saved, and login only while signed out. */
 async function renderAt(path: string): Promise<HTMLElement> {
   const dog = path === ROUTE_PATHS.dogSetup ? undefined : { name: '뭉치', dailyGoalKm: 2 }
   const devices = {
@@ -18,11 +18,12 @@ async function renderAt(path: string): Promise<HTMLElement> {
     timezoneOffsetAt: () => 0,
     resizePhoto: async () => ({ ok: false as const, error: 'unreadable' as const }),
   }
+  const signedIn = path !== ROUTE_PATHS.login
   let container: HTMLElement | undefined
   await act(async () => {
     container = render(
       <DevicesContext value={devices}>
-        <RepositoriesContext value={memoryRepositories({ dog }).repositories}>
+        <RepositoriesContext value={memoryRepositories({ dog, signedIn }).repositories}>
           <MemoryRouter initialEntries={[path]}>
             <AppShell />
           </MemoryRouter>
@@ -42,7 +43,12 @@ const TABBED = [
   ROUTE_PATHS.walkDetail,
   ROUTE_PATHS.dog,
 ]
-const FULL_SCREEN = [ROUTE_PATHS.walking, ROUTE_PATHS.walkResult, ROUTE_PATHS.dogSetup]
+const FULL_SCREEN = [
+  ROUTE_PATHS.login,
+  ROUTE_PATHS.walking,
+  ROUTE_PATHS.walkResult,
+  ROUTE_PATHS.dogSetup,
+]
 
 describe('route table', () => {
   it.each(TABBED)('%s renders a screen with the tab bar', async (path) => {

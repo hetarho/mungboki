@@ -61,6 +61,12 @@
   font-weight: 700;
 }
 
+.hint {
+  margin: 0;
+  color: var(--color-sub);
+  font-weight: 400;
+}
+
 .input {
   width: 100%;
   padding: var(--space-sm) var(--space-md);

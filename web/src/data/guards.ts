@@ -1,4 +1,5 @@
 import type { Dog } from '../domain/dog.ts'
+import { DOG_STEPS_CONFIG } from '../domain/dogStepsConfig.ts'
 import type { ActiveWalk } from '../domain/walk/activeWalk.ts'
 import type { TrackPoint } from '../domain/walk/trackPoint.ts'
 import type { Walk } from '../domain/walk/walk.ts'
@@ -17,6 +18,10 @@ function isAmount(value: unknown): value is number {
 
 function isFilledString(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== ''
+}
+
+function isWithin(value: unknown, min: number, max: number): boolean {
+  return isFiniteNumber(value) && value >= min && value <= max
 }
 
 function isOptional(value: unknown, isPresent: (present: unknown) => boolean): boolean {
@@ -44,6 +49,12 @@ export function isDog(value: unknown): value is Dog {
     isRecord(value) &&
     isFilledString(value.name) &&
     isOptional(value.breed, (breed) => typeof breed === 'string') &&
+    isOptional(value.weightKg, (weight) =>
+      isWithin(weight, DOG_STEPS_CONFIG.weightMinKg, DOG_STEPS_CONFIG.weightMaxKg),
+    ) &&
+    isOptional(value.observedStepRatio, (ratio) =>
+      isWithin(ratio, DOG_STEPS_CONFIG.observedRatioMin, DOG_STEPS_CONFIG.observedRatioMax),
+    ) &&
     isOptional(value.birthYear, Number.isInteger) &&
     isOptional(value.photoDataUrl, (url) => typeof url === 'string' && url.startsWith('data:image/')) &&
     isAmount(value.dailyGoalKm) &&

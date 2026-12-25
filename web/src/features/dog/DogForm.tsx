@@ -1,9 +1,11 @@
 import type { Dog } from '../../domain/dog.ts'
 import { DOG_CONFIG } from '../../domain/dogConfig.ts'
+import { DOG_STEPS_CONFIG } from '../../domain/dogStepsConfig.ts'
 import { withName } from '../../domain/motivation/greetings.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import styles from './Dog.module.css'
+import { DogStepFields } from './DogStepFields.tsx'
 import { GoalStepper } from './GoalStepper.tsx'
 import { PhotoField } from './PhotoField.tsx'
 import { useDogForm, type DogFormDeps, type DogFormOutcome } from './useDogForm.ts'
@@ -20,6 +22,12 @@ function messageFor(outcome: DogFormOutcome, currentYear: number): string {
       return '저장했어요.'
     case 'name':
       return '강아지 이름을 알려 주세요.'
+    case 'breed':
+      return '견종을 알려 주세요. 잘 모르겠으면 믹스견이라고 적으면 돼요.'
+    case 'weight':
+      return `몸무게를 ${DOG_STEPS_CONFIG.weightMinKg}~${DOG_STEPS_CONFIG.weightMaxKg}kg 사이로 알려 주세요. 소수는 한 자리까지예요.`
+    case 'ratio':
+      return `걸음 수는 ${DOG_STEPS_CONFIG.observedRatioMin}~${DOG_STEPS_CONFIG.observedRatioMax} 사이로, 소수 한 자리까지 적어 주세요. 잘 모르면 비워 두어도 돼요.`
     case 'birthYear':
       return `태어난 해는 ${currentYear - DOG_CONFIG.oldestAgeYears}부터 ${currentYear} 사이의 숫자로 적어 주세요.`
     case 'unreadable':
@@ -62,15 +70,7 @@ export function DogForm({ saved, submitLabel, ...deps }: DogFormProps) {
               onChange={(event) => form.change({ name: event.target.value })}
             />
           </label>
-          <label className={styles.field}>
-            견종 (선택)
-            <input
-              className={styles.input}
-              value={draft.breed}
-              autoComplete="off"
-              onChange={(event) => form.change({ breed: event.target.value })}
-            />
-          </label>
+          <DogStepFields draft={draft} onChange={form.change} />
           <label className={styles.field}>
             태어난 해 (선택)
             <input

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>멍보기 후보 미리보기 · 예시 데이터</title>
+<style>
+  :root { --bg: #efece7; --paper: #f8f6f2; --layer: #e6e1d9; --line: #d8d1c6; --ink: #3b2a20; --sub: #7a6a5d; --primary: #aec466; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 20px 72px; }
+  .eyebrow { font-size: 13px; letter-spacing: .06em; color: var(--sub); margin: 0 0 6px; }
+  h1 { font-size: 24px; line-height: 1.35; margin: 0 0 10px; }
+  h2 { font-size: 14px; color: var(--sub); margin: 32px 0 10px; letter-spacing: .02em; }
+  p { margin: 0 0 10px; }
+  .sub { color: var(--sub); font-size: 14.5px; }
+  button, a.go { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; margin: 0 0 10px; cursor: pointer; text-decoration: none; }
+  button b, a.go b { display: block; }
+  button span, a.go span { font-size: 13.5px; color: var(--sub); }
+  button.main { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  button.main span { color: #d9cfc4; }
+  button.quiet { background: transparent; }
+  #status { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--layer); font-size: 14.5px; }
+  #status.ok { background: var(--primary); }
+  #look { padding: 12px 14px; border-left: 3px solid var(--ink); background: var(--paper); font-size: 14.5px; }
+  .switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .switch a { text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: 14px; }
+  .switch a.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  a { color: inherit; text-underline-offset: 3px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow" id="eyebrow">멍보기 · 후보 미리보기</p>
+  <h1>예시 데이터를 넣고 실제 화면 보기</h1>
+  <p class="sub">이 주소의 앱은 처음에는 비어 있습니다. 아래에서 상태를 하나 고르면 예시 강아지 "콩이"(말티즈, 하루 목표 1 km)와 지난 2주의 산책 기록을 이 브라우저에만 넣습니다. 서버로 보내는 것은 없습니다.</p>
+  <p class="sub" id="look" hidden></p>
+
+  <h2>보고 있는 후보</h2>
+  <div class="switch" id="switch"></div>
+  <p class="sub"><a href="/plan">기획서로 돌아가기</a> · 후보를 바꿔도 넣어 둔 예시 데이터는 그대로 남습니다.</p>
+
+  <h2>1. 상태 고르기</h2>
+  <button class="main" data-seed="after"><b>오늘 산책을 마친 상태</b><span>오늘 1.3 km를 걸은 뒤. 결과 화면과 축하 문구를 볼 때</span></button>
+  <button data-seed="before"><b>오늘 산책 전 상태</b><span>오늘 기록이 아직 없음. 홈이 산책 전에 어떻게 보이는지 볼 때</span></button>
+  <button data-seed="walking"><b>산책 중인 상태</b><span>약 640 m를 걷다가 일시정지한 산책이 있음. 산책 중 화면을 볼 때</span></button>
+  <button class="quiet" data-seed="clear"><b>예시 데이터 지우기</b><span>이 주소에 저장된 멍보기 데이터를 모두 지움</span></button>
+  <p id="status" hidden></p>
+
+  <div id="links" hidden>
+    <h2>2. 화면 열기</h2>
+    <a class="go" href="/"><b>홈</b><span>오늘 요약, 주간 도장</span></a>
+    <a class="go" href="/history"><b>기록</b><span>지난 산책 목록</span></a>
+    <a class="go" id="link-result" href="/walk/result?walk=seed-today"><b>산책 결과 · 오늘 산책</b><span>산책을 끝낸 직후 화면</span></a>
+    <a class="go" href="/walk/result?walk=seed-sat"><b>산책 결과 · 지난주 토요일 (가장 멀리 간 날)</b><span>2.3 km 산책의 결과 화면</span></a>
+    <a class="go" href="/history/walk?walk=seed-sat"><b>산책 상세 · 지난주 토요일</b><span>기록에서 산책 하나를 연 화면</span></a>
+    <a class="go" href="/dog"><b>내 강아지</b><span>이름, 견종, 하루 목표</span></a>
+    <a class="go" id="link-walk" href="/walk"><b>산책 중</b><span>일시정지된 산책을 이어서 보기. 위치 권한을 물을 수 있음</span></a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const VERSION = 1;
+  const PREFIX = "mungboki.";
+  const MIN = 60000, DAY = 86400000;
+  // 서울숲 공원 근처의 공개된 장소를 기준점으로 쓴다.
+  const ORIGIN = { latitude: 37.5443, longitude: 127.0374 };
+  const M_PER_DEG_LAT = 111320;
+  const M_PER_DEG_LON = M_PER_DEG_LAT * Math.cos(ORIGIN.latitude * Math.PI / 180);
+  const SPACING_M = 15;
+
+  const LOOK = {
+    1: "1번 멍보: 홈의 \"오늘 멍보\", 산책 결과의 \"이번 산책 멍보\"와 만보 축하, 내 강아지의 크기 안내, 산책 중 화면의 멍보.",
+    6: "6번 멍보 + 보호자 걸음 비교: 산책 결과에서 \"보호자 약 …보 · 콩이 약 … 멍보\"와 몇 배 문구. 나머지는 1번과 같습니다.",
+    2: "2번 강아지 일기: 기록 목록의 날짜 아래 한 줄, 산책 결과와 산책 상세의 \"콩이의 일기\" 카드.",
+    3: "3번 우리 강아지 영역: 기록 맨 위의 영역 지도, 오늘 산책 결과의 \"영역이 넓어졌어요\" 문구.",
+    4: "4번 오늘의 소원: 홈의 소원(산책 전 상태)과 이룬 문구(산책을 마친 상태), 산책 중 화면의 소원.",
+    5: "5번 걸음새: \"산책 중인 상태\"를 넣고 산책 중 화면의 세 번째 항목을 보세요.",
+    7: "7번 지난주 편지: 홈의 주간 도장 아래 \"콩이의 지난주 편지\" 카드.",
+  };
+
+  /** 미터 단위 꼭짓점들을 약 15 m 간격의 위치 기록으로 바꾼다. */
+  function routeOf(corners, startedAt, durationMs) {
+    const points = [];
+    for (let i = 0; i < corners.length - 1; i += 1) {
+      const [ax, ay] = corners[i], [bx, by] = corners[i + 1];
+      const steps = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / SPACING_M));
+      for (let s = i === 0 ? 0 : 1; s <= steps; s += 1) {
+        points.push([ax + (bx - ax) * s / steps, ay + (by - ay) * s / steps]);
+      }
+    }
+    return points.map(([x, y], index) => ({
+      latitude: ORIGIN.latitude + y / M_PER_DEG_LAT,
+      longitude: ORIGIN.longitude + x / M_PER_DEG_LON,
+      accuracyMeters: 8,
+      timestamp: Math.round(startedAt + durationMs * index / Math.max(1, points.length - 1)),
+    }));
+  }
+
+  function lengthOf(corners) {
+    let total = 0;
+    for (let i = 0; i < corners.length - 1; i += 1) {
+      total += Math.hypot(corners[i + 1][0] - corners[i][0], corners[i + 1][1] - corners[i][1]);
+    }
+    return total;
+  }
+
+  const rect = (w, h) => [[0, 0], [w, 0], [w, h], [0, h], [0, 0]];
+
+  function walkOf(id, startedAt, minutes, corners) {
+    const durationMs = minutes * MIN;
+    return { id, startedAt, durationMs, distanceMeters: lengthOf(corners), route: routeOf(corners, startedAt, durationMs), goalMetersAtFinish: 1000 };
+  }
+
+  function buildWalks(now, withToday) {
+    const today = new Date(now); today.setHours(0, 0, 0, 0);
+    const day0 = today.getTime();
+    const sinceMonday = (today.getDay() + 6) % 7;
+    const thisMonday = day0 - sinceMonday * DAY;
+    const at = (monday, dayOffset, hour, minute) => {
+      const d = new Date(monday + dayOffset * DAY); d.setHours(hour, minute, 0, 0); return d.getTime();
+    };
+    const lastMonday = at(thisMonday, -7, 0, 0), earlierMonday = at(thisMonday, -14, 0, 0);
+
+    const walks = [
+      walkOf("seed-early-1", at(earlierMonday, 1, 19, 10), 14, rect(250, 150)),
+      walkOf("seed-early-2", at(earlierMonday, 4, 8, 20), 16, rect(300, 150)),
+      walkOf("seed-mon", at(lastMonday, 0, 7, 40), 19, rect(350, 200)),
+      walkOf("seed-wed", at(lastMonday, 2, 19, 30), 11, rect(200, 100)),
+      walkOf("seed-sat", at(lastMonday, 5, 14, 5), 48, rect(650, 500)),
+      walkOf("seed-sun", at(lastMonday, 6, 21, 15), 5, [[0, 0], [-100, 0], [0, 0]]),
+    ];
+    if (sinceMonday >= 1) {
+      walks.push(walkOf("seed-yesterday", at(thisMonday, sinceMonday - 1, 18, 40), 17, rect(300, 200)));
+    }
+    if (withToday) {
+      const startedAt = Math.max(day0 + MIN, now - 45 * MIN);
+      const minutes = Math.max(1, Math.min(28, Math.floor((now - startedAt) / MIN * 0.8)));
+      walks.push(walkOf("seed-today", startedAt, minutes, [[0, 0], [400, 0], [400, -250], [0, -250], [0, 0]]));
+    }
+    return walks;
+  }
+
+  function buildActiveWalk(now) {
+    const corners = rect(200, 120);
+    const startedAt = now - 16 * MIN, durationMs = 14 * MIN;
+    return { status: "paused", startedAt, durationMs, countedUntil: now, distanceMeters: lengthOf(corners), route: routeOf(corners, startedAt, durationMs) };
+  }
+
+  function clear() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith(PREFIX)) keys.push(key);
+    }
+    keys.forEach((key) => localStorage.removeItem(key));
+    return keys.length;
+  }
+
+  const put = (key, data) => localStorage.setItem(PREFIX + key, JSON.stringify({ version: VERSION, data }));
+
+  function seed(mode) {
+    const now = Date.now();
+    clear();
+    put("dog", { name: "콩이", breed: "말티즈", dailyGoalKm: 1 });
+    const walks = buildWalks(now, mode === "after");
+    walks.forEach((walk) => put("walk." + walk.id, walk));
+    put("walks", walks.map((walk) => walk.id));
+    if (mode === "walking") put("activeWalk", buildActiveWalk(now));
+    return walks.length;
+  }
+
+  const status = document.getElementById("status");
+  const links = document.getElementById("links");
+  function say(text, ok) { status.hidden = false; status.textContent = text; status.className = ok ? "ok" : ""; }
+
+  const NAMES = { after: "오늘 산책을 마친 상태", before: "오늘 산책 전 상태", walking: "산책 중인 상태" };
+  document.querySelectorAll("button[data-seed]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.seed;
+      try {
+        if (mode === "clear") {
+          const removed = clear();
+          links.hidden = true;
+          say(removed > 0 ? "예시 데이터를 지웠습니다." : "지울 데이터가 없습니다.", false);
+          return;
+        }
+        const count = seed(mode);
+        document.getElementById("link-result").hidden = mode !== "after";
+        document.getElementById("link-walk").hidden = mode !== "walking";
+        links.hidden = false;
+        say(`"${NAMES[mode]}"를 넣었습니다. 산책 ${count}개. 아래에서 화면을 여세요.`, true);
+      } catch (error) {
+        say("이 브라우저에 저장하지 못했습니다. 사생활 보호 모드라면 일반 창에서 열어 주세요.", false);
+      }
+    });
+  });
+
+  const SHORT = { 1: "멍보", 6: "멍보 + 비교", 2: "일기", 3: "영역", 4: "소원", 5: "걸음새", 7: "편지" };
+  const cookie = document.cookie.split(";").map((part) => part.trim().split("=")).find(([name]) => name === "mbc");
+  const candidate = cookie ? cookie[1] : null;
+  const switcher = document.getElementById("switch");
+  [1, 6, 2, 3, 4, 5, 7].forEach((id) => {
+    const link = document.createElement("a");
+    link.href = "/c/" + id;
+    link.textContent = id + " · " + SHORT[id];
+    if (String(id) === candidate) link.className = "on";
+    switcher.appendChild(link);
+  });
+  if (LOOK[candidate]) {
+    document.getElementById("eyebrow").textContent = `멍보기 · 후보 ${candidate}번 미리보기`;
+    const look = document.getElementById("look");
+    look.hidden = false;
+    look.textContent = "여기서 볼 것 — " + LOOK[candidate];
+  }
+})();
+</script>
+</body>
+</html>

@@ -14,3 +14,15 @@
   background: var(--color-line);
   cursor: default;
 }
+
+.secondary {
+  align-self: center;
+  padding: var(--space-sm) var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-ink-2);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

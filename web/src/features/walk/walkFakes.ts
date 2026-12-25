@@ -1,11 +1,12 @@
 // Test fixtures: the walking screen's outside world, kept in memory.
 import type { Dog, DogRepository } from '../../domain/dog.ts'
 import type { Result } from '../../domain/result.ts'
+import type { SignInRepository } from '../../domain/signIn.ts'
 import type { StorageError } from '../../domain/storageError.ts'
 import type { ActiveWalk, ActiveWalkRepository } from '../../domain/walk/activeWalk.ts'
 import type { PositionSource } from '../../domain/walk/positionSource.ts'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
-import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
+import type { Walk, WalkList, WalkRepository } from '../../domain/walk/walk.ts'
 
 type Listener = Parameters<PositionSource['watch']>[0]
 
@@ -29,19 +30,34 @@ export function fakePositions() {
 export function memoryRepositories(seed: {
   dog?: Dog
   walks?: Walk[]
+  unreadable?: WalkList['unreadable']
   activeWalk?: ActiveWalk
   walkSaveError?: StorageError
+  /** Signed in unless a test says otherwise. */
+  signedIn?: boolean
 } = {}) {
   const walks = [...(seed.walks ?? [])]
   let activeWalk: ActiveWalk | null = seed.activeWalk ?? null
   let noticed = false
+  let signedIn = seed.signedIn ?? true
 
+  const signIn: SignInRepository = {
+    isSignedIn: async () => ({ ok: true, value: signedIn }),
+    async signIn() {
+      signedIn = true
+      return done
+    },
+    async signOut() {
+      signedIn = false
+      return done
+    },
+  }
   const dog: DogRepository = {
     load: async () => ({ ok: true, value: seed.dog ?? null }),
     save: async () => done,
   }
   const walkRepository: WalkRepository = {
-    list: async () => ({ ok: true, value: { walks: [...walks], unreadable: [] } }),
+    list: async () => ({ ok: true, value: { walks: [...walks], unreadable: seed.unreadable ?? [] } }),
     find: async (id) => ({ ok: true, value: walks.find((walk) => walk.id === id) ?? null }),
     async save(walk): Promise<Result<void, StorageError>> {
       if (seed.walkSaveError) return { ok: false, error: seed.walkSaveError }
@@ -69,7 +85,7 @@ export function memoryRepositories(seed: {
   }
 
   return {
-    repositories: { dog, walks: walkRepository, activeWalk: activeWalkRepository, screenNotice },
+    repositories: { signIn, dog, walks: walkRepository, activeWalk: activeWalkRepository, screenNotice },
     savedWalks: () => walks,
     savedActiveWalk: () => activeWalk,
   }
