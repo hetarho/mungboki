@@ -39,7 +39,7 @@ export function HistoryScreen({
     )
   }
 
-  const { dogName } = history
+  const { dogName, record } = history
   const { walks: list, unreadable } = history.list
 
   function content() {
@@ -67,7 +67,7 @@ export function HistoryScreen({
               <Link className={styles.link} to={walkHref(walk.id)}>
                 <Card>
                   <span className={styles.date}>{formatDate(walk.startedAt)}</span>
-                  <span className={styles.diary}>{diaryLine(walk, list, timezoneOffsetAt)}</span>
+                  <span className={styles.diary}>{diaryLine(walk, record, timezoneOffsetAt)}</span>
                   <span className={styles.numbers}>
                     <strong>{formatKm(walk.distanceMeters)} km</strong>
                     <span>{formatDuration(walk.durationMs)}</span>

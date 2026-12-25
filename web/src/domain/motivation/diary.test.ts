@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { diaryLine, diarySituation, type DiaryWalk } from './diary.ts'
+import { diaryLine, diaryRecordOf, diarySituation, type DiaryWalk } from './diary.ts'
 import { DIARY_LINES } from './diaryLines.ts'
+import type { CountedWalk } from './progress.ts'
 import { koreaOffset, koreaTime, walkOn } from './walkFixture.ts'
 
 const MINUTE = 60_000
@@ -20,8 +21,9 @@ function walk(changes: Partial<DiaryWalk> & { hour?: number; minute?: number } =
 
 /** A longer walk on an earlier day, so that the walk is neither the first nor the farthest. */
 const before = walkOn(20, 5_000)
+const complete = (...walks: CountedWalk[]) => ({ walks, complete: true })
 const situation = (changes: Parameters<typeof walk>[0], earlier = [before]) =>
-  diarySituation(walk(changes), earlier, koreaOffset)
+  diarySituation(walk(changes), complete(...earlier), koreaOffset)
 
 describe('diary situation (MOTIVE-11)', () => {
   it('firstEver: comes before every other rule', () => {
@@ -102,22 +104,45 @@ describe('diary situation (MOTIVE-11)', () => {
   it('leaves out the walk itself and the walks after it', () => {
     const self = walk()
     const record = [walkOn(25, 9_000), walkOn(24, 9_000, 20), self]
-    expect(diarySituation(self, record, koreaOffset)).toBe('firstEver')
-    expect(diarySituation(self, [...record, before], koreaOffset)).toBe('afternoon')
+    expect(diarySituation(self, complete(...record), koreaOffset)).toBe('firstEver')
+    expect(diarySituation(self, complete(...record, before), koreaOffset)).toBe('afternoon')
   })
 
   it('takes days and hours from the offset (MOTIVE-7)', () => {
     // 08:00 on the 24th in Korea is 23:00 on the 23rd in UTC.
     const early = walk({ hour: 8 })
-    const lateBefore = [before, walkOn(23, 300, 20)]
+    const lateBefore = complete(before, walkOn(23, 300, 20))
     expect(diarySituation(early, lateBefore, koreaOffset)).toBe('morning')
     expect(diarySituation(early, lateBefore, () => 0)).toBe('again')
-    expect(diarySituation(early, [before], () => 0)).toBe('night')
+    expect(diarySituation(early, complete(before), () => 0)).toBe('night')
+  })
+})
+
+describe('diary of a record with gaps (MOTIVE-11)', () => {
+  const withGaps = (changes: Parameters<typeof walk>[0], ...walks: CountedWalk[]) =>
+    diarySituation(walk(changes), { walks, complete: false }, koreaOffset)
+
+  it('claims no first, farthest or goal-completing walk', () => {
+    expect(withGaps({})).toBe('afternoon')
+    expect(withGaps({ distanceMeters: 1_900 }, walkOn(20, 1_000))).toBe('afternoon')
+    expect(withGaps({ distanceMeters: 2_000 }, before)).toBe('afternoon')
+  })
+
+  it('still tells what the walk and the readable walks show', () => {
+    expect(withGaps({ distanceMeters: 100 })).toBe('short')
+    expect(withGaps({ distanceMeters: 2_000 }, walkOn(24, 300, 8))).toBe('again')
+  })
+
+  it('has gaps when a walk or the whole list cannot be read', () => {
+    const unreadable = [{ id: '1', error: 'invalid' as const }]
+    expect(diaryRecordOf({ ok: true, value: { walks: [], unreadable: [] } }).complete).toBe(true)
+    expect(diaryRecordOf({ ok: true, value: { walks: [], unreadable } }).complete).toBe(false)
+    expect(diaryRecordOf({ ok: false, error: 'invalid' })).toEqual({ walks: [], complete: false })
   })
 })
 
 describe('diary line (MOTIVE-11)', () => {
-  const lineOf = (id: string) => diaryLine(walk({ id }), [before], koreaOffset)
+  const lineOf = (id: string) => diaryLine(walk({ id }), complete(before), koreaOffset)
 
   it('gives a walk the same line every time', () => {
     expect(DIARY_LINES.afternoon).toContain(lineOf('1000'))
@@ -132,7 +157,7 @@ describe('diary line (MOTIVE-11)', () => {
 
 describe('diary texts (MOTIVE-1, DESIGN-4)', () => {
   const unkind =
-    /안 |못|잊|놓치|놓쳤|빠뜨|빼먹|끊|깨지|실패|게으|해야|하세요|해라|어제|며칠|오랜만|드디어|이제야|겨우|고작|부족|아쉽|아쉬|보다|덜 |심심|서운|외로|[?!]{2}/
+    /안 |못|잊|놓치|놓쳤|빠뜨|빼먹|끊|깨지|실패|게으|해야|하세요|해라|어제|며칠|오랜만|드디어|이제야|겨우|고작|부족|아쉽|아쉬|보다|덜 |심심|서운|외로|바람|햇살|조용|[?!]{2}/
 
   it.each(Object.entries(DIARY_LINES))('%s has several glad lines', (_situation, lines) => {
     expect(new Set(lines).size).toBeGreaterThanOrEqual(2)

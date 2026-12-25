@@ -1,6 +1,7 @@
 /**
  * The dog's own words about a walk (MOTIVE-11), at least two lines for each situation.
- * Every line is glad about the walk (MOTIVE-1) and says nothing the saved walk does not show.
+ * Every line is glad about the walk (MOTIVE-1). Beyond the facts that chose its situation it tells
+ * only how the dog feels: no weather, no surroundings, nothing the owner said or did.
  */
 export const DIARY_LINES = {
   firstEver: [
@@ -17,30 +18,30 @@ export const DIARY_LINES = {
   ],
   again: [
     '오늘 또 나갔어요! 이런 날은 정말 최고예요.',
-    '한 번 더 나가자고 해 줘서 신났어요.',
+    '오늘 한 번 더 같이 나가서 신났어요.',
   ],
   short: [
-    '가볍게 걸었어요. 바깥 공기가 참 좋았어요.',
-    '짧게 한 바퀴, 그래도 나가서 행복했어요.',
+    '가볍게 나갔다 왔어요. 그것만으로도 참 좋았어요.',
+    '짧은 산책도 같이라서 행복했어요.',
   ],
   dawn: [
-    '아직 조용한 새벽길을 우리가 제일 먼저 걸었어요.',
-    '이른 새벽에 나갔어요. 동네가 전부 우리 거였어요.',
+    '새벽에 같이 걸었어요. 비밀 모험 같아서 설렜어요.',
+    '새벽 산책이라니, 하루를 같이 시작해서 기뻐요.',
   ],
   night: [
-    '밤 산책은 공기가 달라요. 조용해서 발소리가 다 들렸어요.',
+    '밤에 같이 걸었어요. 곁에 있어서 든든했어요.',
     '하루 끝에 같이 걸으니 마음이 편안해요.',
   ],
   long: [
-    '오래오래 걸었어요. 집에 가면 꿀잠 잘 거예요.',
+    '오래오래 걸었어요. 오늘은 꿀잠 잘 것 같아요.',
     '한참을 같이 걸었어요. 이런 날이 제일 좋아요.',
   ],
   unhurried: [
-    '오늘은 천천히, 여기저기 실컷 구경했어요.',
+    '오늘은 천천히 걸었어요. 같이 있는 시간이 참 좋았어요.',
     '서두르지 않고 느긋하게 걸어서 좋았어요.',
   ],
   morning: [
-    '아침 바람 맞으며 걸었어요. 하루가 기분 좋게 시작됐어요.',
+    '아침에 같이 걸었어요. 하루가 기분 좋게 시작됐어요.',
     '아침부터 같이 나가서 신났어요.',
   ],
   afternoon: [
@@ -49,7 +50,7 @@ export const DIARY_LINES = {
   ],
   evening: [
     '저녁 산책을 다녀왔어요. 오늘 하루도 잘 마무리했어요.',
-    '저녁 공기 마시며 같이 걸었어요. 또 가고 싶어요.',
+    '저녁에 같이 걸었어요. 또 가고 싶어요.',
   ],
 } as const
 

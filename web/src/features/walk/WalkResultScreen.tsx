@@ -75,7 +75,7 @@ export function WalkResultScreen({
       <Card highlighted>
         <strong>{headline()}</strong>
       </Card>
-      <DiaryCard dogName={dogName} line={diaryLine(walk, result.walks, timezoneOffsetAt)} />
+      <DiaryCard dogName={dogName} line={diaryLine(walk, result.record, timezoneOffsetAt)} />
       <Card>
         <p className={styles.date}>{formatDate(walk.startedAt)}</p>
         <Stats

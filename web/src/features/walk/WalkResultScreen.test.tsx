@@ -2,10 +2,11 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { diaryLine } from '../../domain/motivation/diary.ts'
+import { DIARY_LINES } from '../../domain/motivation/diaryLines.ts'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import { pointAt } from '../../domain/walk/trackPointFixture.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
-import type { Walk } from '../../domain/walk/walk.ts'
+import type { Walk, WalkList } from '../../domain/walk/walk.ts'
 import { memoryRepositories } from './walkFakes.ts'
 import { WalkResultScreen } from './WalkResultScreen.tsx'
 
@@ -31,14 +32,22 @@ function walk(distanceMeters: number, date = 24, hour = 10): Walk {
   }
 }
 
-async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
+async function open(
+  walks: Walk[],
+  walkId = walks.at(-1)?.id ?? null,
+  unreadable: WalkList['unreadable'] = [],
+) {
   const { repositories } = memoryRepositories({ dog: { name: '콩', dailyGoalKm: 3 }, walks })
+  const savedWalks = {
+    ...repositories.walks,
+    list: async () => ({ ok: true as const, value: { walks, unreadable } }),
+  }
   const onDone = vi.fn()
   await act(async () => {
     render(
       <WalkResultScreen
         walkId={walkId}
-        walks={repositories.walks}
+        walks={savedWalks}
         dog={repositories.dog}
         now={() => koreaTime(24, 11)}
         timezoneOffsetAt={koreaOffset}
@@ -51,6 +60,8 @@ async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
 
 const shows = (text: string | RegExp) => screen.queryByText(text) !== null
 const stat = (label: string) => screen.getByText(label).nextElementSibling?.textContent
+const diaryText = () =>
+  screen.getByRole('heading', { name: '콩의 일기' }).nextElementSibling?.textContent
 const progress = () => screen.getByRole('progressbar').getAttribute('aria-valuenow')
 
 describe('walk result (WALK-8)', () => {
@@ -73,8 +84,13 @@ describe('walk result (WALK-8)', () => {
   it("shows the dog's diary line of this walk (MOTIVE-11)", async () => {
     const walks = [walk(700, 24, 8), walk(400)]
     await open(walks)
-    const title = screen.getByRole('heading', { name: '콩의 일기' })
-    expect(title.nextElementSibling?.textContent).toBe(diaryLine(walks[1], walks, koreaOffset))
+    const record = { walks, complete: true }
+    expect(diaryText()).toBe(diaryLine(walks[1], record, koreaOffset))
+  })
+
+  it('claims no first walk while a saved one cannot be read (MOTIVE-11)', async () => {
+    await open([walk(505)], undefined, [{ id: '1', error: 'invalid' }])
+    expect(DIARY_LINES.morning).toContain(diaryText())
   })
 
   it('celebrates the goal met by the whole day (MOTIVE-3)', async () => {

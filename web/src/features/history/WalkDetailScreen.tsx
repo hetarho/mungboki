@@ -35,7 +35,7 @@ export function WalkDetailScreen({
     if (saved.status !== 'found') {
       return saved.status === 'missing' ? <Card>산책 기록을 찾지 못했어요.</Card> : null
     }
-    const { walk, dogName } = saved
+    const { walk, record, dogName } = saved
     return (
       <>
         <Card>
@@ -47,9 +47,7 @@ export function WalkDetailScreen({
             ]}
           />
         </Card>
-        {saved.walks && (
-          <DiaryCard dogName={dogName} line={diaryLine(walk, saved.walks, timezoneOffsetAt)} />
-        )}
+        <DiaryCard dogName={dogName} line={diaryLine(walk, record, timezoneOffsetAt)} />
         {walk.route.length > 0 ? (
           <RouteMap route={walk.route} />
         ) : (

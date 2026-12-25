@@ -1,5 +1,7 @@
+import type { Result } from '../result.ts'
+import type { StorageError } from '../storageError.ts'
 import { paceMinutesPerKm } from '../walk/pace.ts'
-import type { Walk } from '../walk/walk.ts'
+import type { Walk, WalkList } from '../walk/walk.ts'
 import { DIARY_LINES, type DiarySituation } from './diaryLines.ts'
 import { localDayOf, localHourOf, type TimezoneOffsetAt } from './localDay.ts'
 import { MOTIVE_CONFIG } from './motivationConfig.ts'
@@ -9,24 +11,38 @@ import { timeOfDay } from './selectGreeting.ts'
 /** What the dog knows of the walk it writes about. */
 export type DiaryWalk = Omit<Walk, 'route'>
 
+/** The saved walks as far as they could be read. */
+export type DiaryRecord = {
+  walks: readonly CountedWalk[]
+  /** Whether every saved walk is among `walks`. */
+  complete: boolean
+}
+
+export function diaryRecordOf(list: Result<WalkList, StorageError>): DiaryRecord {
+  if (!list.ok) return { walks: [], complete: false }
+  return { walks: list.value.walks, complete: list.value.unreadable.length === 0 }
+}
+
 /**
- * The first situation that applies, in the order of MOTIVE-11. `walks` may be the whole record:
- * only the walks that started before this one count, so a later walk never changes the line.
+ * The first situation that applies, in the order of MOTIVE-11. The record may hold any walk: only
+ * those that started before this one count, so a later walk never changes the line. A record with
+ * gaps cannot show that a walk was the first, the farthest or the one that completed the goal, so
+ * those are left out.
  */
 export function diarySituation(
   walk: DiaryWalk,
-  walks: readonly CountedWalk[],
+  { walks, complete }: DiaryRecord,
   offsetAt: TimezoneOffsetAt,
 ): DiarySituation {
   const { startedAt, durationMs, distanceMeters, goalMetersAtFinish } = walk
   const earlier = walks.filter((other) => other.startedAt < startedAt)
-  if (earlier.length === 0) return 'firstEver'
-  if (distanceMeters > bestWalkMeters(earlier)) return 'farthest'
+  if (complete && earlier.length === 0) return 'firstEver'
+  if (complete && distanceMeters > bestWalkMeters(earlier)) return 'farthest'
 
-  /** `undefined` when this is the first walk of its day. */
+  /** `undefined` when no earlier walk of the day is known. */
   const metersBefore = distanceByDay(earlier, offsetAt).get(localDayOf(startedAt, offsetAt))
   const goalLeft = goalMetersAtFinish - (metersBefore ?? 0)
-  if (goalLeft > 0 && distanceMeters >= goalLeft) return 'goalMet'
+  if (complete && goalLeft > 0 && distanceMeters >= goalLeft) return 'goalMet'
   if (metersBefore !== undefined) return 'again'
   if (!earnsStamp(distanceMeters)) return 'short'
 
@@ -51,9 +67,9 @@ function stableHash(id: string): number {
 /** The dog's line about this walk. The walk id picks the variant, so it stays the same. */
 export function diaryLine(
   walk: DiaryWalk,
-  walks: readonly CountedWalk[],
+  record: DiaryRecord,
   offsetAt: TimezoneOffsetAt,
 ): string {
-  const lines = DIARY_LINES[diarySituation(walk, walks, offsetAt)]
+  const lines = DIARY_LINES[diarySituation(walk, record, offsetAt)]
   return lines[stableHash(walk.id) % lines.length]
 }
