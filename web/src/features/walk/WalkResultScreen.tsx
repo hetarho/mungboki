@@ -9,6 +9,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
 import { PawStepCelebration } from '../../ui/PawStepCelebration.tsx'
+import { PawStepComparison } from '../../ui/PawStepComparison.tsx'
 import { PawSteps } from '../../ui/PawSteps.tsx'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Screen } from '../../ui/Screen.tsx'
@@ -82,6 +83,11 @@ export function WalkResultScreen({
       <Card>
         <p className={styles.date}>{formatDate(walk.startedAt)}</p>
         <PawSteps label="이번 산책 멍보" steps={pawSteps(walk.distanceMeters, dogSize)} />
+        <PawStepComparison
+          dogName={dogName}
+          dogSize={dogSize}
+          distanceMeters={walk.distanceMeters}
+        />
         <PawStepCelebration dogName={dogName} steps={pawSteps(today.distanceMeters, dogSize)} />
         <Stats
           items={[
