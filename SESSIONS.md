@@ -55,6 +55,7 @@ gusta-kind: sessions
 | T039 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 87c13eb53eab | 2026-12-25T21:01Z |
 
 ## log
+- 261225 gusta-update-ssot AUTH DESIGN start
 - 261225 T039 done
 - 261225 T038 done
 - 261225 T037 done
@@ -74,4 +75,3 @@ gusta-kind: sessions
 - 261225 T022 done
 - 261225 T021 done
 - 261225 T009 done
-- 261225 T020 done
