@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T05:55:09.048Z",
-  "sourceCommit": "67b24118ed42ac2dd06f1e84dd85d971c59bdab5",
+  "snapshotAt": "2026-12-25T05:57:44.748Z",
+  "sourceCommit": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935",
   "group": {
     "id": "yammy-muxtlg4p-3",
     "branch": "yammy/muxtlg4p/3",
@@ -34,8 +34,35 @@
     "push": null,
     "review": "all",
     "taskScope": [
-      "T013"
+      "T013",
+      "T015"
     ],
+    "runner": {
+      "id": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T05:56:47.854Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "30a84e5f-5c81-45fd-a78c-8df22f636246",
       "adapter": "builtin",
@@ -68,8 +95,8 @@
     }
   },
   "summary": {
-    "total": 1,
-    "completed": 1,
+    "total": 2,
+    "completed": 2,
     "remaining": 0,
     "running": 0,
     "review": 0,
@@ -198,6 +225,75 @@
           "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
           "startedAt": "2026-12-25T05:55:04.538Z",
           "finishedAt": "2026-12-25T05:55:07.923Z"
+        }
+      ]
+    },
+    {
+      "id": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "group": "yammy-muxtlg4p-3",
+      "taskId": "T015",
+      "tasks": [
+        "T015"
+      ],
+      "lane": null,
+      "owner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9/worker-1",
+      "contributors": [
+        "cfebbddf-686f-47fa-9952-6c4fa88d30c9/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T05:56:47.905Z",
+      "startCommit": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935",
+      "verifiedCommit": "b094c632174bca1793ab2eaec9288dcfa4c8b7e8",
+      "submittedBase": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935",
+      "submissionId": "701f22ae-1c9b-4095-8e4b-89f332aeee3d",
+      "submittedAt": "2026-12-25T05:57:19.696Z",
+      "risk": null,
+      "dispatch": {
+        "id": "e31574a3-f021-487c-88be-a1b8f4379ac7",
+        "runner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T05:57:19.918Z",
+        "finishedAt": "2026-12-25T05:57:44.557Z",
+        "error": null,
+        "summary": "T015 commit b094c632 restores the route map’s original zoom behavior and leaves the other T013 changes intact. Both map files match the specified reference commit. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; map zoom was not viewed in a browser. The existing reduced-motion issue remains open as F3, and the coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "48fc9150-06de-4e08-835f-a912fc8822fd",
+        "owner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T015 commit b094c632 restores the route map’s original zoom behavior and leaves the other T013 changes intact. Both map files match the specified reference commit. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; map zoom was not viewed in a browser. The existing reduced-motion issue remains open as F3, and the coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "b094c632174bca1793ab2eaec9288dcfa4c8b7e8",
+        "baseCommit": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935",
+        "submissionId": "701f22ae-1c9b-4095-8e4b-89f332aeee3d",
+        "createdAt": "2026-12-25T05:57:19.812Z",
+        "finishedAt": "2026-12-25T05:57:44.552Z"
+      },
+      "steps": [
+        {
+          "taskId": "T015",
+          "commit": "b094c632174bca1793ab2eaec9288dcfa4c8b7e8",
+          "at": "2026-12-25T05:57:19.690Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T05:57:16.392Z",
+              "finishedAt": "2026-12-25T05:57:19.623Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T05:57:16.392Z",
+          "finishedAt": "2026-12-25T05:57:19.623Z"
         }
       ]
     }
@@ -1357,6 +1453,373 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 151,
+      "at": "2026-12-25T05:56:44.005Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T013",
+          "T015"
+        ]
+      }
+    },
+    {
+      "sequence": 152,
+      "at": "2026-12-25T05:56:47.858Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:56:47.854Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 153,
+      "at": "2026-12-25T05:56:47.905Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "779df04a-3816-4fee-a619-a6af2d237a2f",
+        "group": "yammy-muxtlg4p-3",
+        "taskId": "T015",
+        "tasks": [
+          "T015"
+        ],
+        "lane": null,
+        "owner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9/worker-1",
+        "contributors": [
+          "cfebbddf-686f-47fa-9952-6c4fa88d30c9/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T05:56:47.905Z",
+        "startCommit": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935"
+      }
+    },
+    {
+      "sequence": 154,
+      "at": "2026-12-25T05:56:51.316Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 155,
+      "at": "2026-12-25T05:56:51.583Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b551a4e-8cfe-460d-b3c6-81132b13ab51",
+          "runner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:56:51.583Z"
+        }
+      }
+    },
+    {
+      "sequence": 156,
+      "at": "2026-12-25T05:56:51.595Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b551a4e-8cfe-460d-b3c6-81132b13ab51",
+          "runner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T05:56:51.583Z"
+        }
+      }
+    },
+    {
+      "sequence": 157,
+      "at": "2026-12-25T05:57:16.209Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 158,
+      "at": "2026-12-25T05:57:16.323Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 159,
+      "at": "2026-12-25T05:57:16.338Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 160,
+      "at": "2026-12-25T05:57:19.696Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "b094c632174bca1793ab2eaec9288dcfa4c8b7e8",
+        "submittedBase": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935",
+        "submissionId": "701f22ae-1c9b-4095-8e4b-89f332aeee3d",
+        "submittedAt": "2026-12-25T05:57:19.696Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T015",
+            "commit": "b094c632174bca1793ab2eaec9288dcfa4c8b7e8",
+            "at": "2026-12-25T05:57:19.690Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T05:57:16.392Z",
+                "finishedAt": "2026-12-25T05:57:19.623Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T05:57:16.392Z",
+            "finishedAt": "2026-12-25T05:57:19.623Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 161,
+      "at": "2026-12-25T05:57:19.701Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "7b551a4e-8cfe-460d-b3c6-81132b13ab51",
+          "runner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:56:51.583Z",
+          "finishedAt": "2026-12-25T05:57:19.701Z",
+          "error": null,
+          "summary": "T015: `web/src/ui/RouteMap.tsx`를 648d15a 시점 내용으로 되돌렸습니다. 지도는 다시 Leaflet 기본 확대·축소 애니메이션을 쓰고, T013의 나머지 변경은 그대로입니다. `vibe check --tier task`를 통과했습니다: 지정 커밋과의 diff 없음, lint 통과, RouteMap 관련 테스트 4개 파일 20개 통과. 빌드, 전체 테스트, 서버 구문 검사는 돌리지 않았고 공동 최종 검수에 맡깁니다. 지도 동작은 브라우저에서 보지 않았습니다. Leaflet의 250 ms 확대 전환은 동작 줄이기 설정에서도 다시 실행되며, 이는 미해결 지적 F3에 해당합니다. T013 결과 문서에는 확대 애니메이션을 껐다는 설명이 남아 있고, T015 결과가 그 부분을 대체한다고 적어 두었습니다. spec lint는 정상이며, cfg level이 정해지지 않았다는 경고 1건만 있습니다. 이 태스크에서 바꾼 설정은 아닙니다."
+        }
+      }
+    },
+    {
+      "sequence": 162,
+      "at": "2026-12-25T05:57:19.812Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "48fc9150-06de-4e08-835f-a912fc8822fd",
+          "owner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9/reviewer-1",
+          "status": "reviewing",
+          "commit": "b094c632174bca1793ab2eaec9288dcfa4c8b7e8",
+          "baseCommit": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935",
+          "submissionId": "701f22ae-1c9b-4095-8e4b-89f332aeee3d",
+          "createdAt": "2026-12-25T05:57:19.812Z"
+        }
+      }
+    },
+    {
+      "sequence": 163,
+      "at": "2026-12-25T05:57:19.918Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e31574a3-f021-487c-88be-a1b8f4379ac7",
+          "runner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:57:19.918Z"
+        }
+      }
+    },
+    {
+      "sequence": 164,
+      "at": "2026-12-25T05:57:19.925Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e31574a3-f021-487c-88be-a1b8f4379ac7",
+          "runner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T05:57:19.918Z"
+        }
+      }
+    },
+    {
+      "sequence": 165,
+      "at": "2026-12-25T05:57:44.552Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "48fc9150-06de-4e08-835f-a912fc8822fd",
+          "owner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T015 commit b094c632 restores the route map’s original zoom behavior and leaves the other T013 changes intact. Both map files match the specified reference commit. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; map zoom was not viewed in a browser. The existing reduced-motion issue remains open as F3, and the coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "b094c632174bca1793ab2eaec9288dcfa4c8b7e8",
+          "baseCommit": "c76d3b45dfcc9dd4e49d9f24dd96f8b718565935",
+          "submissionId": "701f22ae-1c9b-4095-8e4b-89f332aeee3d",
+          "createdAt": "2026-12-25T05:57:19.812Z",
+          "finishedAt": "2026-12-25T05:57:44.552Z"
+        }
+      }
+    },
+    {
+      "sequence": 166,
+      "at": "2026-12-25T05:57:44.557Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "e31574a3-f021-487c-88be-a1b8f4379ac7",
+          "runner": "cfebbddf-686f-47fa-9952-6c4fa88d30c9",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:57:19.918Z",
+          "finishedAt": "2026-12-25T05:57:44.557Z",
+          "error": null,
+          "summary": "T015 commit b094c632 restores the route map’s original zoom behavior and leaves the other T013 changes intact. Both map files match the specified reference commit. Worker evidence reports lint, build, 161 tests, and the server syntax check passed; map zoom was not viewed in a browser. The existing reduced-motion issue remains open as F3, and the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 167,
+      "at": "2026-12-25T05:57:44.584Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-3",
+      "attemptId": "779df04a-3816-4fee-a619-a6af2d237a2f",
+      "taskId": "T015",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
