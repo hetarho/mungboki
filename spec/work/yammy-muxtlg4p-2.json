@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T05:45:14.925Z",
+  "sourceCommit": "db8beada0d8d519ef81906498529dfd4b965da1f",
+  "group": {
+    "id": "yammy-muxtlg4p-2",
+    "branch": "yammy/muxtlg4p/2",
+    "status": "active",
+    "createdAt": "2026-12-25T05:41:33.942Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T012"
+    ],
+    "lastRun": {
+      "id": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T05:41:37.519Z",
+      "stoppedAt": "2026-12-25T05:45:14.834Z",
+      "dispatched": 1,
+      "outcome": "needs-attention",
+      "failures": [
+        {
+          "attempt": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+          "role": "worker",
+          "error": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+        }
+      ],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 1,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T012",
+      "title": "App identity: generated icon, favicon and theme colour",
+      "dep": [],
+      "status": "blocked"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "group": "yammy-muxtlg4p-2",
+      "taskId": "T012",
+      "tasks": [
+        "T012"
+      ],
+      "lane": null,
+      "owner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1",
+      "contributors": [
+        "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1"
+      ],
+      "status": "blocked",
+      "reason": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "createdAt": "2026-12-25T05:41:37.563Z",
+      "startCommit": "db8beada0d8d519ef81906498529dfd4b965da1f",
+      "dispatch": {
+        "id": "76ceddd1-1ffb-4907-a180-9294b248d651",
+        "runner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
+        "role": "worker",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.2-sol",
+        "status": "finished",
+        "startedAt": "2026-12-25T05:41:41.238Z",
+        "finishedAt": "2026-12-25T05:45:14.682Z",
+        "error": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+        "summary": "T012에 Codex로 생성한 강아지 아이콘 4종과 웹 매니페스트를 추가하고, 파비콘·홈 화면 아이콘·크림색 테마를 연결했습니다. PNG 4종은 모두 150 kB 미만입니다. 작업 검증에서 웹 린트, 저장소 단위 테스트 35건, 서버 구문 검사가 통과했습니다. 빌드와 배포 파일 확인, 전체 테스트 및 통합 검증은 공동 최종 관문에 인계했습니다."
+      }
+    }
+  ],
+  "history": [
+    {
+      "sequence": 68,
+      "at": "2026-12-25T05:41:33.957Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-2",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-muxtlg4p-2",
+        "branch": "yammy/muxtlg4p/2",
+        "status": "preparing",
+        "createdAt": "2026-12-25T05:41:33.942Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T012"
+        ]
+      }
+    },
+    {
+      "sequence": 69,
+      "at": "2026-12-25T05:41:33.978Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-2",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 70,
+      "at": "2026-12-25T05:41:37.522Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:41:37.519Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 71,
+      "at": "2026-12-25T05:41:37.563Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+        "group": "yammy-muxtlg4p-2",
+        "taskId": "T012",
+        "tasks": [
+          "T012"
+        ],
+        "lane": null,
+        "owner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1",
+        "contributors": [
+          "dbdb6b3f-914d-4b20-be72-8eefcc98ece3/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T05:41:37.563Z",
+        "startCommit": "db8beada0d8d519ef81906498529dfd4b965da1f"
+      }
+    },
+    {
+      "sequence": 72,
+      "at": "2026-12-25T05:41:41.001Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 73,
+      "at": "2026-12-25T05:41:41.238Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "76ceddd1-1ffb-4907-a180-9294b248d651",
+          "runner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:41:41.238Z"
+        }
+      }
+    },
+    {
+      "sequence": 74,
+      "at": "2026-12-25T05:41:41.247Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "76ceddd1-1ffb-4907-a180-9294b248d651",
+          "runner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T05:41:41.238Z"
+        }
+      }
+    },
+    {
+      "sequence": 75,
+      "at": "2026-12-25T05:45:14.643Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 76,
+      "at": "2026-12-25T05:45:14.675Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "committing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 77,
+      "at": "2026-12-25T05:45:14.682Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-2",
+      "attemptId": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+      "taskId": "T012",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "76ceddd1-1ffb-4907-a180-9294b248d651",
+          "runner": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:41:41.238Z",
+          "finishedAt": "2026-12-25T05:45:14.682Z",
+          "error": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+          "summary": "T012에 Codex로 생성한 강아지 아이콘 4종과 웹 매니페스트를 추가하고, 파비콘·홈 화면 아이콘·크림색 테마를 연결했습니다. PNG 4종은 모두 150 kB 미만입니다. 작업 검증에서 웹 린트, 저장소 단위 테스트 35건, 서버 구문 검사가 통과했습니다. 빌드와 배포 파일 확인, 전체 테스트 및 통합 검증은 공동 최종 관문에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 78,
+      "at": "2026-12-25T05:45:14.834Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "dbdb6b3f-914d-4b20-be72-8eefcc98ece3",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:41:37.519Z",
+          "stoppedAt": "2026-12-25T05:45:14.834Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "d9b0e40a-e795-40e2-878c-fb3a9597c341",
+              "role": "worker",
+              "error": "T012: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}

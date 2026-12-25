@@ -37,6 +37,11 @@ gusta-registered: true
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 | T012 | App identity: generated icon, favicon and theme colour | ARCH DESIGN | - | todo |
 
+## work
+| id | workers | total | done | remaining | running | review | blocked | updated | history |
+|---|---|---|---|---|---|---|---|---|---|
+| yammy-muxtlg4p-2 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2026-12-25T05:45:14.925Z | [history](work/yammy-muxtlg4p-2.json) |
+
 ## next
 - gusta-implement-task T009
 - Decide WALK-11 (deleting a walk record) with the owner.
