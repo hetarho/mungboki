@@ -1,6 +1,7 @@
 export const SCHEMA_VERSION = 1
 
 export const STORAGE_KEYS = {
+  signedIn: 'mungboki.signedIn',
   dog: 'mungboki.dog',
   activeWalk: 'mungboki.activeWalk',
   screenNotice: 'mungboki.screenNotice',

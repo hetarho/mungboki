@@ -3,24 +3,12 @@ import type { Dog } from '../domain/dog.ts'
 import type { ActiveWalk } from '../domain/walk/activeWalk.ts'
 import type { Walk } from '../domain/walk/walk.ts'
 import { browserStorage, type KeyValueStorage } from './browserStorage.ts'
+import { memoryStorage } from './memoryStorage.ts'
 import { SCHEMA_VERSION, STORAGE_KEYS } from './storageConfig.ts'
 import { storageActiveWalkRepository } from './storageActiveWalkRepository.ts'
 import { storageDogRepository } from './storageDogRepository.ts'
+import { storageSignInRepository } from './storageSignInRepository.ts'
 import { storageWalkRepository } from './storageWalkRepository.ts'
-
-function memoryStorage() {
-  const items = new Map<string, string>()
-  return {
-    items,
-    getItem: (key: string) => items.get(key) ?? null,
-    setItem: (key: string, value: string) => void items.set(key, value),
-    removeItem: (key: string) => void items.delete(key),
-    key: (index: number) => [...items.keys()][index] ?? null,
-    get length() {
-      return items.size
-    },
-  }
-}
 
 /** Refuses writes to the keys `isFull` picks, as a browser does when its quota is used up. */
 function fullStorage(isFull: (key: string) => boolean = () => true) {
@@ -152,6 +140,39 @@ describe.each(kinds)('stored $kind', ({ key, sample, broken, open }) => {
     const repository = open(browserStorage)
     expect(await repository.load()).toEqual({ ok: false, error: 'unavailable' })
     expect(await repository.save()).toEqual({ ok: false, error: 'unavailable' })
+  })
+})
+
+describe('sign-in state', () => {
+  const signedIn = { ok: true, value: true }
+  const signedOut = { ok: true, value: false }
+
+  it('is kept from sign-in until sign-out', async () => {
+    const storage = memoryStorage()
+    const repository = storageSignInRepository(storage)
+    expect(await repository.isSignedIn()).toEqual(signedOut)
+    await repository.signIn()
+    expect(await storageSignInRepository(storage).isSignedIn()).toEqual(signedIn)
+    expect(JSON.parse(storage.items.get(STORAGE_KEYS.signedIn) ?? 'null')).toEqual({
+      version: SCHEMA_VERSION,
+      data: true,
+    })
+    expect(await repository.signOut()).toEqual({ ok: true, value: undefined })
+    expect(await repository.isSignedIn()).toEqual(signedOut)
+  })
+
+  it.each([
+    ['{', 'invalid'],
+    [envelope(false), 'invalid'],
+    [envelope(true, SCHEMA_VERSION + 1), 'newerVersion'],
+  ])('reports %s as unreadable', async (raw, error) => {
+    const storage = memoryStorage()
+    storage.items.set(STORAGE_KEYS.signedIn, raw)
+    expect(await storageSignInRepository(storage).isSignedIn()).toEqual({ ok: false, error })
+  })
+
+  it('returns a failure when it cannot be saved', async () => {
+    expect(await storageSignInRepository(fullStorage()).signIn()).toEqual({ ok: false, error: 'full' })
   })
 })
 

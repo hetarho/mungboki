@@ -6,16 +6,19 @@ import { resizePhoto } from '../data/imageResize.ts'
 import { storageActiveWalkRepository } from '../data/storageActiveWalkRepository.ts'
 import { storageDogRepository } from '../data/storageDogRepository.ts'
 import { storageScreenNoticeRepository } from '../data/storageScreenNoticeRepository.ts'
+import { storageSignInRepository } from '../data/storageSignInRepository.ts'
 import { storageWalkRepository } from '../data/storageWalkRepository.ts'
 import { keepScreenAwake } from '../data/wakeLock.ts'
 import type { DogRepository, PhotoResizer } from '../domain/dog.ts'
 import type { TimezoneOffsetAt } from '../domain/motivation/localDay.ts'
+import type { SignInRepository } from '../domain/signIn.ts'
 import type { ActiveWalkRepository } from '../domain/walk/activeWalk.ts'
 import type { PositionSource } from '../domain/walk/positionSource.ts'
 import type { ScreenNoticeRepository } from '../domain/walk/screenNotice.ts'
 import type { WalkRepository } from '../domain/walk/walk.ts'
 
 export type Repositories = {
+  signIn: SignInRepository
   dog: DogRepository
   walks: WalkRepository
   activeWalk: ActiveWalkRepository
@@ -24,6 +27,7 @@ export type Repositories = {
 
 /** Defaults to device storage; a test provides its own repositories. */
 export const RepositoriesContext = createContext<Repositories>({
+  signIn: storageSignInRepository(browserStorage),
   dog: storageDogRepository(browserStorage),
   walks: storageWalkRepository(browserStorage),
   activeWalk: storageActiveWalkRepository(browserStorage),
