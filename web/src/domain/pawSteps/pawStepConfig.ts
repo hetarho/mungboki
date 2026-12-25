@@ -7,6 +7,10 @@ export const PAW_STEP_CONFIG = {
    * the distance of any number of steps is computed without rounding error.
    */
   centimetersPerStep: { small: 10, medium: 16, large: 24 } satisfies Record<DogSize, number>,
+  /** The owner's step length, for the comparison with the dog. A starting estimate too. */
+  ownerCentimetersPerStep: 65,
+  /** A shorter walk is not compared with the owner's steps. */
+  minComparedMeters: 100,
   /** 만보: a day with this many paw steps is celebrated. */
   celebratedSteps: 10_000,
   /** What an unknown or empty breed counts as. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GREETINGS } from './greetings.ts'
+import { GREETINGS, nameAsSubject } from './greetings.ts'
 import { selectGreeting } from './selectGreeting.ts'
 import { koreaOffset, koreaTime, walkOn } from './walkFixture.ts'
 
@@ -55,5 +55,15 @@ describe('greeting texts (MOTIVE-1, DESIGN-4)', () => {
     expect(GREETINGS.firstWalk('몽')).toContain('몽이랑')
     expect(GREETINGS.firstWalk('보리')).toContain('보리랑')
     expect(GREETINGS.firstWalk('Coco')).toContain('Coco랑')
+  })
+})
+
+describe('dog name as the subject', () => {
+  it.each([
+    ['콩이', '콩이가'],
+    ['콩', '콩이'],
+    ['Max', 'Max가'],
+  ])('turns %s into %s', (name, subject) => {
+    expect(nameAsSubject(name)).toBe(subject)
   })
 })

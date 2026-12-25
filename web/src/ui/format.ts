@@ -24,9 +24,14 @@ export function formatPace(minutesPerKm: number | undefined): string {
 
 const COUNT_FORMAT = new Intl.NumberFormat('ko-KR')
 
-/** Paw steps with thousands separators, always marked as an estimate (MOTIVE-10). */
+/** The dog's or the owner's steps with thousands separators, always marked as an estimate (MOTIVE-10). */
 export function formatPawSteps(steps: number): string {
   return `약 ${COUNT_FORMAT.format(steps)}`
+}
+
+/** How many times more, with one decimal, marked as an estimate like the steps it comes from. */
+export function formatRatio(ratio: number): string {
+  return `약 ${ratio.toFixed(1)}배`
 }
 
 const DATE_FORMAT = new Intl.DateTimeFormat('ko-KR', {

@@ -3,14 +3,23 @@ const LAST_HANGUL_SYLLABLE = 0xd7a3
 /** Syllables come in blocks of this size per final consonant; the first of each block has none. */
 const FINAL_CONSONANT_COUNT = 28
 
-/** The name with "랑" (with), or "이랑" after a final consonant. */
-export function withName(name: string): string {
+function endsInConsonant(name: string): boolean {
   const last = name.charCodeAt(name.length - 1)
-  const endsInConsonant =
+  return (
     last >= FIRST_HANGUL_SYLLABLE &&
     last <= LAST_HANGUL_SYLLABLE &&
     (last - FIRST_HANGUL_SYLLABLE) % FINAL_CONSONANT_COUNT !== 0
-  return `${name}${endsInConsonant ? '이랑' : '랑'}`
+  )
+}
+
+/** The name with "랑" (with), or "이랑" after a final consonant. */
+export function withName(name: string): string {
+  return `${name}${endsInConsonant(name) ? '이랑' : '랑'}`
+}
+
+/** The name as the subject of a sentence: with "가", or "이" after a final consonant. */
+export function nameAsSubject(name: string): string {
+  return `${name}${endsInConsonant(name) ? '이' : '가'}`
 }
 
 /** One line for each moment (MOTIVE-6). It invites and never scolds (MOTIVE-1, DESIGN-4). */

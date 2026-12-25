@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { dogSizeOfBreed } from './dogSizeOfBreed.ts'
 import { PAW_STEP_CONFIG } from './pawStepConfig.ts'
-import { pawSteps } from './pawSteps.ts'
+import { ownerSteps, pawStepRatio, pawSteps } from './pawSteps.ts'
 
 describe('paw steps of a distance (MOTIVE-10)', () => {
   it.each([
@@ -37,6 +37,41 @@ describe('paw steps of a distance (MOTIVE-10)', () => {
       return pawSteps(meters, size) !== steps || pawSteps(meters - 1e-9, size) !== steps - 1
     })
     expect(wrong).toEqual([])
+  })
+})
+
+describe("the owner's steps beside the dog's (MOTIVE-10)", () => {
+  it.each([
+    [0, 0],
+    [650, 1_000],
+    [1_000, 1_538],
+    [0.65, 1],
+    [0.6499, 0],
+    [1.95, 3],
+    [1.9499, 2],
+  ])('counts %d m as %i finished steps', (meters, steps) => {
+    expect(ownerSteps(meters)).toBe(steps)
+  })
+
+  it('is exact on both sides of every step', () => {
+    const wrong = Array.from({ length: 20_000 }, (_, index) => index + 1).filter((steps) => {
+      const meters = Number(((steps * 65) / 100).toFixed(2))
+      return ownerSteps(meters) !== steps || ownerSteps(meters - 1e-9) !== steps - 1
+    })
+    expect(wrong).toEqual([])
+  })
+
+  it.each([
+    ['small', 6.5],
+    ['medium', 4.1],
+    ['large', 2.7],
+  ] as const)('gives the ratio of a %s dog as %d', (size, ratio) => {
+    expect(pawStepRatio(1_000, size)).toBe(ratio)
+  })
+
+  it('compares from 100 m on', () => {
+    expect(pawStepRatio(100, 'small')).toBe(6.5)
+    expect(pawStepRatio(99.99, 'small')).toBeUndefined()
   })
 })
 

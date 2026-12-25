@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T16:59:45.475Z",
+  "sourceCommit": "7ba5ec39f5e03622517f33391f57c59519af124c",
+  "group": {
+    "id": "yammy-mb7k2q9x-6",
+    "branch": "yammy/mb7k2q9x/6",
+    "status": "active",
+    "createdAt": "2026-12-25T16:57:59.803Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T028"
+    ],
+    "runner": {
+      "id": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T16:58:00.264Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "group": "yammy-mb7k2q9x-6",
+      "taskId": "T028",
+      "tasks": [
+        "T028"
+      ],
+      "lane": null,
+      "owner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9/worker-1",
+      "contributors": [
+        "34d8fb11-c54d-4c54-91e6-1c97348d39d9/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T16:58:00.367Z",
+      "startCommit": "7ba5ec39f5e03622517f33391f57c59519af124c",
+      "verifiedCommit": "1f1b9c4124acbff5dc342d581c4dc4fddc4b8788",
+      "submittedBase": "7ba5ec39f5e03622517f33391f57c59519af124c",
+      "submissionId": "df993044-fe40-4fe7-b85c-8f1ae82d86a0",
+      "submittedAt": "2026-12-25T16:59:18.153Z",
+      "risk": null,
+      "dispatch": {
+        "id": "1da7ea37-06b5-42af-b701-662348f93483",
+        "runner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T16:59:18.543Z",
+        "finishedAt": "2026-12-25T16:59:45.195Z",
+        "error": null,
+        "summary": "T028 승인: 커밋 1f1b9c4는 산책 결과에 보호자와 반려견의 추정 걸음 수 및 비율을 표시하며, 짧은 산책은 기존 표시를 유지합니다. 변경과 요구사항을 검토했고 작업자 검증에서 222개 테스트, 린트, 빌드와 서버 구문 검사가 통과했습니다. 최종 게이트는 코디네이터 호스트에 인계합니다."
+      },
+      "review": {
+        "id": "e7109aef-acbf-4476-8a27-26c474b7bdae",
+        "owner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T028 승인: 커밋 1f1b9c4는 산책 결과에 보호자와 반려견의 추정 걸음 수 및 비율을 표시하며, 짧은 산책은 기존 표시를 유지합니다. 변경과 요구사항을 검토했고 작업자 검증에서 222개 테스트, 린트, 빌드와 서버 구문 검사가 통과했습니다. 최종 게이트는 코디네이터 호스트에 인계합니다.",
+        "findings": [],
+        "commit": "1f1b9c4124acbff5dc342d581c4dc4fddc4b8788",
+        "baseCommit": "7ba5ec39f5e03622517f33391f57c59519af124c",
+        "submissionId": "df993044-fe40-4fe7-b85c-8f1ae82d86a0",
+        "createdAt": "2026-12-25T16:59:18.394Z",
+        "finishedAt": "2026-12-25T16:59:45.177Z"
+      },
+      "steps": [
+        {
+          "taskId": "T028",
+          "commit": "1f1b9c4124acbff5dc342d581c4dc4fddc4b8788",
+          "at": "2026-12-25T16:59:18.141Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T16:59:14.564Z",
+              "finishedAt": "2026-12-25T16:59:18.064Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T16:59:14.564Z",
+          "finishedAt": "2026-12-25T16:59:18.064Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 605,
+      "at": "2026-12-25T16:57:59.829Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-6",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-mb7k2q9x-6",
+        "branch": "yammy/mb7k2q9x/6",
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:57:59.803Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T028"
+        ]
+      }
+    },
+    {
+      "sequence": 606,
+      "at": "2026-12-25T16:57:59.879Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-6",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 607,
+      "at": "2026-12-25T16:58:00.274Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-6",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:58:00.264Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 608,
+      "at": "2026-12-25T16:58:00.367Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "4a0dd987-6270-497a-aa84-708f8585eea6",
+        "group": "yammy-mb7k2q9x-6",
+        "taskId": "T028",
+        "tasks": [
+          "T028"
+        ],
+        "lane": null,
+        "owner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9/worker-1",
+        "contributors": [
+          "34d8fb11-c54d-4c54-91e6-1c97348d39d9/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:58:00.367Z",
+        "startCommit": "7ba5ec39f5e03622517f33391f57c59519af124c"
+      }
+    },
+    {
+      "sequence": 609,
+      "at": "2026-12-25T16:58:03.878Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 610,
+      "at": "2026-12-25T16:58:04.158Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "50e8c519-1b4c-42ca-be6a-dccf637d8d8b",
+          "runner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:58:04.158Z"
+        }
+      }
+    },
+    {
+      "sequence": 611,
+      "at": "2026-12-25T16:58:04.180Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "50e8c519-1b4c-42ca-be6a-dccf637d8d8b",
+          "runner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:58:04.158Z"
+        }
+      }
+    },
+    {
+      "sequence": 612,
+      "at": "2026-12-25T16:59:14.289Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 613,
+      "at": "2026-12-25T16:59:14.445Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 614,
+      "at": "2026-12-25T16:59:14.486Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 615,
+      "at": "2026-12-25T16:59:18.153Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "1f1b9c4124acbff5dc342d581c4dc4fddc4b8788",
+        "submittedBase": "7ba5ec39f5e03622517f33391f57c59519af124c",
+        "submissionId": "df993044-fe40-4fe7-b85c-8f1ae82d86a0",
+        "submittedAt": "2026-12-25T16:59:18.153Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T028",
+            "commit": "1f1b9c4124acbff5dc342d581c4dc4fddc4b8788",
+            "at": "2026-12-25T16:59:18.141Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:59:14.564Z",
+                "finishedAt": "2026-12-25T16:59:18.064Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:59:14.564Z",
+            "finishedAt": "2026-12-25T16:59:18.064Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 616,
+      "at": "2026-12-25T16:59:18.171Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "50e8c519-1b4c-42ca-be6a-dccf637d8d8b",
+          "runner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:58:04.158Z",
+          "finishedAt": "2026-12-25T16:59:18.171Z",
+          "error": null,
+          "summary": "T028 구현 완료. 100 m 이상 걸은 산책의 결과 화면에 \"보호자 약 1,538보 · 콩이 약 10,000 멍보\"와 \"콩이가 보호자보다 약 6.5배 더 많이 디뎠어요!\"가 나옵니다. 100 m 미만이면 지금처럼 멍보만 보입니다.\n\n- 계산: 보호자 걸음은 기존 멍보와 같은 방식으로 세어, 0.65 m의 배수에서도 소수 오차로 한 걸음을 잃지 않습니다. 보폭 0.65 m와 기준 100 m는 pawStepConfig.ts에 있습니다.\n- 저장: web/src/data/는 수정하지 않았고 새로 저장하는 값도 없습니다.\n- 확인: vibe check --tier task로 lint와 관련 테스트 160개(13개 파일)가 통과했고, 타입 검사(tsc)에도 오류가 없습니다. spec lint는 오류 없이 cfg level 미정 경고 1건만 나왔고, 이 태스크와는 무관합니다.\n- 미확인: 빌드, 전체 테스트, 서버 문법 검사는 돌리지 않았고 공동 최종 관문에 넘깁니다. 화면 배치는 브라우저에서 보지 않았습니다.\n- 참고: 결과 카드에 강아지 멍보가 기존 줄과 비교 줄에 두 번 나옵니다."
+        }
+      }
+    },
+    {
+      "sequence": 617,
+      "at": "2026-12-25T16:59:18.394Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e7109aef-acbf-4476-8a27-26c474b7bdae",
+          "owner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9/reviewer-1",
+          "status": "reviewing",
+          "commit": "1f1b9c4124acbff5dc342d581c4dc4fddc4b8788",
+          "baseCommit": "7ba5ec39f5e03622517f33391f57c59519af124c",
+          "submissionId": "df993044-fe40-4fe7-b85c-8f1ae82d86a0",
+          "createdAt": "2026-12-25T16:59:18.394Z"
+        }
+      }
+    },
+    {
+      "sequence": 618,
+      "at": "2026-12-25T16:59:18.543Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "1da7ea37-06b5-42af-b701-662348f93483",
+          "runner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:59:18.543Z"
+        }
+      }
+    },
+    {
+      "sequence": 619,
+      "at": "2026-12-25T16:59:18.563Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "1da7ea37-06b5-42af-b701-662348f93483",
+          "runner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:59:18.543Z"
+        }
+      }
+    },
+    {
+      "sequence": 620,
+      "at": "2026-12-25T16:59:45.177Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e7109aef-acbf-4476-8a27-26c474b7bdae",
+          "owner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T028 승인: 커밋 1f1b9c4는 산책 결과에 보호자와 반려견의 추정 걸음 수 및 비율을 표시하며, 짧은 산책은 기존 표시를 유지합니다. 변경과 요구사항을 검토했고 작업자 검증에서 222개 테스트, 린트, 빌드와 서버 구문 검사가 통과했습니다. 최종 게이트는 코디네이터 호스트에 인계합니다.",
+          "findings": [],
+          "commit": "1f1b9c4124acbff5dc342d581c4dc4fddc4b8788",
+          "baseCommit": "7ba5ec39f5e03622517f33391f57c59519af124c",
+          "submissionId": "df993044-fe40-4fe7-b85c-8f1ae82d86a0",
+          "createdAt": "2026-12-25T16:59:18.394Z",
+          "finishedAt": "2026-12-25T16:59:45.177Z"
+        }
+      }
+    },
+    {
+      "sequence": 621,
+      "at": "2026-12-25T16:59:45.195Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "1da7ea37-06b5-42af-b701-662348f93483",
+          "runner": "34d8fb11-c54d-4c54-91e6-1c97348d39d9",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:59:18.543Z",
+          "finishedAt": "2026-12-25T16:59:45.195Z",
+          "error": null,
+          "summary": "T028 승인: 커밋 1f1b9c4는 산책 결과에 보호자와 반려견의 추정 걸음 수 및 비율을 표시하며, 짧은 산책은 기존 표시를 유지합니다. 변경과 요구사항을 검토했고 작업자 검증에서 222개 테스트, 린트, 빌드와 서버 구문 검사가 통과했습니다. 최종 게이트는 코디네이터 호스트에 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 622,
+      "at": "2026-12-25T16:59:45.258Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-6",
+      "attemptId": "4a0dd987-6270-497a-aa84-708f8585eea6",
+      "taskId": "T028",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

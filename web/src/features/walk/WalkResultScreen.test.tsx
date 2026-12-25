@@ -124,6 +124,21 @@ describe('walk result (WALK-8)', () => {
   })
 
   it.each([
+    { meters: 100, breed: undefined, owner: '153', dog: '1,000', ratio: '6.5' },
+    { meters: 1_000, breed: '비글', owner: '1,538', dog: '6,250', ratio: '4.1' },
+  ])("sets the owner's steps beside the dog's over $meters m", async ({ meters, breed, owner, dog, ratio }) => {
+    await open([walk(meters)], undefined, breed)
+    expect(shows(`보호자 약 ${owner}보 · 콩 약 ${dog} 멍보`)).toBe(true)
+    expect(shows(`콩이 보호자보다 약 ${ratio}배 더 많이 디뎠어요!`)).toBe(true)
+  })
+
+  it('compares nothing on a walk shorter than 100 m', async () => {
+    await open([walk(99)])
+    expect(stat('이번 산책 멍보')).toBe('약 990')
+    expect(shows(/보호자/)).toBe(false)
+  })
+
+  it.each([
     { why: 'the day is just short of it', walks: [walk(600, 24, 8), walk(399)], breed: undefined },
     { why: 'a larger dog takes fewer steps', walks: [walk(1_000)], breed: '비글' },
     { why: 'only an earlier day reached it', walks: [walk(1_200, 23)], breed: undefined },
