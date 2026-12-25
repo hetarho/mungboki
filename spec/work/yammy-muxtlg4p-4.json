@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T06:08:16.446Z",
-  "sourceCommit": "8333ad28daa262e82a330d48db774234a7d1f1c5",
+  "snapshotAt": "2026-12-25T06:10:08.871Z",
+  "sourceCommit": "56c255f8633413f4af93b54ca193f9a929b062d0",
   "group": {
     "id": "yammy-muxtlg4p-4",
     "branch": "yammy/muxtlg4p/4",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T014"
     ],
+    "runner": {
+      "id": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T06:08:42.149Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "8e4cf3b6-00cb-443d-b434-793ec961ce56",
       "adapter": "builtin",
@@ -56,23 +82,14 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T014",
-      "title": "Walk result celebration artwork",
-      "dep": [
-        "T009"
-      ],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
@@ -82,27 +99,67 @@
         "T014"
       ],
       "lane": null,
-      "owner": "8e4cf3b6-00cb-443d-b434-793ec961ce56/worker-1",
+      "owner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b/worker-1",
       "contributors": [
-        "8e4cf3b6-00cb-443d-b434-793ec961ce56/worker-1"
+        "8e4cf3b6-00cb-443d-b434-793ec961ce56/worker-1",
+        "4e189ec1-f1cc-4596-8500-9d80cdbbd62b/worker-1"
       ],
-      "status": "blocked",
-      "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-muxtlg4p-4-T014-d067ab05 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/muxtlg4p/4",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-25T06:00:58.769Z",
       "startCommit": "b737b24c8c39b03b3395bf370d6ed6b95b34ee66",
+      "verifiedCommit": "ea4c86feef51a46024dffe1dab9752fe521b6315",
+      "submittedBase": "56c255f8633413f4af93b54ca193f9a929b062d0",
+      "submissionId": "f5a1b063-a863-47ea-87cd-700de0d022ed",
+      "submittedAt": "2026-12-25T06:09:45.752Z",
+      "risk": null,
       "dispatch": {
-        "id": "eece6bc4-efa5-47a1-afae-29848c6e4a62",
-        "runner": "8e4cf3b6-00cb-443d-b434-793ec961ce56",
-        "role": "worker",
+        "id": "fc68cc0e-6188-453b-a491-f7e92597a2e4",
+        "runner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "codex",
-        "model": "gpt-6.2-sol",
+        "provider": "claude",
+        "model": "opus",
         "status": "finished",
-        "startedAt": "2026-12-25T06:01:02.516Z",
-        "finishedAt": "2026-12-25T06:05:15.736Z",
+        "startedAt": "2026-12-25T06:09:45.964Z",
+        "finishedAt": "2026-12-25T06:10:08.656Z",
         "error": null,
-        "summary": "T014에 Codex로 생성한 1200×600 WebP 삽화 3장을 추가했습니다. 결과 화면은 기존 헤드라인 분기에 맞는 정적 삽화 한 장을 중앙 정렬한 제목 위에 표시합니다. 린트, 타입 검사, 서버 구문 검사와 삽화 검증을 통과했습니다. 영향 범위 테스트 51건 중 49건이 통과했고, 빈 대체 텍스트를 도장 식별에 쓰는 기존 테스트 2건이 새 삽화 때문에 실패했습니다. 구현과 생성 프롬프트는 작업 파일에 보존했습니다. 빌드, 전체 테스트, 통합 검증은 공동 최종 관문으로 이관했습니다."
-      }
+        "summary": "T014 (ea4c86f against 56c255f) meets its acceptance criteria.\n- Images: I viewed all three. They keep the T009 dog and style and show the required scenes: leaping with joy, sitting proud, and sniffing a flower with equal warmth. Each is a 1200x600 WebP of 100-107 kB, under the size budget.\n- Result screen: one shared branch now returns both picture and headline, in the same order as before (goalMet, then earnsStamp), with wording unchanged. The picture sits above a centred 1.25rem h2. Stats, map, goal progress, stamp card, home action and missing-walk state are untouched.\n- Tests: the two stamp tests only narrow their image query to the stamp card and keep every assertion, as the amended acceptance allows. The new cases check which picture each outcome shows.\n- Constraints: no motion, SVG or dependency was added, and only checkboxes and the result section changed in the task file.\n- Evidence: I did not rerun the checks. The recorded host verification of this exact commit shows lint, build, 172 tests and the server syntax check passing. The look on a real phone has not been checked and stays with the owner; the final gate stays with the coordinator."
+      },
+      "review": {
+        "id": "d1179b0c-fc48-4141-8c96-fc69e116b01b",
+        "owner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T014 (ea4c86f against 56c255f) meets its acceptance criteria.\n- Images: I viewed all three. They keep the T009 dog and style and show the required scenes: leaping with joy, sitting proud, and sniffing a flower with equal warmth. Each is a 1200x600 WebP of 100-107 kB, under the size budget.\n- Result screen: one shared branch now returns both picture and headline, in the same order as before (goalMet, then earnsStamp), with wording unchanged. The picture sits above a centred 1.25rem h2. Stats, map, goal progress, stamp card, home action and missing-walk state are untouched.\n- Tests: the two stamp tests only narrow their image query to the stamp card and keep every assertion, as the amended acceptance allows. The new cases check which picture each outcome shows.\n- Constraints: no motion, SVG or dependency was added, and only checkboxes and the result section changed in the task file.\n- Evidence: I did not rerun the checks. The recorded host verification of this exact commit shows lint, build, 172 tests and the server syntax check passing. The look on a real phone has not been checked and stays with the owner; the final gate stays with the coordinator.",
+        "findings": [],
+        "commit": "ea4c86feef51a46024dffe1dab9752fe521b6315",
+        "baseCommit": "56c255f8633413f4af93b54ca193f9a929b062d0",
+        "submissionId": "f5a1b063-a863-47ea-87cd-700de0d022ed",
+        "createdAt": "2026-12-25T06:09:45.865Z",
+        "finishedAt": "2026-12-25T06:10:08.650Z"
+      },
+      "steps": [
+        {
+          "taskId": "T014",
+          "commit": "ea4c86feef51a46024dffe1dab9752fe521b6315",
+          "at": "2026-12-25T06:09:45.745Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T06:09:42.302Z",
+              "finishedAt": "2026-12-25T06:09:45.684Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T06:09:42.302Z",
+          "finishedAt": "2026-12-25T06:09:45.684Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -456,6 +513,350 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 188,
+      "at": "2026-12-25T06:08:41.745Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 189,
+      "at": "2026-12-25T06:08:42.153Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-4",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T06:08:42.149Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 190,
+      "at": "2026-12-25T06:08:42.164Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b/worker-1",
+        "contributors": [
+          "8e4cf3b6-00cb-443d-b434-793ec961ce56/worker-1",
+          "4e189ec1-f1cc-4596-8500-9d80cdbbd62b/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 191,
+      "at": "2026-12-25T06:08:42.430Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "994190da-e31c-4820-ad52-d242d997bdaa",
+          "runner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:08:42.430Z"
+        }
+      }
+    },
+    {
+      "sequence": 192,
+      "at": "2026-12-25T06:08:42.443Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "994190da-e31c-4820-ad52-d242d997bdaa",
+          "runner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T06:08:42.430Z"
+        }
+      }
+    },
+    {
+      "sequence": 193,
+      "at": "2026-12-25T06:09:42.121Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 194,
+      "at": "2026-12-25T06:09:42.228Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 195,
+      "at": "2026-12-25T06:09:42.245Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 196,
+      "at": "2026-12-25T06:09:45.752Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "ea4c86feef51a46024dffe1dab9752fe521b6315",
+        "submittedBase": "56c255f8633413f4af93b54ca193f9a929b062d0",
+        "submissionId": "f5a1b063-a863-47ea-87cd-700de0d022ed",
+        "submittedAt": "2026-12-25T06:09:45.752Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T014",
+            "commit": "ea4c86feef51a46024dffe1dab9752fe521b6315",
+            "at": "2026-12-25T06:09:45.745Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T06:09:42.302Z",
+                "finishedAt": "2026-12-25T06:09:45.684Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T06:09:42.302Z",
+            "finishedAt": "2026-12-25T06:09:45.684Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 197,
+      "at": "2026-12-25T06:09:45.758Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "994190da-e31c-4820-ad52-d242d997bdaa",
+          "runner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:08:42.430Z",
+          "finishedAt": "2026-12-25T06:09:45.758Z",
+          "error": null,
+          "summary": "T014를 완료했습니다. 산책 결과에 맞는 강아지 삽화 한 장을 중앙 정렬한 제목 위에 표시합니다. 기존 도장 테스트 두 건은 모든 단언을 유지하면서 이미지 조회 범위만 도장 카드로 좁혔습니다. 영향받는 테스트 51건, 타입 검사, 린트, 서버 구문 검사가 모두 통과했습니다. 빌드, 전체 테스트, 통합 검증은 공동 최종 관문으로 이관했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 198,
+      "at": "2026-12-25T06:09:45.865Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "d1179b0c-fc48-4141-8c96-fc69e116b01b",
+          "owner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b/reviewer-1",
+          "status": "reviewing",
+          "commit": "ea4c86feef51a46024dffe1dab9752fe521b6315",
+          "baseCommit": "56c255f8633413f4af93b54ca193f9a929b062d0",
+          "submissionId": "f5a1b063-a863-47ea-87cd-700de0d022ed",
+          "createdAt": "2026-12-25T06:09:45.865Z"
+        }
+      }
+    },
+    {
+      "sequence": 199,
+      "at": "2026-12-25T06:09:45.964Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "fc68cc0e-6188-453b-a491-f7e92597a2e4",
+          "runner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:09:45.964Z"
+        }
+      }
+    },
+    {
+      "sequence": 200,
+      "at": "2026-12-25T06:09:45.974Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "fc68cc0e-6188-453b-a491-f7e92597a2e4",
+          "runner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T06:09:45.964Z"
+        }
+      }
+    },
+    {
+      "sequence": 201,
+      "at": "2026-12-25T06:10:08.651Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "d1179b0c-fc48-4141-8c96-fc69e116b01b",
+          "owner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T014 (ea4c86f against 56c255f) meets its acceptance criteria.\n- Images: I viewed all three. They keep the T009 dog and style and show the required scenes: leaping with joy, sitting proud, and sniffing a flower with equal warmth. Each is a 1200x600 WebP of 100-107 kB, under the size budget.\n- Result screen: one shared branch now returns both picture and headline, in the same order as before (goalMet, then earnsStamp), with wording unchanged. The picture sits above a centred 1.25rem h2. Stats, map, goal progress, stamp card, home action and missing-walk state are untouched.\n- Tests: the two stamp tests only narrow their image query to the stamp card and keep every assertion, as the amended acceptance allows. The new cases check which picture each outcome shows.\n- Constraints: no motion, SVG or dependency was added, and only checkboxes and the result section changed in the task file.\n- Evidence: I did not rerun the checks. The recorded host verification of this exact commit shows lint, build, 172 tests and the server syntax check passing. The look on a real phone has not been checked and stays with the owner; the final gate stays with the coordinator.",
+          "findings": [],
+          "commit": "ea4c86feef51a46024dffe1dab9752fe521b6315",
+          "baseCommit": "56c255f8633413f4af93b54ca193f9a929b062d0",
+          "submissionId": "f5a1b063-a863-47ea-87cd-700de0d022ed",
+          "createdAt": "2026-12-25T06:09:45.865Z",
+          "finishedAt": "2026-12-25T06:10:08.650Z"
+        }
+      }
+    },
+    {
+      "sequence": 202,
+      "at": "2026-12-25T06:10:08.656Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "fc68cc0e-6188-453b-a491-f7e92597a2e4",
+          "runner": "4e189ec1-f1cc-4596-8500-9d80cdbbd62b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:09:45.964Z",
+          "finishedAt": "2026-12-25T06:10:08.656Z",
+          "error": null,
+          "summary": "T014 (ea4c86f against 56c255f) meets its acceptance criteria.\n- Images: I viewed all three. They keep the T009 dog and style and show the required scenes: leaping with joy, sitting proud, and sniffing a flower with equal warmth. Each is a 1200x600 WebP of 100-107 kB, under the size budget.\n- Result screen: one shared branch now returns both picture and headline, in the same order as before (goalMet, then earnsStamp), with wording unchanged. The picture sits above a centred 1.25rem h2. Stats, map, goal progress, stamp card, home action and missing-walk state are untouched.\n- Tests: the two stamp tests only narrow their image query to the stamp card and keep every assertion, as the amended acceptance allows. The new cases check which picture each outcome shows.\n- Constraints: no motion, SVG or dependency was added, and only checkboxes and the result section changed in the task file.\n- Evidence: I did not rerun the checks. The recorded host verification of this exact commit shows lint, build, 172 tests and the server syntax check passing. The look on a real phone has not been checked and stays with the owner; the final gate stays with the coordinator."
+        }
+      }
+    },
+    {
+      "sequence": 203,
+      "at": "2026-12-25T06:10:08.689Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-4",
+      "attemptId": "d067ab05-88aa-438f-8f39-db6e9dd56ac6",
+      "taskId": "T014",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

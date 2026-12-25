@@ -2,6 +2,9 @@ import defaultDog from '../assets/default-dog.webp'
 import earnedStamp from '../assets/earned-stamp.webp'
 import historyEmpty from '../assets/history-empty.webp'
 import homeHero from '../assets/home-hero.webp'
+import resultGoalMet from '../assets/result-goal-met.webp'
+import resultShortWalk from '../assets/result-short-walk.webp'
+import resultStampEarned from '../assets/result-stamp-earned.webp'
 import styles from './Artwork.module.css'
 
 const artwork = {
@@ -9,6 +12,9 @@ const artwork = {
   earnedStamp: { src: earnedStamp, width: 56, height: 56 },
   historyEmpty: { src: historyEmpty, width: 400, height: 200 },
   homeHero: { src: homeHero, width: 400, height: 200 },
+  resultGoalMet: { src: resultGoalMet, width: 400, height: 200 },
+  resultShortWalk: { src: resultShortWalk, width: 400, height: 200 },
+  resultStampEarned: { src: resultStampEarned, width: 400, height: 200 },
 } as const
 
 type ArtworkProps = {

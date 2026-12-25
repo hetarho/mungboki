@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import { pointAt } from '../../domain/walk/trackPointFixture.ts'
@@ -52,6 +52,12 @@ const shows = (text: string | RegExp) => screen.queryByText(text) !== null
 const stat = (label: string) => screen.getByText(label).nextElementSibling?.textContent
 const progress = () => screen.getByRole('progressbar').getAttribute('aria-valuenow')
 
+function stampCard(message: string) {
+  const card = screen.getByText(message).closest('section')
+  if (!card) throw new Error('Missing stamp card')
+  return within(card)
+}
+
 describe('walk result (WALK-8)', () => {
   it('shows the numbers, the route and the stamp earned short of the goal', async () => {
     const { onDone } = await open([walk(505)])
@@ -63,8 +69,9 @@ describe('walk result (WALK-8)', () => {
     expect(shows('오늘 목표 0.50 / 1.00 km · 50%')).toBe(true)
     expect(progress()).toBe('50')
     expect(shows('목표 달성!')).toBe(false)
-    expect(shows('오늘 도장을 받았어요!')).toBe(true)
-    expect(screen.getByAltText('')).toBeDefined()
+    const stampMessage = '오늘 도장을 받았어요!'
+    expect(shows(stampMessage)).toBe(true)
+    expect(stampCard(stampMessage).getByAltText('')).toBeDefined()
     expect(shows('콩이랑 즐거운 산책이었어요!')).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: '홈으로' }))
     expect(onDone).toHaveBeenCalledOnce()
@@ -83,8 +90,9 @@ describe('walk result (WALK-8)', () => {
     await open([walk(120)])
     expect(shows('짧게 바람 쐬고 왔네요. 콩이랑 나간 것만으로도 좋아요!')).toBe(true)
     expect(shows(/도장을 받았어요/)).toBe(false)
-    expect(screen.queryByAltText('')).toBeNull()
-    expect(shows('도장은 하루에 모두 합쳐 0.30 km를 걸으면 받아요.')).toBe(true)
+    const stampHint = '도장은 하루에 모두 합쳐 0.30 km를 걸으면 받아요.'
+    expect(stampCard(stampHint).queryByAltText('')).toBeNull()
+    expect(shows(stampHint)).toBe(true)
   })
 
   it('has no route to draw for a walk that never moved', async () => {
@@ -110,5 +118,22 @@ describe('walk result (WALK-8)', () => {
     await open([walk(500)], 'gone')
     expect(shows('산책 기록을 찾지 못했어요.')).toBe(true)
     expect(screen.getByRole('button', { name: '홈으로' })).toBeDefined()
+  })
+})
+
+describe('walk result artwork', () => {
+  it.each([
+    ['goal met', [walk(700, 24, 8), walk(400)], 'result-goal-met.webp'],
+    ['stamp earned', [walk(505)], 'result-stamp-earned.webp'],
+    ['short walk on a stamped day', [walk(200, 24, 8), walk(150)], 'result-short-walk.webp'],
+  ] as const)('shows one celebration for %s', async (_outcome, walks, expected) => {
+    await open([...walks])
+
+    const celebrationImages = screen
+      .getAllByAltText('')
+      .map((image) => image.getAttribute('src')?.split('/').at(-1))
+      .filter((filename) => filename?.startsWith('result-'))
+
+    expect(celebrationImages).toEqual([expected])
   })
 })

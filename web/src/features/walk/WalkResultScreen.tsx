@@ -61,18 +61,32 @@ export function WalkResultScreen({
     localDayOf(walk.startedAt, timezoneOffsetAt) === localDayOf(now(), timezoneOffsetAt)
   const dayName = isToday ? '오늘' : '이날'
 
-  function headline() {
-    if (day.goalMet) return `${withName(dogName)} ${dayName} 목표를 다 걸었어요. 정말 멋져요!`
-    if (!earnsStamp(walk.distanceMeters)) {
-      return `짧게 바람 쐬고 왔네요. ${withName(dogName)} 나간 것만으로도 좋아요!`
+  function celebration() {
+    if (day.goalMet) {
+      return {
+        artwork: 'resultGoalMet',
+        headline: `${withName(dogName)} ${dayName} 목표를 다 걸었어요. 정말 멋져요!`,
+      } as const
     }
-    return `${withName(dogName)} 즐거운 산책이었어요!`
+    if (!earnsStamp(walk.distanceMeters)) {
+      return {
+        artwork: 'resultShortWalk',
+        headline: `짧게 바람 쐬고 왔네요. ${withName(dogName)} 나간 것만으로도 좋아요!`,
+      } as const
+    }
+    return {
+      artwork: 'resultStampEarned',
+      headline: `${withName(dogName)} 즐거운 산책이었어요!`,
+    } as const
   }
+
+  const { artwork, headline } = celebration()
 
   return (
     <Screen title="산책 결과">
       <Card highlighted>
-        <strong>{headline()}</strong>
+        <Artwork name={artwork} className={styles.celebrationArtwork} />
+        <h2 className={styles.headline}>{headline}</h2>
       </Card>
       <Card>
         <p className={styles.date}>{formatDate(walk.startedAt)}</p>

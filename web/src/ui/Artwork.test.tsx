@@ -17,6 +17,9 @@ it.each([
   ['homeHero', 'home-hero.webp'],
   ['historyEmpty', 'history-empty.webp'],
   ['earnedStamp', 'earned-stamp.webp'],
+  ['resultGoalMet', 'result-goal-met.webp'],
+  ['resultShortWalk', 'result-short-walk.webp'],
+  ['resultStampEarned', 'result-stamp-earned.webp'],
 ] as const)('resolves %s to a shipped raster file within the budget', (name, filename) => {
   render(<Artwork name={name} alt="강아지 삽화" />)
 
