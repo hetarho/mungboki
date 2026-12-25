@@ -46,10 +46,10 @@
       "host": "srv2304254",
       "device": "srv2304254",
       "branch": "gusta-session-start-lgn7mb2k-404bf6a4",
-      "head": "adf160a379281a37cd7cfbb0b873892f9702f1f2",
+      "head": "869424f5dafa0294a118e7df5a4276c54808b4ea",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-25T19:22:47.453Z",
+      "status": "working",
+      "at": "2026-12-25T19:23:16.342Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "unfinished"
