@@ -1,0 +1,65 @@
+/* Each picture is two masks cut from one drawing: the ink line and the coloured part. */
+.artwork {
+  position: relative;
+  width: 100%;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.ink {
+  background: var(--color-ink);
+}
+
+.primary {
+  background: var(--color-primary);
+}
+
+/* Each ratio is the pixel size of that picture's mask files. */
+.dogAvatar {
+  aspect-ratio: 279 / 288;
+}
+
+.dogAvatar .ink {
+  -webkit-mask-image: url(../assets/dogAvatar.line.png);
+  mask-image: url(../assets/dogAvatar.line.png);
+}
+
+.dogAvatar .primary {
+  -webkit-mask-image: url(../assets/dogAvatar.accent.png);
+  mask-image: url(../assets/dogAvatar.accent.png);
+}
+
+.dogWalking {
+  aspect-ratio: 782 / 531;
+}
+
+.dogWalking .ink {
+  -webkit-mask-image: url(../assets/dogWalking.line.png);
+  mask-image: url(../assets/dogWalking.line.png);
+}
+
+.dogWalking .primary {
+  -webkit-mask-image: url(../assets/dogWalking.accent.png);
+  mask-image: url(../assets/dogWalking.accent.png);
+}
+
+.logo {
+  aspect-ratio: 860 / 300;
+}
+
+.logo .ink {
+  -webkit-mask-image: url(../assets/logo.line.png);
+  mask-image: url(../assets/logo.line.png);
+}
+
+.logo .primary {
+  -webkit-mask-image: url(../assets/logo.accent.png);
+  mask-image: url(../assets/logo.accent.png);
+}
