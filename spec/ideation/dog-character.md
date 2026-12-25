@@ -21,7 +21,13 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - [x] Logos P1 and P2 (all syllables joined, ㅁ turning brown on its right side) ← owner chose P3
 - [o] Primary colour is a green ← owner: the first ten candidates look like default Google apps, not refined
 - [x] Primary colour candidates of the first round: orange #e9773a (current), terracotta #c2543a, honey yellow #e2a41f, grass green #5c9a4a, forest green #2f6b4f, sky blue #3a8fd0, sunset coral #ea6a5a, ballpoint blue #2f4fb5, leash red #d2423a, pen brown #3b2a20 ← owner: they look like default Google apps
-- [?] Which green: six muted candidates compared on a login-page mock with the P3 logo, on a warm grey #f4f2ee or cool grey #eff1f4 background — moss olive #6b7a3c, sage #5f8468, jade #2f8a70, pine forest #2d5f47, evergreen #1e5952, matcha #8a9f45. The two dark greens are close in lightness to the pen brown, so the logo's coloured leash separates less
+- [o] Primary colour is matcha green, lighter than the first candidate #8a9f45 ← owner: dark text must read well on it
+- [?] How much lighter: #8a9f45 (as shown, brown text 4.6:1), #9db353 (5.9:1, recommended) or #aec466 (7.1:1); lighter steps fade on thin lines over the grey background (2.6, 2.1, 1.7:1)
+- [x] Greens moss olive #6b7a3c, sage #5f8468, jade #2f8a70, pine forest #2d5f47, evergreen #1e5952 ← owner chose matcha
+- [o] Background is warm grey #f4f2ee ← owner decided
+- [o] UI is led by dark brown; hierarchy comes from tonal steps of that brown, not from extra colours ← owner: it should look refined
+- [o] The primary colour is used on at most three places per screen unless the case is special; text on it is dark brown ← owner: the primary colour must not be overused
+- [x] Cool grey background #eff1f4 and per-colour paper tints ← owner chose warm grey
 - [x] Painterly gouache and crayon picture-book illustrations (Yammy muxtlg4p candidates 1, 4, 5, 6, 7) ← owner: they look AI-made
 - [x] Flat sticker, pixel art and geometric logo mascots (round 1 a, d, e) ← owner kept only the hand-drawn-looking styles
 - [x] Round minimal blobs and clean monoline (round 1 b, f; round 2 01-04, 07-10) ← owner liked only the pen doodles of rounds 1 and 2
@@ -43,6 +49,8 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - [?] ARCH: ARCH-8 says generated high-quality raster; a flat mascot may suit vector output, to be decided with the kept candidate
 
 ## open
+- Which brown tonal steps become tokens? The mock uses #3b2a20, #5c483b, #7a685b, #b9aca1, #e4ddd5; the owner has not reviewed the values.
+- What counts as a special case that may exceed three primary-colour places per screen?
 - Does P3 replace L1 as the horizontal logo, and what is the square app icon now: L3 as kept, or a stacked version redrawn in the P3 hand?
 - Which primary color is kept? It replaces DESIGN-2 `accent` and decides the accent stroke of every picture and of both logos.
 - Which kept breed stands where one picture is needed (default avatar, Home hero, History empty state, stamp)?
