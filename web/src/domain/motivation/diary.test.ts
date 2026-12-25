@@ -122,22 +122,30 @@ describe('diary of a record with gaps (MOTIVE-11)', () => {
   const withGaps = (changes: Parameters<typeof walk>[0], ...walks: CountedWalk[]) =>
     diarySituation(walk(changes), { walks, complete: false }, koreaOffset)
 
-  it('claims no first, farthest or goal-completing walk', () => {
+  it('claims no first or farthest walk', () => {
     expect(withGaps({})).toBe('afternoon')
     expect(withGaps({ distanceMeters: 1_900 }, walkOn(20, 1_000))).toBe('afternoon')
-    expect(withGaps({ distanceMeters: 2_000 }, before)).toBe('afternoon')
   })
 
-  it('still tells what the walk and the readable walks show', () => {
+  it('applies the other rules as usual', () => {
+    expect(withGaps({ distanceMeters: 2_000 }, walkOn(20, 1_000))).toBe('goalMet')
+    expect(withGaps({ distanceMeters: 1_500 }, walkOn(24, 300, 8))).toBe('again')
     expect(withGaps({ distanceMeters: 100 })).toBe('short')
-    expect(withGaps({ distanceMeters: 2_000 }, walkOn(24, 300, 8))).toBe('again')
   })
 
-  it('has gaps when a walk or the whole list cannot be read', () => {
+  it('uses only the rules that need the walk alone when the list cannot be read', () => {
+    const alone = (changes: Parameters<typeof walk>[0]) =>
+      diarySituation(walk(changes), null, koreaOffset)
+    expect(alone({ distanceMeters: 2_000 })).toBe('afternoon')
+    expect(alone({ distanceMeters: 100 })).toBe('short')
+    expect(alone({ hour: 21 })).toBe('night')
+  })
+
+  it('is told from the list by its unreadable walks', () => {
     const unreadable = [{ id: '1', error: 'invalid' as const }]
-    expect(diaryRecordOf({ ok: true, value: { walks: [], unreadable: [] } }).complete).toBe(true)
-    expect(diaryRecordOf({ ok: true, value: { walks: [], unreadable } }).complete).toBe(false)
-    expect(diaryRecordOf({ ok: false, error: 'invalid' })).toEqual({ walks: [], complete: false })
+    expect(diaryRecordOf({ ok: true, value: { walks: [], unreadable: [] } })?.complete).toBe(true)
+    expect(diaryRecordOf({ ok: true, value: { walks: [], unreadable } })?.complete).toBe(false)
+    expect(diaryRecordOf({ ok: false, error: 'invalid' })).toBeNull()
   })
 })
 

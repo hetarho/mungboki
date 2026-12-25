@@ -11,39 +11,41 @@ import { timeOfDay } from './selectGreeting.ts'
 /** What the dog knows of the walk it writes about. */
 export type DiaryWalk = Omit<Walk, 'route'>
 
-/** The saved walks as far as they could be read. */
+/** The saved walks as far as they could be read, or `null` when the list itself could not be. */
 export type DiaryRecord = {
   walks: readonly CountedWalk[]
   /** Whether every saved walk is among `walks`. */
   complete: boolean
-}
+} | null
 
 export function diaryRecordOf(list: Result<WalkList, StorageError>): DiaryRecord {
-  if (!list.ok) return { walks: [], complete: false }
+  if (!list.ok) return null
   return { walks: list.value.walks, complete: list.value.unreadable.length === 0 }
 }
 
-/**
- * The first situation that applies, in the order of MOTIVE-11. The record may hold any walk: only
- * those that started before this one count, so a later walk never changes the line. A record with
- * gaps cannot show that a walk was the first, the farthest or the one that completed the goal, so
- * those are left out.
- */
-export function diarySituation(
-  walk: DiaryWalk,
-  { walks, complete }: DiaryRecord,
+/** The rules that compare the walk with those that started before it. */
+function situationInRecord(
+  { startedAt, distanceMeters, goalMetersAtFinish }: DiaryWalk,
+  { walks, complete }: NonNullable<DiaryRecord>,
   offsetAt: TimezoneOffsetAt,
-): DiarySituation {
-  const { startedAt, durationMs, distanceMeters, goalMetersAtFinish } = walk
+): DiarySituation | undefined {
   const earlier = walks.filter((other) => other.startedAt < startedAt)
+  // An unreadable walk may have been earlier or farther, so neither is claimed beside one.
   if (complete && earlier.length === 0) return 'firstEver'
   if (complete && distanceMeters > bestWalkMeters(earlier)) return 'farthest'
 
   /** `undefined` when no earlier walk of the day is known. */
   const metersBefore = distanceByDay(earlier, offsetAt).get(localDayOf(startedAt, offsetAt))
   const goalLeft = goalMetersAtFinish - (metersBefore ?? 0)
-  if (complete && goalLeft > 0 && distanceMeters >= goalLeft) return 'goalMet'
-  if (metersBefore !== undefined) return 'again'
+  if (goalLeft > 0 && distanceMeters >= goalLeft) return 'goalMet'
+  return metersBefore === undefined ? undefined : 'again'
+}
+
+/** The rules that need nothing but the walk. */
+function situationAlone(
+  { startedAt, durationMs, distanceMeters }: DiaryWalk,
+  offsetAt: TimezoneOffsetAt,
+): DiarySituation {
   if (!earnsStamp(distanceMeters)) return 'short'
 
   const hour = localHourOf(startedAt, offsetAt)
@@ -57,6 +59,19 @@ export function diarySituation(
   return timeOfDay(hour)
 }
 
+/**
+ * The first situation that applies, in the order of MOTIVE-11. The record may hold any walk; the
+ * readable ones that started later do not count.
+ */
+export function diarySituation(
+  walk: DiaryWalk,
+  record: DiaryRecord,
+  offsetAt: TimezoneOffsetAt,
+): DiarySituation {
+  const inRecord = record ? situationInRecord(walk, record, offsetAt) : undefined
+  return inRecord ?? situationAlone(walk, offsetAt)
+}
+
 const HASH_FACTOR = 31
 
 /** The same number for the same id, on every call and every phone. */
@@ -64,7 +79,10 @@ function stableHash(id: string): number {
   return [...id].reduce((hash, char) => (hash * HASH_FACTOR + char.charCodeAt(0)) >>> 0, 0)
 }
 
-/** The dog's line about this walk. The walk id picks the variant, so it stays the same. */
+/**
+ * The dog's line about this walk. The walk id picks the variant, so the same record and time zone
+ * always give the same line.
+ */
 export function diaryLine(
   walk: DiaryWalk,
   record: DiaryRecord,
