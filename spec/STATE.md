@@ -32,10 +32,12 @@ gusta-registered: true
 | yammy-artwork-261225 | converted@261225 |
 | yammy-result-celebration-261225 | converted@261225 |
 | yammy-setup-welcome-261225 | converted@261225 |
+| yammy-walk-screen-261225 | converted@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T017 | Walking screen: the dog waits at the start and distance leads during the walk | ARCH DESIGN | T009 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
