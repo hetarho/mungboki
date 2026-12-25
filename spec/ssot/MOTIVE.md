@@ -23,7 +23,9 @@ gusta-first: [1, 2]
   - The line is chosen from the facts of the walk, the first that applies: first walk ever · farthest walk so far · the walk that completed the day's goal · a second or later walk of the day · shorter than the minimum counted distance · before dawn · at night · long · unhurried · otherwise the time of day.
   - It states only what the record shows. No invented events.
   - Every line is glad about the walk, also a short one. →!MOTIVE-1
-  - A situation has more than one line; which one a walk gets never changes for that walk.
+  - A situation has more than one line. With the same saved records and the same phone time zone a walk shows the same line on every view: no randomness, no clock.
+  - The line may differ after a saved record becomes unreadable or readable again, or after the phone's time zone changes. Accepted, because nothing is stored.
+  - While any saved walk cannot be read, no walk is called the first ever or the farthest so far; the other rules apply as usual.
   - Shown on the result screen, on each History row and on the walk detail. History is titled as the dog's diary.
   - Nothing is stored: the line is derived from the saved walk each time.
 - MOTIVE-9 [o] Not in v1: push notifications or reminders, friends, rankings, badges beyond the daily stamp, points.
