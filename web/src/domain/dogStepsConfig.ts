@@ -1,9 +1,13 @@
+/** The listed breed for a mixed or unknown one (DOG-6). */
+const MIXED_BREED = '믹스견'
+
 export const DOG_STEPS_CONFIG = {
+  mixedBreed: MIXED_BREED,
   /** How far one step takes the owner (DOG-7). Every number here is a starting value, not measured. */
   ownerStrideMeters: 0.7,
   /** A dog step is this × the cube root of the weight in kg × the leg factor of the breed. */
   stepLengthFactorMeters: 0.15,
-  /** Leg factor per breed, in the order the form suggests them (DOG-6). */
+  /** Leg factor per breed. Every breed here is one the form lists (DOG-6). */
   breedLegFactors: {
     말티즈: 1,
     포메라니안: 1,
@@ -18,7 +22,7 @@ export const DOG_STEPS_CONFIG = {
     '코커 스패니얼': 1,
     '골든 리트리버': 1,
     '래브라도 리트리버': 1,
-    믹스견: 1,
+    [MIXED_BREED]: 1,
     닥스훈트: 0.7,
     '웰시 코기': 0.7,
     시추: 0.85,

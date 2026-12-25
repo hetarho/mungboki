@@ -23,7 +23,7 @@ function messageFor(outcome: DogFormOutcome, currentYear: number): string {
     case 'name':
       return '강아지 이름을 알려 주세요.'
     case 'breed':
-      return '견종을 알려 주세요. 잘 모르겠으면 믹스견이라고 적으면 돼요.'
+      return '견종을 알려 주세요. 잘 모르겠으면 믹스견을 고르면 돼요.'
     case 'weight':
       return `몸무게를 ${DOG_STEPS_CONFIG.weightMinKg}~${DOG_STEPS_CONFIG.weightMaxKg}kg 사이로 알려 주세요. 소수는 한 자리까지예요.`
     case 'ratio':

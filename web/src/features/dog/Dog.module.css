@@ -76,6 +76,31 @@
   font: inherit;
 }
 
+.selectBox {
+  position: relative;
+}
+
+/* Shaped like .input; the arrow drawn over it tells it apart from a text field. */
+.select {
+  composes: input;
+  appearance: none;
+  padding-right: calc(var(--space-md) * 2 + 1.25rem);
+  background: var(--color-card);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.selectArrow {
+  position: absolute;
+  top: 50%;
+  right: var(--space-md);
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateY(-50%);
+  color: var(--color-ink-2);
+  pointer-events: none;
+}
+
 .goal {
   display: flex;
   align-items: center;

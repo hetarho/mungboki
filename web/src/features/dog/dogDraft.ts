@@ -1,13 +1,15 @@
 // What the dog form holds while the owner types, and how it becomes a profile.
 import type { Dog } from '../../domain/dog.ts'
 import { DOG_CONFIG } from '../../domain/dogConfig.ts'
-import { defaultStepRatio } from '../../domain/dogSteps.ts'
+import { defaultStepRatio, listedBreed } from '../../domain/dogSteps.ts'
 import { DOG_STEPS_CONFIG } from '../../domain/dogStepsConfig.ts'
 import type { Result } from '../../domain/result.ts'
 
 export type DogDraft = {
   name: string
   breed: string
+  /** 직접 입력 is picked: the breed is typed instead of picked from the list. */
+  breedTyped: boolean
   weightKg: string
   observedStepRatio: string
   birthYear: string
@@ -16,9 +18,12 @@ export type DogDraft = {
 }
 
 export function draftOf(dog: Dog | null): DogDraft {
+  const breed = dog?.breed ?? ''
+  const listed = listedBreed(breed)
   return {
     name: dog?.name ?? '',
-    breed: dog?.breed ?? '',
+    breed: listed ?? breed,
+    breedTyped: listed === null && breed.trim() !== '',
     weightKg: dog?.weightKg?.toString() ?? '',
     observedStepRatio: dog?.observedStepRatio?.toString() ?? '',
     birthYear: dog?.birthYear?.toString() ?? '',

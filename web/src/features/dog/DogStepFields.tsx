@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { DOG_CONFIG } from '../../domain/dogConfig.ts'
-import { DOG_STEPS_CONFIG } from '../../domain/dogStepsConfig.ts'
+import { BreedField } from './BreedField.tsx'
 import styles from './Dog.module.css'
 import { draftDefaultRatio, type DogDraft } from './dogDraft.ts'
 
@@ -12,35 +12,13 @@ type DogStepFieldsProps = {
 /** What the dog's steps are worked out from: breed, weight and what the owner counted. */
 export function DogStepFields({ draft, onChange }: DogStepFieldsProps) {
   const id = useId()
-  const breedsId = `${id}-breeds`
-  const breedHintId = `${id}-breed-hint`
   const ratioHintId = `${id}-ratio-hint`
   const name = draft.name.trim() || DOG_CONFIG.unnamedName
   const defaultRatio = draftDefaultRatio(draft)
 
   return (
     <>
-      <div className={styles.field}>
-        <label className={styles.field}>
-          견종
-          <input
-            className={styles.input}
-            value={draft.breed}
-            list={breedsId}
-            autoComplete="off"
-            aria-describedby={breedHintId}
-            onChange={(event) => onChange({ breed: event.target.value })}
-          />
-        </label>
-        <datalist id={breedsId}>
-          {Object.keys(DOG_STEPS_CONFIG.breedLegFactors).map((breed) => (
-            <option key={breed} value={breed} />
-          ))}
-        </datalist>
-        <p id={breedHintId} className={styles.hint}>
-          잘 모르겠으면 믹스견이라고 적어 주세요.
-        </p>
-      </div>
+      <BreedField breed={draft.breed} typed={draft.breedTyped} onChange={onChange} />
       <label className={styles.field}>
         몸무게 (kg)
         <input

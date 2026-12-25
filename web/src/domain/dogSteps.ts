@@ -10,6 +10,23 @@ const legFactors = new Map<string, number>(
   Object.entries(DOG_STEPS_CONFIG.breedLegFactors).map(([breed, factor]) => [withoutSpaces(breed), factor]),
 )
 
+const listedBreeds = new Map<string, string>(
+  Object.keys(DOG_STEPS_CONFIG.breedLegFactors).map((breed) => [withoutSpaces(breed), breed]),
+)
+
+/** The listed spelling of a breed, matched ignoring spaces; `null` for an unlisted one (DOG-6). */
+export function listedBreed(breed: string): string | null {
+  return listedBreeds.get(withoutSpaces(breed)) ?? null
+}
+
+/** The breeds the form lists, in Korean alphabetical order with the mixed breed last (DOG-6). */
+export const BREED_CHOICES: readonly string[] = [
+  ...Object.keys(DOG_STEPS_CONFIG.breedLegFactors)
+    .filter((breed) => breed !== DOG_STEPS_CONFIG.mixedBreed)
+    .sort(),
+  DOG_STEPS_CONFIG.mixedBreed,
+]
+
 /** The ratio worked out from breed and weight, to one decimal. `null` without a weight. */
 export function defaultStepRatio(breed: string | undefined, weightKg: number | undefined): number | null {
   if (weightKg === undefined) return null
