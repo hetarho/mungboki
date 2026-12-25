@@ -28,6 +28,7 @@ gusta-kind: sessions
 - 261225 suggest -: Yammy mb7k2q9x left two differentiators unbuilt because they change the stored walk or dog record: 킁킁 타임 (sniff stops counted live; a saved route cannot tell a stop from a pause or lost signal) and a dog size choice of its own for 멍보 (now inferred from the breed text). Both need the owner's decision on the storage format.
 - 261225 decided AUTH-1: 백엔드가 없는데 로그인 페이지는 어떻게 동작하나? → 입력칸 없이 로그인 버튼 하나, 누르면 이 휴대폰에서 바로 로그인(대안: 이메일·비밀번호 칸을 두고 아무 값이나 통과). 이유: 확인하지 않는 비밀번호 칸은 실제 비밀번호를 적게 만듦
 - 261225 decided AUTH-3: 로그아웃 위치와 동작은? → 우리 강아지 탭 맨 아래 보조 버튼, 확인 창 없이 로그인 페이지로 이동하고 강아지·산책 기록은 그대로 둠(대안: 홈 상단, 확인 창 표시). 이유: 지워지는 것이 없고 자주 쓰지 않는 기능임
+- 261225 decided DESIGN-11: 로고를 뺀 강아지 등록 화면에는 무엇을 두나? → 아무것도 대신 넣지 않고 화면 제목과 안내 문구만 둠(대안: 다른 강아지 그림). 로그인 페이지에는 로고와 산책하는 강아지 그림을 함께 씀. 이유: 등록 화면에는 이미 강아지 아바타 그림이 있음
 
 ## log
 - 261225 gusta-update-ssot VISION ARCH DESIGN DOG WALK MOTIVE + gusta-create-ssot AUTH start
