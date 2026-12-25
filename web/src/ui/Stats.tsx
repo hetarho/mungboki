@@ -1,9 +1,13 @@
 import styles from './Stats.module.css'
 
-/** A walk's numbers side by side. */
-export function Stats({ items }: { items: readonly { label: string; value: string }[] }) {
+type StatsProps = {
+  items: readonly { label: string; value: string }[]
+  emphasizeFirst?: boolean
+}
+
+export function Stats({ items, emphasizeFirst = false }: StatsProps) {
   return (
-    <dl className={styles.stats}>
+    <dl className={emphasizeFirst ? `${styles.stats} ${styles.emphasizeFirst}` : styles.stats}>
       {items.map(({ label, value }) => (
         <div key={label}>
           <dt className={styles.label}>{label}</dt>

@@ -1,3 +1,8 @@
+.walkArtwork {
+  align-self: center;
+  border-radius: var(--radius-card);
+}
+
 .signal {
   align-self: flex-start;
   margin: 0;

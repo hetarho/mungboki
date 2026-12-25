@@ -104,13 +104,19 @@ async function startWalk(memory?: ReturnType<typeof memoryRepositories>) {
 
 describe('starting a walk (WALK-4)', () => {
   it('asks for location only when the start button is tapped', async () => {
-    const { positions, memory } = await open()
+    const { positions, memory, reading } = await open()
+    expect(screen.getByAltText('').getAttribute('src')).toMatch(/\/walk-ready\.webp$/)
     expect(positions.isWatched()).toBe(false)
     await tap('산책 시작')
     expect(positions.isWatched()).toBe(true)
+    expect(screen.getByAltText('').getAttribute('src')).toMatch(/\/walk-finding\.webp$/)
     expect(shows('위치를 확인하고 있어요…')).toBe(true)
     await pass(5_000)
     expect(memory.savedActiveWalk()).toBeNull()
+
+    await reading(0)
+    expect(stat('거리 (km)')).toBe('0.00')
+    expect(screen.queryByAltText('')).toBeNull()
   })
 
   it.each([
@@ -276,6 +282,7 @@ describe('unfinished walk (WALK-7)', () => {
     await pass(600_000)
     const again = await open(first.memory)
     expect(shows('끝내지 않은 산책이 있어요')).toBe(true)
+    expect(screen.queryByAltText('')).toBeNull()
     expect(shows('0.05 km · 00:10')).toBe(true)
     expect(screen.getByRole('button', { name: '여기까지 저장하기' })).toBeDefined()
 
