@@ -13,7 +13,7 @@ export function PhotoField({ photoDataUrl, disabled, onPick }: PhotoFieldProps) 
       {photoDataUrl ? (
         <img className={styles.photo} src={photoDataUrl} alt="강아지 사진" />
       ) : (
-        <Artwork name="defaultDog" alt="기본 강아지 그림" className={styles.photo} />
+        <Artwork name="defaultDog" className={styles.photo} />
       )}
       <label className={styles.photoButton}>
         {photoDataUrl ? '사진 바꾸기' : '사진 고르기'}
