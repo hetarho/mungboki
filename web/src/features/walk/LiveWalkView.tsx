@@ -52,7 +52,7 @@ export function LiveWalkView({
       </p>
       <RouteMap route={session.route} position={session.lastReading} />
       <Card>
-        <Stats items={stats} />
+        <Stats items={stats} emphasizeFirst />
       </Card>
       {today && (
         <Card>

@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T06:29:22.866Z",
+  "sourceCommit": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae",
+  "group": {
+    "id": "yammy-muxtlg4p-6",
+    "branch": "yammy/muxtlg4p/6",
+    "status": "active",
+    "createdAt": "2026-12-25T06:25:00.225Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T017"
+    ],
+    "runner": {
+      "id": "daff335f-1611-48fa-825f-01ed2af097c6",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T06:25:05.411Z",
+      "autopilot": true,
+      "decisionWaitMs": 60000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "group": "yammy-muxtlg4p-6",
+      "taskId": "T017",
+      "tasks": [
+        "T017"
+      ],
+      "lane": null,
+      "owner": "daff335f-1611-48fa-825f-01ed2af097c6/worker-1",
+      "contributors": [
+        "daff335f-1611-48fa-825f-01ed2af097c6/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T06:25:05.471Z",
+      "startCommit": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae",
+      "verifiedCommit": "2113e90b5727ba04660f1ae3846e80c655f60f34",
+      "submittedBase": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae",
+      "submissionId": "c2108a66-6c3f-4a37-a1c9-5df13721e88a",
+      "submittedAt": "2026-12-25T06:29:00.496Z",
+      "risk": null,
+      "dispatch": {
+        "id": "71fee7a8-bacb-4d21-bdde-8eb891ed9d3f",
+        "runner": "daff335f-1611-48fa-825f-01ed2af097c6",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-25T06:29:00.755Z",
+        "finishedAt": "2026-12-25T06:29:22.654Z",
+        "error": null,
+        "summary": "T017 at 2113e90 meets all five acceptance items; no findings.\n- Images: I viewed both. The dog, bandana and gouache style match the home hero from T009. walk-ready shows the leash held in the mouth by an open door, and walk-finding shows the nose down on the path. Both are 1200x600 WebP, 82,072 B and 97,932 B, under the 131,072 B limit. The Codex prompts are recorded in the task result.\n- Screen states: walk-ready sits above the location sentence before a start, and walk-finding sits above the \"위치를 확인하고 있어요…\" card while the position is requested. Both use the shared Artwork component with empty alt. The unfinished-walk offer and the live view show neither, and the component test covers all four states. After choosing to continue an unfinished walk, the finding picture appears while the position is requested, as the acceptance says.\n- Stats: emphasizeFirst is opt-in and used only in LiveWalkView. Distance is 3rem on its own row, with time and pace side by side below at 1.5rem. The result and detail screens keep the original class and markup.\n- Unchanged: recording logic, labels, buttons and handlers, alerts, location help and the map are not in the diff. No SVG or dependency was added, and existing test assertions are kept.\n- Evidence: I ran no tests. The recorded submission check on this commit passed lint, build, 176 tests and the server syntax check. The final gate is left to the coordinator host. The look on a real phone was not checked, as the worker also states."
+      },
+      "review": {
+        "id": "bce0906b-7b3e-40ff-887c-207d01f7716c",
+        "owner": "daff335f-1611-48fa-825f-01ed2af097c6/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T017 at 2113e90 meets all five acceptance items; no findings.\n- Images: I viewed both. The dog, bandana and gouache style match the home hero from T009. walk-ready shows the leash held in the mouth by an open door, and walk-finding shows the nose down on the path. Both are 1200x600 WebP, 82,072 B and 97,932 B, under the 131,072 B limit. The Codex prompts are recorded in the task result.\n- Screen states: walk-ready sits above the location sentence before a start, and walk-finding sits above the \"위치를 확인하고 있어요…\" card while the position is requested. Both use the shared Artwork component with empty alt. The unfinished-walk offer and the live view show neither, and the component test covers all four states. After choosing to continue an unfinished walk, the finding picture appears while the position is requested, as the acceptance says.\n- Stats: emphasizeFirst is opt-in and used only in LiveWalkView. Distance is 3rem on its own row, with time and pace side by side below at 1.5rem. The result and detail screens keep the original class and markup.\n- Unchanged: recording logic, labels, buttons and handlers, alerts, location help and the map are not in the diff. No SVG or dependency was added, and existing test assertions are kept.\n- Evidence: I ran no tests. The recorded submission check on this commit passed lint, build, 176 tests and the server syntax check. The final gate is left to the coordinator host. The look on a real phone was not checked, as the worker also states.",
+        "findings": [],
+        "commit": "2113e90b5727ba04660f1ae3846e80c655f60f34",
+        "baseCommit": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae",
+        "submissionId": "c2108a66-6c3f-4a37-a1c9-5df13721e88a",
+        "createdAt": "2026-12-25T06:29:00.640Z",
+        "finishedAt": "2026-12-25T06:29:22.646Z"
+      },
+      "steps": [
+        {
+          "taskId": "T017",
+          "commit": "2113e90b5727ba04660f1ae3846e80c655f60f34",
+          "at": "2026-12-25T06:29:00.490Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T06:28:57.043Z",
+              "finishedAt": "2026-12-25T06:29:00.424Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T06:28:57.043Z",
+          "finishedAt": "2026-12-25T06:29:00.424Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 234,
+      "at": "2026-12-25T06:25:00.242Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-6",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-muxtlg4p-6",
+        "branch": "yammy/muxtlg4p/6",
+        "status": "preparing",
+        "createdAt": "2026-12-25T06:25:00.225Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T017"
+        ]
+      }
+    },
+    {
+      "sequence": 235,
+      "at": "2026-12-25T06:25:00.270Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-6",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 236,
+      "at": "2026-12-25T06:25:05.415Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-6",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "daff335f-1611-48fa-825f-01ed2af097c6",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T06:25:05.411Z",
+          "autopilot": true,
+          "decisionWaitMs": 60000
+        }
+      }
+    },
+    {
+      "sequence": 237,
+      "at": "2026-12-25T06:25:05.471Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+        "group": "yammy-muxtlg4p-6",
+        "taskId": "T017",
+        "tasks": [
+          "T017"
+        ],
+        "lane": null,
+        "owner": "daff335f-1611-48fa-825f-01ed2af097c6/worker-1",
+        "contributors": [
+          "daff335f-1611-48fa-825f-01ed2af097c6/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T06:25:05.471Z",
+        "startCommit": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae"
+      }
+    },
+    {
+      "sequence": 238,
+      "at": "2026-12-25T06:25:08.911Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 239,
+      "at": "2026-12-25T06:25:09.176Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "c86deff0-43a8-4f97-be0e-ebb88e7f61ed",
+          "runner": "daff335f-1611-48fa-825f-01ed2af097c6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:25:09.176Z"
+        }
+      }
+    },
+    {
+      "sequence": 240,
+      "at": "2026-12-25T06:25:09.189Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "c86deff0-43a8-4f97-be0e-ebb88e7f61ed",
+          "runner": "daff335f-1611-48fa-825f-01ed2af097c6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T06:25:09.176Z"
+        }
+      }
+    },
+    {
+      "sequence": 241,
+      "at": "2026-12-25T06:28:56.839Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 242,
+      "at": "2026-12-25T06:28:56.961Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 243,
+      "at": "2026-12-25T06:28:56.981Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 244,
+      "at": "2026-12-25T06:29:00.496Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "2113e90b5727ba04660f1ae3846e80c655f60f34",
+        "submittedBase": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae",
+        "submissionId": "c2108a66-6c3f-4a37-a1c9-5df13721e88a",
+        "submittedAt": "2026-12-25T06:29:00.496Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T017",
+            "commit": "2113e90b5727ba04660f1ae3846e80c655f60f34",
+            "at": "2026-12-25T06:29:00.490Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T06:28:57.043Z",
+                "finishedAt": "2026-12-25T06:29:00.424Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T06:28:57.043Z",
+            "finishedAt": "2026-12-25T06:29:00.424Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 245,
+      "at": "2026-12-25T06:29:00.504Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "c86deff0-43a8-4f97-be0e-ebb88e7f61ed",
+          "runner": "daff335f-1611-48fa-825f-01ed2af097c6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:25:09.176Z",
+          "finishedAt": "2026-12-25T06:29:00.504Z",
+          "error": null,
+          "summary": "T017을 구현했습니다. 산책 시작 전에는 목줄을 문 강아지 그림을, 위치 확인 중에는 길 냄새를 맡는 강아지 그림을 표시합니다. 두 WebP는 각각 1200×600 px이며 용량 기준을 충족합니다. 산책 중에는 거리 수치를 시간과 페이스의 두 배 크기로 표시합니다. 작업 범위 검사에서 린트, 타입 검사, 서버 구문 검사, 테스트 72개가 통과했습니다. 빌드, 전체 테스트, 통합 검증은 공동 최종 관문에 이관했으며 실제 폰 화면은 확인하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 246,
+      "at": "2026-12-25T06:29:00.640Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "bce0906b-7b3e-40ff-887c-207d01f7716c",
+          "owner": "daff335f-1611-48fa-825f-01ed2af097c6/reviewer-1",
+          "status": "reviewing",
+          "commit": "2113e90b5727ba04660f1ae3846e80c655f60f34",
+          "baseCommit": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae",
+          "submissionId": "c2108a66-6c3f-4a37-a1c9-5df13721e88a",
+          "createdAt": "2026-12-25T06:29:00.640Z"
+        }
+      }
+    },
+    {
+      "sequence": 247,
+      "at": "2026-12-25T06:29:00.755Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "71fee7a8-bacb-4d21-bdde-8eb891ed9d3f",
+          "runner": "daff335f-1611-48fa-825f-01ed2af097c6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:29:00.755Z"
+        }
+      }
+    },
+    {
+      "sequence": 248,
+      "at": "2026-12-25T06:29:00.765Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "71fee7a8-bacb-4d21-bdde-8eb891ed9d3f",
+          "runner": "daff335f-1611-48fa-825f-01ed2af097c6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T06:29:00.755Z"
+        }
+      }
+    },
+    {
+      "sequence": 249,
+      "at": "2026-12-25T06:29:22.646Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "bce0906b-7b3e-40ff-887c-207d01f7716c",
+          "owner": "daff335f-1611-48fa-825f-01ed2af097c6/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T017 at 2113e90 meets all five acceptance items; no findings.\n- Images: I viewed both. The dog, bandana and gouache style match the home hero from T009. walk-ready shows the leash held in the mouth by an open door, and walk-finding shows the nose down on the path. Both are 1200x600 WebP, 82,072 B and 97,932 B, under the 131,072 B limit. The Codex prompts are recorded in the task result.\n- Screen states: walk-ready sits above the location sentence before a start, and walk-finding sits above the \"위치를 확인하고 있어요…\" card while the position is requested. Both use the shared Artwork component with empty alt. The unfinished-walk offer and the live view show neither, and the component test covers all four states. After choosing to continue an unfinished walk, the finding picture appears while the position is requested, as the acceptance says.\n- Stats: emphasizeFirst is opt-in and used only in LiveWalkView. Distance is 3rem on its own row, with time and pace side by side below at 1.5rem. The result and detail screens keep the original class and markup.\n- Unchanged: recording logic, labels, buttons and handlers, alerts, location help and the map are not in the diff. No SVG or dependency was added, and existing test assertions are kept.\n- Evidence: I ran no tests. The recorded submission check on this commit passed lint, build, 176 tests and the server syntax check. The final gate is left to the coordinator host. The look on a real phone was not checked, as the worker also states.",
+          "findings": [],
+          "commit": "2113e90b5727ba04660f1ae3846e80c655f60f34",
+          "baseCommit": "861dc2a2f4b87f13c593a8c886216eb6f8b7eaae",
+          "submissionId": "c2108a66-6c3f-4a37-a1c9-5df13721e88a",
+          "createdAt": "2026-12-25T06:29:00.640Z",
+          "finishedAt": "2026-12-25T06:29:22.646Z"
+        }
+      }
+    },
+    {
+      "sequence": 250,
+      "at": "2026-12-25T06:29:22.654Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "71fee7a8-bacb-4d21-bdde-8eb891ed9d3f",
+          "runner": "daff335f-1611-48fa-825f-01ed2af097c6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:29:00.755Z",
+          "finishedAt": "2026-12-25T06:29:22.654Z",
+          "error": null,
+          "summary": "T017 at 2113e90 meets all five acceptance items; no findings.\n- Images: I viewed both. The dog, bandana and gouache style match the home hero from T009. walk-ready shows the leash held in the mouth by an open door, and walk-finding shows the nose down on the path. Both are 1200x600 WebP, 82,072 B and 97,932 B, under the 131,072 B limit. The Codex prompts are recorded in the task result.\n- Screen states: walk-ready sits above the location sentence before a start, and walk-finding sits above the \"위치를 확인하고 있어요…\" card while the position is requested. Both use the shared Artwork component with empty alt. The unfinished-walk offer and the live view show neither, and the component test covers all four states. After choosing to continue an unfinished walk, the finding picture appears while the position is requested, as the acceptance says.\n- Stats: emphasizeFirst is opt-in and used only in LiveWalkView. Distance is 3rem on its own row, with time and pace side by side below at 1.5rem. The result and detail screens keep the original class and markup.\n- Unchanged: recording logic, labels, buttons and handlers, alerts, location help and the map are not in the diff. No SVG or dependency was added, and existing test assertions are kept.\n- Evidence: I ran no tests. The recorded submission check on this commit passed lint, build, 176 tests and the server syntax check. The final gate is left to the coordinator host. The look on a real phone was not checked, as the worker also states."
+        }
+      }
+    },
+    {
+      "sequence": 251,
+      "at": "2026-12-25T06:29:22.686Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-6",
+      "attemptId": "7e9eb90d-37da-4a3e-bd8b-701bbb17362d",
+      "taskId": "T017",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

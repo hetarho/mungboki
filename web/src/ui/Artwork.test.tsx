@@ -21,6 +21,8 @@ it.each([
   ['resultShortWalk', 'result-short-walk.webp'],
   ['resultStampEarned', 'result-stamp-earned.webp'],
   ['setupWelcome', 'setup-welcome.webp'],
+  ['walkFinding', 'walk-finding.webp'],
+  ['walkReady', 'walk-ready.webp'],
 ] as const)('resolves %s to a shipped raster file within the budget', (name, filename) => {
   render(<Artwork name={name} alt="강아지 삽화" />)
 

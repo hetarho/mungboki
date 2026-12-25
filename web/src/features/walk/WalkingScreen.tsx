@@ -1,5 +1,6 @@
 import { distanceOnDayMeters } from '../../domain/walk/dayProgress.ts'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
+import { Artwork } from '../../ui/Artwork.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { formatDuration, formatKm } from '../../ui/format.ts'
@@ -66,6 +67,7 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
     if (walk.requesting) {
       return (
         <>
+          <Artwork name="walkFinding" className={styles.walkArtwork} />
           <Card>위치를 확인하고 있어요…</Card>
           <button type="button" className={styles.secondary} onClick={walk.cancelRequest}>
             취소
@@ -101,6 +103,7 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
     return (
       <>
         {saved.status === 'unreadable' && <Card>이전에 걷던 기록은 읽지 못했어요.</Card>}
+        <Artwork name="walkReady" className={styles.walkArtwork} />
         <Card>산책한 거리와 길을 기록하려고 위치를 사용해요.</Card>
         <div className={styles.actions}>
           <Button onClick={walk.start}>산책 시작</Button>
