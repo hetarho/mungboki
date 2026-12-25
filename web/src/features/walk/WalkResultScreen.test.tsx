@@ -112,3 +112,20 @@ describe('walk result (WALK-8)', () => {
     expect(screen.getByRole('button', { name: '홈으로' })).toBeDefined()
   })
 })
+
+describe('walk result artwork', () => {
+  it.each([
+    ['goal met', [walk(700, 24, 8), walk(400)], 'result-goal-met.webp'],
+    ['stamp earned', [walk(505)], 'result-stamp-earned.webp'],
+    ['short walk on a stamped day', [walk(200, 24, 8), walk(150)], 'result-short-walk.webp'],
+  ] as const)('shows one celebration for %s', async (_outcome, walks, expected) => {
+    await open([...walks])
+
+    const celebrationImages = screen
+      .getAllByAltText('')
+      .map((image) => image.getAttribute('src')?.split('/').at(-1))
+      .filter((filename) => filename?.startsWith('result-'))
+
+    expect(celebrationImages).toEqual([expected])
+  })
+})
