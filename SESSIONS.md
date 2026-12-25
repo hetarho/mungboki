@@ -43,9 +43,6 @@ gusta-kind: sessions
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
-| T030 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | a8b2ad4aa7d0 | 2026-12-25T18:57Z |
-| T031 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 968efa1251fd | 2026-12-25T19:01Z |
-| T032 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 0338f746cf6d | 2026-12-25T19:04Z |
 | T033 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | e0c644ec3bec | 2026-12-25T19:08Z |
 | T035 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 33184104b813 | 2026-12-25T19:13Z |
 | T036 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 93004fd4e78a | 2026-12-25T19:16Z |
