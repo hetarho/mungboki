@@ -7,7 +7,7 @@ import { bestWalkMeters, dayProgress, weekDistanceMeters } from '../../domain/mo
 import { selectGreeting } from '../../domain/motivation/selectGreeting.ts'
 import { weekStamps } from '../../domain/motivation/stamps.ts'
 import { walkStreak } from '../../domain/motivation/streak.ts'
-import { WISHES } from '../../domain/motivation/wishes.ts'
+import { wishLine } from '../../domain/motivation/wishes.ts'
 import type { WalkList, WalkRepository } from '../../domain/walk/walk.ts'
 import { useLocalDay } from '../useLocalDay.ts'
 
@@ -18,11 +18,12 @@ function summarize(
   offsetAt: TimezoneOffsetAt,
 ) {
   const { key, dogName } = selectGreeting(walks, dog, now, offsetAt)
-  const wish = wishOfDay(walks, now, offsetAt)
+  const wish = wishOfDay(now, offsetAt)
+  const wishGranted = isWishGranted(wish, walks, dog.goalMeters, now, offsetAt)
   return {
     greeting: GREETINGS[key](dogName),
     /** The dog asks for its wish until it is granted (MOTIVE-12). */
-    wishText: WISHES[wish][isWishGranted(wish, walks, now, offsetAt) ? 'granted' : 'ask'],
+    wishText: wishLine(wish, wishGranted ? 'granted' : 'ask', dog.goalMeters),
     /** Nothing has been walked yet; records that cannot be read still count as walks. */
     firstDay: walks.length === 0 && unreadable.length === 0,
     today: dayProgress(walks, dog.goalMeters, now, offsetAt),
@@ -38,7 +39,10 @@ type Home = { dogName: string; photoDataUrl: string | undefined } & (
   | ({ status: 'loaded' } & ReturnType<typeof summarize>)
 )
 
-/** Reads the dog and the saved walks, and sums them up as of now, again on each new day. `null` until both are read. */
+/**
+ * Reads the dog and the saved walks, and sums them up as of now, again on each new day.
+ * `null` until both are read.
+ */
 export function useHome(
   walks: WalkRepository,
   dogs: DogRepository,

@@ -4,7 +4,7 @@ import { withName } from '../../domain/motivation/greetings.ts'
 import { localDayOf, type TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import { MOTIVE_CONFIG } from '../../domain/motivation/motivationConfig.ts'
 import { dayProgress, earnsStamp } from '../../domain/motivation/progress.ts'
-import { WISHES } from '../../domain/motivation/wishes.ts'
+import { wishLine } from '../../domain/motivation/wishes.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -62,9 +62,10 @@ export function WalkResultScreen({
   const day = dayProgress(result.walks, walk.goalMetersAtFinish, walk.startedAt, timezoneOffsetAt)
   // A walk finished from a saved session can belong to an earlier day (MOTIVE-7).
   const isToday = localDayOf(walk.startedAt, timezoneOffsetAt) === today
-  const wish = wishOfDay(result.walks, walk.startedAt, timezoneOffsetAt)
+  const wish = wishOfDay(walk.startedAt, timezoneOffsetAt)
   const wishGranted =
-    isToday && isWishGranted(wish, result.walks, walk.startedAt, timezoneOffsetAt)
+    isToday &&
+    isWishGranted(wish, result.walks, day.goalMeters, walk.startedAt, timezoneOffsetAt)
   const dayName = isToday ? '오늘' : '이날'
 
   function headline() {
@@ -82,7 +83,7 @@ export function WalkResultScreen({
       </Card>
       {wishGranted && (
         <Card highlighted>
-          <TodayWish dogName={dogName} text={WISHES[wish].granted} />
+          <TodayWish dogName={dogName} text={wishLine(wish, 'granted', day.goalMeters)} />
         </Card>
       )}
       <Card>

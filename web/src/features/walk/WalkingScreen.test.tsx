@@ -182,24 +182,24 @@ describe('live numbers (WALK-3)', () => {
 
 describe("today's wish while walking (MOTIVE-12)", () => {
   it('is shown once the walk is under way, also during a pause', async () => {
-    const memory = memoryRepositories({ dog, walks: [walkBefore(24, 900)] })
+    const memory = memoryRepositories({ dog })
     const { reading } = await open(memory)
     expect(shows('뭉치의 오늘 소원')).toBe(false)
     await tap('산책 시작')
     await reading(0)
     expect(shows('뭉치의 오늘 소원')).toBe(true)
-    expect(shows('어제보다 딱 한 걸음만 더 걷고 싶어요.')).toBe(true)
+    expect(shows('오늘은 15분만 같이 걷고 싶어요.')).toBe(true)
     await tap('일시정지')
-    expect(shows('어제보다 딱 한 걸음만 더 걷고 싶어요.')).toBe(true)
+    expect(shows('오늘은 15분만 같이 걷고 싶어요.')).toBe(true)
   })
 
   it("becomes the new day's wish when the walk goes on past midnight", async () => {
     vi.setSystemTime(new Date(2026, 11, 22, 23, 59, 50))
     await startWalk()
-    expect(shows('오늘은 15분만 같이 걷고 싶어요.')).toBe(true)
+    expect(shows('오늘은 천천히 걷고 싶어요.')).toBe(true)
     await pass(10_000)
-    expect(shows('오늘은 0.5 km만 같이 걸어요.')).toBe(true)
-    expect(shows(/15분/)).toBe(false)
+    expect(shows('오늘은 같이 나가기만 해도 좋아요.')).toBe(true)
+    expect(shows(/천천히/)).toBe(false)
   })
 
   it('is the wish of today for a walk resumed from the day before', async () => {
@@ -212,8 +212,8 @@ describe("today's wish while walking (MOTIVE-12)", () => {
     const again = await open(first.memory)
     await tap('이어서 걷기')
     await again.reading(600)
-    expect(shows('오늘은 0.5 km만 같이 걸어요.')).toBe(true)
-    expect(shows(/15분/)).toBe(false)
+    expect(shows('오늘은 같이 나가기만 해도 좋아요.')).toBe(true)
+    expect(shows(/천천히/)).toBe(false)
   })
 })
 

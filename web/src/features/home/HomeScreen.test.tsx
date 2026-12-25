@@ -97,15 +97,15 @@ describe('home', () => {
   })
 
   it("shows the dog's wish until it is granted, then the granted line (MOTIVE-12)", async () => {
-    const ask = '어제보다 딱 한 걸음만 더 걷고 싶어요.'
-    const granted = '어제보다 더 걸었어요. 소원을 이뤘어요!'
+    const ask = '오늘은 15분만 같이 걷고 싶어요.'
+    const granted = '15분, 같이 걸어 줘서 소원을 이뤘어요!'
     await open([walk(24, 400), walk(23, 400)])
     expect(within(card('뭉치')).getByText('뭉치의 오늘 소원')).toBeDefined()
     expect(screen.getByText(ask)).toBeDefined()
     expect(screen.queryByText(granted)).toBeNull()
 
     cleanup()
-    await open([walk(24, 401), walk(23, 400)])
+    await open([walk(24, 400), walk(24, 400, 9)])
     expect(screen.getByText(granted)).toBeDefined()
     expect(screen.queryByText(ask)).toBeNull()
   })
@@ -115,12 +115,12 @@ describe('home', () => {
     try {
       let at = koreaTime(22, 23, 59)
       await open([walk(22, 600)], mungchi, () => at)
-      expect(screen.getByText('오늘은 15분만 같이 걷고 싶어요.')).toBeDefined()
+      expect(screen.getByText('오늘은 천천히 걷고 싶어요.')).toBeDefined()
 
       at = koreaTime(23, 0)
       await act(() => vi.advanceTimersByTimeAsync(1_000))
-      expect(screen.getByText('오늘은 0.5 km만 같이 걸어요.')).toBeDefined()
-      expect(screen.queryByText(/15분/)).toBeNull()
+      expect(screen.getByText('오늘은 같이 나가기만 해도 좋아요.')).toBeDefined()
+      expect(screen.queryByText(/천천히/)).toBeNull()
       expect(stamps().filter((day) => day.today)).toMatchObject([{ day: '수', earned: false }])
     } finally {
       vi.useRealTimers()

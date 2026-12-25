@@ -1,6 +1,6 @@
 import { wishOfDay } from '../../domain/motivation/dogWish.ts'
 import type { TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
-import { WISHES } from '../../domain/motivation/wishes.ts'
+import { wishLine } from '../../domain/motivation/wishes.ts'
 import { distanceOnDayMeters } from '../../domain/walk/dayProgress.ts'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
 import { Button } from '../../ui/Button.tsx'
@@ -67,7 +67,7 @@ export function WalkingScreen({
           wish={
             day && {
               dogName: day.dogName,
-              text: WISHES[wishOfDay(day.walks, walk.clock, timezoneOffsetAt)].ask,
+              text: wishLine(wishOfDay(walk.clock, timezoneOffsetAt), 'ask', day.goalMeters),
             }
           }
           onPause={walk.pause}

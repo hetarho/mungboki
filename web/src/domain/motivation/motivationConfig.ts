@@ -10,7 +10,7 @@ export const MOTIVE_CONFIG = {
   dayCheckEveryMs: 1_000,
   /** What grants the dog's wishes (MOTIVE-12). */
   wishTogetherMinutes: 15,
-  /** Never more than the smallest daily goal, `DOG_CONFIG.goalMinKm`. */
+  /** A smaller daily goal takes its place. */
   wishDistanceMeters: 500,
   wishSingleWalkMinutes: 20,
   /** An unhurried walk lasts at least this long and is slower than this pace. */

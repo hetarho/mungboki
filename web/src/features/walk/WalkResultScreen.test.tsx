@@ -109,19 +109,19 @@ describe('walk result (WALK-8)', () => {
   })
 
   it("gladly says that today's wish is granted (MOTIVE-12)", async () => {
-    await open([walk(300, 23), walk(400)])
+    await open([walk(400, 24, 8), walk(400)])
     expect(shows('콩의 오늘 소원')).toBe(true)
-    expect(shows('어제보다 더 걸었어요. 소원을 이뤘어요!')).toBe(true)
+    expect(shows('15분, 같이 걸어 줘서 소원을 이뤘어요!')).toBe(true)
   })
 
   it.each([
     ['today, while the wish is open', [walk(500, 23), walk(400)]],
-    // The wish of the 23rd is 0.5 km, which this walk granted.
+    // The wish of the 23rd is just to go out, which this walk granted.
     ['an earlier day', [walk(600, 23)]],
   ])('has no wish line for a walk of %s', async (_, walks) => {
     await open(walks)
     expect(shows('산책 결과')).toBe(true)
-    expect(shows(/소원|어제/)).toBe(false)
+    expect(shows(/소원/)).toBe(false)
   })
 
   it('drops the wish line when it stays open past midnight', async () => {
@@ -129,7 +129,7 @@ describe('walk result (WALK-8)', () => {
     try {
       let at = koreaTime(23, 23, 59)
       await open([walk(600, 23)], undefined, () => at)
-      expect(shows('0.5 km를 같이 걸었어요. 오늘 소원을 이뤘어요!')).toBe(true)
+      expect(shows('같이 나가 줘서 고마워요. 오늘 소원을 이뤘어요!')).toBe(true)
 
       at = koreaTime(24, 0)
       await act(() => vi.advanceTimersByTimeAsync(1_000))
