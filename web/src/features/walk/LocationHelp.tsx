@@ -1,4 +1,5 @@
 import type { PositionFailure } from '../../domain/walk/positionSource.ts'
+import { Artwork } from '../../ui/Artwork.tsx'
 import { Card } from '../../ui/Card.tsx'
 import styles from './WalkingScreen.module.css'
 
@@ -25,13 +26,18 @@ export function LocationHelp({ failure }: { failure: PositionFailure }) {
   const { title, steps } = HELP[failure]
   return (
     <Card highlighted>
-      <div role="alert">
+      <div role="alert" className={styles.locationHelp}>
+        <Artwork name="locationHelp" className={styles.walkArtwork} />
         <strong>{title}</strong>
-        {steps.map((step) => (
-          <p key={step} className={styles.line}>
-            {step}
-          </p>
-        ))}
+        {steps.length > 1 ? (
+          <ol className={styles.helpSteps}>
+            {steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        ) : (
+          <p className={styles.line}>{steps[0]}</p>
+        )}
       </div>
     </Card>
   )
