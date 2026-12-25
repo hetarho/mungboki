@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "slug": "dog-character-2",
+  "base": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+  "createdAt": "2026-12-25T08:19:26.372Z",
+  "mode": "speed",
+  "shared": "# Dog character candidates, round 2 — shared brief\n\nGoal: the owner is choosing ONE cute mascot dog for a dog-walk app. They rejected painterly illustrations because they look AI-made. From a first round of six styles they liked three and want more in that family:\n- round minimal: no outline, soft blob shapes, dot eyes, flat fills;\n- pen doodle: slightly wobbly hand-drawn line, sparse flat color, lots of empty space;\n- monoline: one line of constant weight, one orange accent, no other fills.\nThey passed over: thick-outline sticker style, pixel art, geometric logo style. Stay inside the liked family: simple, quiet, hand-made or minimal, never glossy or detailed.\n\nYou make exactly TWO characters, described in your own approach, each with its own id. They must be clearly different dogs, not two poses of one.\n\nDeliver for each character id `<id>`, in a new folder `character-candidates/<id>/` at the repository root:\n- `avatar.webp` — 384x384, the character's face or bust, centred, on flat cream #fbf5ec.\n- `hero.webp` — 1200x600, the full character in a happy \"let's go for a walk\" pose, centred, on flat cream #fbf5ec with at most a ground line. No scenery.\n\nRules:\n- Generate every image with Codex's built-in image generation tool. For each character generate the avatar first and pass it as the reference image for its hero. If the tool is unavailable, stop and say so: never substitute SVG, canvas or script-drawn art, stock downloads or solid-color files.\n- No brush or paper texture, no gradients, no realistic fur, no lighting effects, no backgrounds. Few colors, big readable silhouette, cute proportions.\n- Palette: cream #fbf5ec background, ink #3b2a20, accent orange #e9773a, soft peach #fde6d3, tan and white for the dog. One orange accent on each dog.\n- The background of every image must be exactly flat #fbf5ec so it disappears on the app's page.\n- No text, letters, logos or watermark.\n- Convert and resize with the Node module `sharp` at `/tmp/t009-artwork.0Vaw6y/node_modules/sharp`, loaded from a script kept in a new folder under /tmp, not in the repository. If that path does not load, install `sharp` into a fresh folder under /tmp. Crop around the character to the target aspect ratio; do not stretch. Each file under 131072 bytes.\n- Add only those four files. Change nothing else: no code, no `spec/`, no existing assets.\n- Report pixel size and bytes of each file and the prompts you used.\n",
+  "prep": {
+    "basePort": 4101
+  },
+  "route": {
+    "provider": "codex",
+    "model": "gpt-6.1-terra",
+    "effort": "high",
+    "listed": true
+  },
+  "variants": {
+    "a": {
+      "branch": "ab/dog-character-2/a",
+      "approach": "# Approach a — characters 01 and 02 (round minimal)\n- id 01 'mochi': a white-cream rice-cake puppy, head and body almost one soft blob, no outline, one ear solid orange and one cream, two tiny dot eyes set wide and low, small oval nose, tiny smile, stubby legs. Very calm.\n- id 02 'shiba bun': a tan shiba-like dog as soft blobs without outline: small pointy ears, cream cheeks and chest, tightly curled tail, squinting happy eyes drawn as two small arcs, a thin orange collar.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T08:22:08.977Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Created two round-minimal candidates: 01 Mochi, a calm rice-cake puppy, and 02 Shiba Bun, a cheerful tan shiba. Their avatars and full-body heroes are ready to compare. Files: 01/avatar.webp, 384×384, 29,236 bytes; 01/hero.webp, 1200×600, 91,150 bytes; 02/avatar.webp, 384×384, 35,254 bytes; 02/hero.webp, 1200×600, 109,674 bytes. The images were generated separately, with each avatar supplied as its hero’s reference. Edge-connected backgrounds were normalized to #fbf5ec; enclosed light regions may retain generated color variation. Prompts: Mochi avatar — “Create a square character avatar for a dog walking app. A very calm cute white-cream rice-cake puppy named mochi, face and small bust centered, head and body almost one soft rounded blob, no outline, one ear solid orange and one cream, two tiny ink dot eyes set wide and low, small oval nose, tiny smile, stubby legs. Round minimal flat vector-like shapes, few colors, large readable silhouette, handmade simplicity. Exact flat solid cream #fbf5ec background edge to edge. Palette ink #3b2a20, orange #e9773a, soft peach #fde6d3, tan and white. No texture, gradients, shadows, lighting, realistic fur, scenery, text, logo or watermark.” Mochi hero — “Using the provided puppy avatar as the exact character reference, make a wide 2:1 hero image showing the same mochi puppy as a complete full-body character centered, happily ready to go for a walk, one stubby paw lifted. Preserve its white-cream rice-cake blob body, floppy orange ear on left and cream ear on right, wide low dot eyes, tiny oval nose and smile. Very calm, cute, flat round minimal shapes, no outline. Plain flat solid cream #fbf5ec background edge to edge, no scenery, ample empty margin around full character. Palette ink #3b2a20, orange #e9773a, soft peach #fde6d3, tan and white. No texture, gradients, shadows, lighting, realistic fur, text, letters, logos or watermark.” Shiba avatar — “Create a square character avatar for a dog walking app. A cute tan shiba bun dog, face and bust centered, soft rounded blob shapes without outlines, small pointy ears, cream cheeks and chest, squinting happy eyes as two small ink arcs, tiny nose, a thin orange collar. Flat round minimal style, few colors, large readable silhouette. Exact flat solid cream #fbf5ec background edge to edge. Palette ink #3b2a20, orange #e9773a, soft peach #fde6d3, tan and white. No texture, gradients, shadows, lighting, realistic fur, scenery, text, letters, logo or watermark.” Shiba hero — “Using the provided shiba avatar as the exact character reference, make a wide 2:1 hero image showing this same cute tan shiba bun as a complete full-body dog centered, happy and eager to go for a walk, one paw lifted, tightly curled tail clearly visible. Preserve the pointy ears, cream cheeks and chest, squinting arc eyes and thin orange collar. Soft rounded blob shapes with no outline, simple flat round minimal design. Plain flat solid cream #fbf5ec background edge to edge, no scenery, ample empty margin around the full dog. Palette ink #3b2a20, orange #e9773a, soft peach #fde6d3, tan and white. No texture, gradients, shadows, lighting, realistic fur, text, letters, logos or watermark.” Checks: image dimensions and byte sizes observed as listed; vibe check --tier task could not run because vibe was not installed. Builds, integration and full suites are deferred to the host’s shared final gate. Integration candidate: null; integration-stage not run, owned by the host. Agent checks: [].",
+          "view": "Compare the avatar.webp and hero.webp files in character-candidates/01 and character-candidates/02.",
+          "path": "",
+          "commit": "beebe492ff74aa901072d938a702fe4b576d0540",
+          "changed": true,
+          "ms": 154364,
+          "usage": null
+        }
+      ]
+    },
+    "b": {
+      "branch": "ab/dog-character-2/b",
+      "approach": "# Approach b — characters 03 and 04 (round minimal with a soft line)\n- id 03 'long boy': a long, low dachshund-like dog, flat tan fill with a thin soft brown line around it, long floppy ears, dot eyes, an orange scarf. The long body is the joke: keep it very simple and friendly.\n- id 04 'cloud': a fluffy bichon or poodle whose head and body are white cloud shapes with a thin brown line, tiny dot eyes close together, small black nose, an orange bow or collar. Round and soft.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T08:21:54.955Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Created two mascot pairs with the built-in image generation tool. Each hero used its character’s avatar as a reference. Sharp resized and converted the images and normalized their connected backgrounds to cream. The long-boy hero uses near-lossless compression to meet the size limit.\n\nFiles: 03/avatar.webp — 384×384, 51,362 bytes; 03/hero.webp — 1200×600, 113,220 bytes; 04/avatar.webp — 384×384, 50,108 bytes; 04/hero.webp — 1200×600, 125,846 bytes. All four corners of every output were verified as #fbf5ec.\n\nPrompts used: 03 avatar — “Centered face and bust of a cute long, low dachshund-like dog, flat tan fill, thin soft brown outline, long floppy ears, tiny dot eyes, and one orange scarf. Round minimal design, friendly handmade simplicity, big readable shapes.” 03 hero — “Use the reference image as the exact character identity and style reference. Create a wide 2:1 hero illustration of this same friendly tan dachshund, now full body, with an exaggerated long low body, short legs, floppy ears, dot eyes and the same orange scarf, in a happy eager let’s-go-for-a-walk pose.” 04 avatar — “Centered face and bust of a cute bichon or poodle with white cloud-shaped fluffy head and body, thin soft brown outline, tiny dot eyes close together, small dark nose and one orange bow collar. Round minimal design, friendly handmade simplicity, big readable shapes.” 04 hero — “Use the reference image as the exact character identity and style reference. Create a wide 2:1 hero illustration of this same cute white bichon or poodle, now full body, head and body like soft white clouds, tiny close dot eyes, small dark nose and same orange bow collar, in a happy eager let’s-go-for-a-walk pose.” All prompts specified a flat cream background and excluded texture, gradients, realistic fur, lighting, scenery, text, logos and watermarks.\n\nChecks: dimensions, byte sizes and corner pixels observed as above; visual inspection of both avatars and generated heroes completed. `vibe check --tier task` was attempted once but the `vibe` command was unavailable. Builds, integration and full suites are deferred to the host’s shared final gate. Integration-stage status: not run; no integration tool was available, host owns the check. Candidate: null. agentChecks: [].",
+          "view": "Compare the four files in character-candidates/03 and character-candidates/04.",
+          "path": "",
+          "commit": "488abec7e735dad3d93858134d6d6f8b0ac3514a",
+          "changed": true,
+          "ms": 140320,
+          "usage": null
+        }
+      ]
+    },
+    "c": {
+      "branch": "ab/dog-character-2/c",
+      "approach": "# Approach c — characters 05 and 06 (pen doodle)\n- id 05 'scruffy': a scruffy little terrier drawn as a quick pen doodle: wobbly dark-brown line, messy fur tufts on the head as a few zigzag strokes, dot eyes, tongue out, a small orange collar as the only color patch.\n- id 06 'bean': the most reduced doodle possible: a bean-shaped dog made of very few strokes, two dot eyes, a tiny nose, two little ears, a tail wagging with two motion ticks, one orange patch on its back. Lots of empty space. Charming because it is almost nothing.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T08:21:20.988Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Created two pen-doodle candidates. Scruffy is a lively terrier with an orange collar; Bean is a much more reduced, bean-shaped dog with an orange back patch. Their WebP backgrounds were normalized to flat #fbf5ec. Files: 05/avatar.webp 384×384, 20,044 bytes; 05/hero.webp 1200×600, 68,664 bytes; 06/avatar.webp 384×384, 5,054 bytes; 06/hero.webp 1200×600, 14,576 bytes.\n\nPrompts used: 05 avatar — “Create a single original mascot avatar, square composition. Scruffy: a cute little terrier face and upper bust, drawn as a quick handmade pen doodle with thin slightly wobbly dark brown (#3b2a20) lines, a few zigzag fur tufts on the head, dot eyes, tiny nose, tongue out, and a small orange (#e9773a) collar as the only color patch. Extremely simple, quiet, charming, lots of empty space, big readable silhouette. Flat uniform cream #fbf5ec background. No texture, gradients, shading, lighting, scenery, text, letters, logos or watermark.” 05 hero — “Using the reference as the exact character design, draw Scruffy the same little terrier as a full-body character in a happy eager let's-go-for-a-walk pose, centered in a wide landscape image with lots of empty space. Match the wobbly thin dark brown pen line, zigzag head tufts, floppy ears, dot eyes, tongue out and small orange collar as the only color patch. Simple hand doodle, cute proportions. Flat uniform cream #fbf5ec background, no scenery; at most a ground line. No texture, gradients, shading, lighting, text, letters, logos or watermark.”\n\n06 avatar — “Create a single original mascot avatar, square composition. Bean: the most reduced and adorable dog doodle possible, face or bust, a rounded bean-shaped dog with very few thin, slightly wobbly dark brown (#3b2a20) pen strokes, two dot eyes, a tiny nose, two little ears and one small orange (#e9773a) patch on the visible side of its back. It is charming because it is almost nothing. No other color patches. Lots of empty space, centered. Flat uniform cream #fbf5ec background. No texture, gradients, shading, lighting, scenery, text, letters, logos or watermark.” 06 hero — “Using the reference as the exact character design, draw Bean as a full-body dog in a happy eager let's-go-for-a-walk pose, centered in a wide landscape with lots of empty space. The most reduced doodle possible: the same bean-shaped dog made of very few thin slightly wobbly dark-brown pen strokes, two dot eyes, tiny nose, two little floppy ears, tiny feet and a wagging tail with two motion ticks. One orange patch on its back, no other color patches. Charming because it is almost nothing. Flat uniform cream #fbf5ec background. No scenery, texture, gradients, shading, lighting, text, letters, logos or watermark.”\n\nVerification: Sharp confirmed dimensions, byte sizes and cream corner pixels. `vibe check --tier task` could not run because `vibe` is unavailable. Builds, integration and full suites are deferred to the host’s shared final gate. Integration-stage status: not run; candidate: null; owner: host. agentChecks: [].",
+          "view": "Compare the avatar and hero files in character-candidates/05 and character-candidates/06.",
+          "path": "",
+          "commit": "f31bf9ecae41422273eaea95f4052e3fc02bcb17",
+          "changed": true,
+          "ms": 106321,
+          "usage": null
+        }
+      ]
+    },
+    "d": {
+      "branch": "ab/dog-character-2/d",
+      "approach": "# Approach d — characters 07 and 08 (monoline)\n- id 07 'corgi': a chubby corgi in a bold monoline (thick constant-weight dark-brown line, rounded ends): big upright ears, short legs, round bottom, dot eyes, small smile, an orange collar as the single fill.\n- id 08 'curly': a small curly-haired dog in a thin monoline: the head outline is a scalloped curly cloud, long simple body line, dot eyes, tiny nose, an orange leash or collar as the single fill. Light and elegant.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T08:21:43.863Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Created two monoline mascot candidates: a bold, upright-eared corgi (07) and a lighter curly-haired dog (08). Both pairs use an orange collar and a flat cream background. Exported with sharp; all files are below 131,072 bytes. The corgi hero is a seated, walk-ready pose, while the curly dog is stepping forward.\n\nFiles: 07/avatar.webp — 384×384, 36,698 bytes; 07/hero.webp — 1200×600, 59,916 bytes; 08/avatar.webp — 384×384, 15,962 bytes; 08/hero.webp — 1200×600, 39,440 bytes.\n\nPrompts used for the delivered images:\n• 07 avatar: “Square avatar: a chubby corgi face and bust, centered, giant upright ears, dot eyes, small smile. Draw ONLY dark brown #3b2a20 bold constant-width lines on a flat solid cream #fbf5ec background. The dog interior is the same cream as the background: NO patches or colored fur, no face fills. A small orange #e9773a collar is the ONLY colored region. Simple airy monoline, rounded line ends. No shadows, texture, gradients, scenery, text or watermark.”\n• 07 hero: “Use the reference as the same corgi character. Create a wide 2:1 illustration showing the whole chubby corgi, with giant upright ears, round bottom and short legs, happily ready to go for a walk, centered with generous empty space around all sides. Bold constant-weight dark brown #3b2a20 monoline with round ends, dot eyes, little smile; small orange #e9773a collar is the only colored fill. Dog interior same flat cream #fbf5ec as background, no other fills. Flat solid cream background, no texture, gradients, shadows, lighting, scenery, text, logo or watermark.”\n• 08 avatar: “Square avatar of a cute small curly-haired dog, centered face and bust. Head silhouette is a soft scalloped curly cloud with floppy ears, dot eyes and tiny nose, sweet smile. Light elegant thin constant-weight dark brown #3b2a20 monoline, rounded line ends, plenty of empty space. Dog interior the same flat cream #fbf5ec as background, no fur fills or patches. A tiny orange #e9773a collar is the only colored fill. Flat solid cream background; no texture, gradients, shading, scenery, text, logo or watermark.”\n• 08 hero: “Use the reference as the same small curly-haired dog character. Wide 2:1 composition, centered full body with generous margins, joyfully stepping forward ready for a walk, scalloped cloud head, floppy ears, dot eyes and tiny nose, long simple body line and short legs. Light elegant thin constant-weight dark brown #3b2a20 monoline with rounded ends. A small orange #e9773a collar is the only colored fill. The dog interior and background are the same flat solid cream #fbf5ec. No texture, gradients, shadows, lighting, scenery, text, logo or watermark.”\n\nVerification: the export script reported the dimensions and byte sizes above, and git status showed only the four requested files. `vibe check --tier task` could not run because `vibe` is not installed. Builds, integration and full suites are deferred to the host’s shared final gate. Integration-stage: not run; no integration tool was provided, owner: host. Candidate: null. agentChecks: [].",
+          "view": "Compare the avatar and hero files in character-candidates/07 and character-candidates/08.",
+          "path": "",
+          "commit": "6b6b7c719d9e0418da2980188cfefe04ec208b7a",
+          "changed": true,
+          "ms": 129172,
+          "usage": null
+        }
+      ]
+    },
+    "e": {
+      "branch": "ab/dog-character-2/e",
+      "approach": "# Approach e — characters 09 and 10 (hybrids of the liked styles)\n- id 09 'offset': a monoline puppy drawn in dark-brown line over a soft flat color blob that is slightly offset from the line (peach #fde6d3 for the body, orange for one ear), like a modern editorial spot illustration. Dot eyes, simple smile.\n- id 10 'orange': a one-color mascot: the whole dog is a solid flat orange #e9773a silhouette with rounded shapes and floppy ears, with only cream dot eyes, a cream muzzle patch and a dark nose inside it. No outline. Works like a rubber stamp or a logo, but soft and friendly.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T08:22:09.528Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Created two built-in imagegen character pairs. 09 is a monoline puppy with an offset peach blob and orange ear; 10 is a rounded orange silhouette. Sharp converted the images to lossless WebP with flat #fbf5ec backgrounds. Files: 09/avatar.webp 384×384, 5,784 bytes; 09/hero.webp 1200×600, 31,908 bytes; 10/avatar.webp 384×384, 7,356 bytes; 10/hero.webp 1200×600, 7,920 bytes. Prompts: 09 avatar: 'Use case: illustration-story. Square avatar for a dog-walk app: a centered cute puppy bust, dark-brown #3b2a20 constant-weight monoline drawing over a soft flat peach #fde6d3 blob slightly offset from the line, one orange #e9773a floppy ear, dot eyes and simple smile. Handmade modern editorial spot illustration, sparse and quiet. Flat uniform cream #fbf5ec background. No texture, gradients, lighting, scenery, text, logo or watermark.' 09 hero: 'Use the reference as the identity and style of this same puppy. Wide 2:1 hero image, show its entire body centered, happily eager to go for a walk, in a playful standing pose. Dark brown constant-weight monoline over a slightly offset flat peach body blob, one orange ear, dot eyes and smile. Sparse modern editorial illustration. Flat uniform cream #fbf5ec background, at most a ground line. No scenery, texture, gradients, lighting, text, logo or watermark.' 10 avatar: 'Use case: illustration-story. Square avatar for a dog-walk app: centered cute distinct puppy bust made of a solid flat orange #e9773a silhouette, rounded shapes and floppy ears, only cream dot eyes, cream muzzle patch and a dark brown nose inside it. No outline, soft friendly minimal mascot. Flat uniform cream #fbf5ec background. No texture, gradients, lighting, scenery, text, logo or watermark.' 10 hero: 'Use the reference as the identity and style of this same puppy. Wide 2:1 hero image, show its entire body centered, happily eager to go for a walk, in a playful standing pose. Solid flat orange #e9773a rounded silhouette and floppy ears, cream dot eyes, cream muzzle patch and dark brown nose; no outline. Soft friendly minimal mascot. Flat uniform cream #fbf5ec background, at most a ground line. No scenery, texture, gradients, lighting, text, logo or watermark.' Validation: Sharp reported the dimensions, byte sizes, and #fbf5ec corner pixels above. The task-tier check was attempted but could not run because the vibe command was unavailable. Builds, integration and full suites are deferred to the host's shared final gate. Integration-stage status: not run; no integration tool was available, host owns the gate; candidate: null. Agent checks: [].",
+          "view": "Compare the avatar and hero files in character-candidates/09 and character-candidates/10.",
+          "path": "",
+          "commit": "7bf172d39feefa668da0317bc64b926f1390367e",
+          "changed": true,
+          "ms": 154821,
+          "usage": null
+        }
+      ]
+    }
+  }
+}
