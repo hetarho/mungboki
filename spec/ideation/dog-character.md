@@ -39,13 +39,12 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - v1: one-line style for every picture and the logo; several breeds / not: animation
 
 ## views
-- [o] colour-rule: login canvas and Home example in matcha, warm grey and brown steps, logo candidates below → index.html
+- [o] colour-rule: login canvas and Home example in matcha, warm grey and brown steps, logo candidates below → dog-character/index.html
 - [x] rounds: character sheets of rounds 1-4 and the first logo page ← their kept pictures live on the ab/dog-character branches
 
 ## prototype
-- [o] maltese: face and walking pictures of the Maltese → ab/dog-character-4/a
 - [o] logo-p3: leash logo P3 → ab/dog-character-4/f
-- [x] others: remaining variants of rounds 1-4 ← not chosen; breeds 03, 04, 06, 07, 09, 10 stay on ab/dog-character-4/b to e for a later breed choice
+- [x] others: remaining variants of rounds 1-4 ← not the logo; the Maltese pictures used by T009 are on ab/dog-character-4/a, breeds 03, 04, 06, 07, 09, 10 stay on ab/dog-character-4/b to e for a later breed choice
 
 ## domains
 - [o] DESIGN: colour tokens, one-line artwork rule, primary-colour limit, brown hierarchy, name and logo →DESIGN
