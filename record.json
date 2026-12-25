@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "slug": "dog-character",
+  "base": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+  "createdAt": "2026-12-25T07:11:28.307Z",
+  "mode": "speed",
+  "shared": "# Dog character candidates — shared brief\n\nGoal: the owner rejected the current painterly, picture-book dog artwork because it looks AI-made. They want ONE cute, simple mascot-style dog character instead. Six sessions each make one candidate in a clearly different style so the owner can compare them inside the real app. You make exactly one candidate: the style described in your own approach.\n\nWhat to deliver: replace these four files in place, same names, same pixel sizes, so no code needs to change.\n- `web/src/assets/default-dog.webp` — 384x384, the character's face/bust for a circular avatar crop, on a flat background.\n- `web/src/assets/home-hero.webp` — 1200x600, the full character in a happy \"let's go for a walk\" pose, centred, on a flat or near-flat background (at most one or two simple shapes such as a ground line or a sun). No painted scenery.\n- `web/src/assets/history-empty.webp` — 1200x600, the same character sitting and waiting next to a leash, same background treatment.\n- `web/src/assets/earned-stamp.webp` — 168x168 with transparent background, a round stamp of the character's face in leaf green #7fa66a tones, readable at 28 CSS px.\n\nRules:\n- Generate every image with Codex's built-in image generation tool. Generate the avatar first and pass it as the reference image for the other three so the character stays identical. If the tool is unavailable, stop and say so: never substitute SVG, canvas or script-drawn art, stock downloads or solid-color files.\n- It must look like a designed mascot, not an AI illustration: no brush or paper texture, no gradients that imitate painting, no realistic fur, no detailed backgrounds, no lighting effects. Simple shapes, few colors, big readable silhouette, cute proportions.\n- Palette (DESIGN-2): cream #fbf5ec, soft peach #fde6d3, ink #3b2a20, accent orange #e9773a, leaf #7fa66a, white. The dog may be cream, tan or white; keep one orange accent on it (collar, bandana or ear).\n- No text, letters, logos or watermark in any image.\n- Each file stays under 131072 bytes (the existing test `web/src/ui/Artwork.test.tsx` checks this). Convert and resize with tools already on the machine; add no dependency.\n- Change nothing but these four files. Do not edit `spec/`, code, tests or configuration.\n- When done, run `npm --prefix web test -- src/ui/Artwork.test.tsx` and report pixel size and bytes of each file plus the prompts you used.\n",
+  "prep": {
+    "setup": "npm --prefix web ci",
+    "basePort": 4101
+  },
+  "route": {
+    "provider": "codex",
+    "model": "gpt-6.1-terra",
+    "effort": "high",
+    "listed": true
+  },
+  "variants": {
+    "a": {
+      "branch": "ab/dog-character/a",
+      "approach": "# Approach a — flat sticker\nMessenger-emoticon sticker style. Thick, even dark-brown outline (ink #3b2a20), two or three flat fills, a white sticker border around the character, tiny blush marks. Chubby body, big head, small dot-and-highlight eyes, a wide open happy mouth. Think of a character sticker pack, not an illustration.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T07:14:27.198Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Created four matching flat-sticker dog assets with the built-in image generation tool. The mascot has a large head, brown outlines, blush, a white sticker border and an orange collar; the green stamp simplifies its face for small sizes. Files: default-dog.webp 384×384, 10,962 bytes; home-hero.webp 1200×600, 24,298 bytes; history-empty.webp 1200×600, 27,558 bytes; earned-stamp.webp 168×168, 9,664 bytes with transparency.\n\nArtwork check: `npm --prefix web test -- src/ui/Artwork.test.tsx` passed all 4 tests. `vibe check --tier task` could not run because `vibe` was not found. Builds, integration and full suites are deferred to the host’s shared final gate. Integration-stage status: not run; the integration tool was unavailable, and the host owns that check. Candidate: null. agentChecks: []. Replaced scope: the four requested artwork files only.\n\nPrompts used:\n1. “Use case: stylized-concept. Asset: square dog avatar for circular crop. Design one cute chubby cream dog mascot, face and upper bust centered with room around ears, floppy tan ears, orange collar, big head, tiny dot eyes with white highlights, tiny blush marks, wide open happy mouth. Messenger emoticon sticker style: thick even dark brown #3b2a20 outline, two or three flat fills, clean white sticker border. Flat cream #fbf5ec background. Simple crisp vector-like shapes, no texture, no gradients, no realistic fur, no scenery, no lighting effects. No text, letters, logos or watermark.”\n2. “Use case: stylized-concept. Asset: wide 2:1 dog walking app hero. Use reference image for exact dog character identity: cream dog, tan floppy ears, forehead tuft, orange collar, dot-highlight eyes, blush and wide happy open mouth. Show same full chubby dog centered in an energetic happy let's-go-for-a-walk pose, feet visible, ample margin. Messenger emoticon sticker style, thick even dark brown outline, white sticker border, flat fills. Flat cream #fbf5ec background, at most a simple ground line. No scenery, texture, gradients, lighting effects, text, letters, logos or watermark.”\n3. “Use case: stylized-concept. Asset: wide 2:1 dog walking app empty history state. Use reference image for exact dog character identity: cream dog, tan floppy ears, forehead tuft, orange collar, dot-highlight eyes, blush and wide happy open mouth. Show same full chubby dog sitting and waiting next to a simple leash, centered with ample margin. Messenger emoticon sticker style, thick even dark brown outline, white sticker border, flat fills. Flat cream #fbf5ec background, at most a simple ground line. No scenery, texture, gradients, lighting effects, text, letters, logos or watermark.”\n4. “Use case: stylized-concept. Asset: round dog face achievement stamp, readable at 28 CSS pixels. Use reference image for exact dog character identity: floppy ears, forehead tuft, dot-highlight eyes, blush, wide happy open mouth and collar. Simplify to a bold round face emblem in leaf green #7fa66a tones and white, with thick lines and a clean round border. Messenger emoticon sticker style, flat solid colors, centered with padding. Genuinely transparent background outside the round stamp. No texture, gradients, lighting effects, text, letters, logos or watermark.”",
+          "view": "Review the home screen, circular dog avatar, empty history state and earned stamp in the host-served app.",
+          "path": "",
+          "commit": "0fc133cb75ab35da93b4cbbd2557db1bf983fb1c",
+          "changed": true,
+          "ms": 167895,
+          "usage": null
+        }
+      ]
+    },
+    "b": {
+      "branch": "ab/dog-character/b",
+      "approach": "# Approach b — round minimal\nNo outlines at all. The dog is built from soft rounded blobs like a rice cake: head and body almost one shape, two-heads-tall, stubby legs, floppy ears as simple drops. Face is two small dot eyes, a small oval nose and a tiny smile, placed low on the face. Flat fills only, at most four colors. Calm and very soft, like a minimalist plush mascot.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T07:14:09.823Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "blocked",
+          "summary": "Generated all four mascot images with the built-in image tool, using the avatar as the reference for the other three. The variant could not be built: this machine has no available WebP conversion or resizing utility, and the brief requires using tools already installed. The four app assets remain unchanged, so there are no new WebP dimensions or byte counts to report.\n\nPrompts used: (1) square, outline-free tan rice-cake dog bust with floppy ears, low-set dot eyes, oval nose, smile and orange collar on cream; (2) the same dog in a centered, happy walking pose on cream; (3) the same dog sitting beside an orange leash on cream; (4) the same face as a round leaf-green reward stamp on a transparent background. Each prompt requested flat fills, no texture, gradients, lighting, text, logo or watermark.\n\nThe requested Artwork.test.tsx check passed four tests against the unchanged assets. `vibe check --tier task` could not run because `vibe` is unavailable. Build, integration and full-suite checks are deferred to the host’s shared final gate; integration is not run, candidate is null, and the host owns that check. agentChecks: [].",
+          "view": "The generated images need conversion before they can be compared in the app.",
+          "path": "",
+          "commit": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+          "changed": false,
+          "ms": 150574,
+          "usage": null
+        },
+        {
+          "at": "2026-12-25T07:19:27.378Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Converted the existing round mascot images to WebP, preserving the stamp’s transparent background. Files: default-dog.webp 384×384, 3,402 bytes; home-hero.webp 1200×600, 8,524 bytes; history-empty.webp 1200×600, 10,226 bytes; earned-stamp.webp 168×168, 9,826 bytes. Artwork.test.tsx passed all 4 tests. The task-tier check could not run because `vibe` is unavailable. Build, integration and full-suite checks are deferred to the host’s shared final gate; integration is not run, candidate is null, and the host owns that check. agentChecks: []. Original prompts, summarized: a flat, outline-free tan rice-cake dog bust with floppy ears, low-set dot eyes, oval nose, smile and orange collar on cream; the same dog in a centered happy walking pose; the same dog sitting beside an orange leash; and the same face as a round leaf-green reward stamp on transparency. Each requested no texture, gradients, lighting, text, logo or watermark.",
+          "view": "Compare the mascot on the home screen, empty history state, avatar and earned stamp.",
+          "path": "",
+          "commit": "8c6c7b7baf48abd822e7fe98a201c373d6962ffa",
+          "changed": true,
+          "ms": 36088,
+          "usage": null,
+          "followUp": true
+        }
+      ]
+    },
+    "c": {
+      "branch": "ab/dog-character/c",
+      "approach": "# Approach c — hand-drawn doodle\nA quick pen doodle as in a personal picture diary. Slightly wobbly, uneven dark-brown line drawn by hand, loose and imperfect on purpose; color only as a few flat patches that do not quite fill the lines (an orange ear, an orange collar). Lots of empty cream space. Simple dot eyes, a happy tongue. Charming because it looks drawn by a person in ten seconds.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T07:14:09.633Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "blocked",
+          "summary": "Generated the four doodle images with the built-in image generator, using the avatar as the reference for the other three. The variant could not be installed: this environment has no available image converter or WebP encoder, and the brief prohibits adding a dependency. The four existing assets remain unchanged, so the passing Artwork.test.tsx result (4 tests) applies only to the original assets. `vibe check --tier task` could not run because `vibe` is unavailable. Builds, integration checks, and full suites are deferred to the host’s shared final gate; integration-stage status is not-run, candidate is null, and the host owns that gate. agentChecks: [].\n\nPrompts used: avatar — a centered, cute dog face and bust in a quick, wobbly dark-brown diary doodle, with dot eyes, tongue, one orange ear and collar on flat cream; hero — the same referenced dog in a happy walking pose on cream; history — the same dog sitting beside a leash on cream; stamp — the same face as a simple green round stamp on transparent background. All prompts excluded text, logos, scenery, texture, gradients and lighting effects.",
+          "view": "No candidate is installed in the app; generated images require conversion and resizing before comparison.",
+          "path": "",
+          "commit": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+          "changed": false,
+          "ms": 150297,
+          "usage": null
+        },
+        {
+          "at": "2026-12-25T07:19:26.861Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Converted the existing doodle images to WebP, preserving their proportions and the stamp’s transparency. Sizes: default-dog.webp 384×384, 7,504 bytes; home-hero.webp 1200×600, 27,066 bytes; history-empty.webp 1200×600, 16,808 bytes; earned-stamp.webp 168×168, 7,456 bytes. The requested Artwork.test.tsx check passed all 4 tests. `vibe check --tier task` could not run because `vibe` is unavailable. Builds, integration checks, and full suites remain deferred to the host’s shared final gate; integration status is not-run, candidate is null, and the host owns that gate. agentChecks: [].\n\nPreviously reported generation prompts: avatar — a centered, cute dog face and bust in a quick, wobbly dark-brown diary doodle, with dot eyes, tongue, one orange ear and collar on flat cream; hero — the same referenced dog in a happy walking pose on cream; history — the same dog sitting beside a leash on cream; stamp — the same face as a simple green round stamp on transparent background. All excluded text, logos, scenery, texture, gradients and lighting effects.",
+          "view": "Compare the dog avatar and walking illustration on the home screen, the waiting illustration in empty history, and the earned stamp.",
+          "path": "",
+          "commit": "c33f40e53d11969644b8e23b0a740eeb02e6d3c0",
+          "changed": true,
+          "ms": 35614,
+          "usage": null,
+          "followUp": true
+        }
+      ]
+    },
+    "d": {
+      "branch": "ab/dog-character/d",
+      "approach": "# Approach d — pixel art\nRetro pixel art as in a 1990s virtual pet toy or handheld game. Draw the character on a small grid (about 32x32 for the avatar and stamp, about 64x48 for the wide scenes) and scale up with nearest-neighbour so every pixel is a crisp square: no anti-aliasing, no blur, no gradients. Limited palette of six colors at most from the brief. Chunky, readable, cute sprite with two-pixel eyes.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T07:14:27.825Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "blocked",
+          "summary": "Generated all four pixel-art candidates, but could not convert and resize them to WebP: Pillow, ImageMagick, ffmpeg, cwebp, and libwebp are unavailable in this environment. No repository files were changed. The existing artwork test passed all 4 tests against the unchanged assets; it does not validate the generated candidates. `vibe check --tier task` could not run because `vibe` is unavailable. Builds, integration, and full suites are deferred to the host’s shared final gate; integration is not run, candidate is null, and the host owns that check. agentChecks: [].\n\nExisting unchanged files: default-dog.webp 384×384, 16,694 bytes; home-hero.webp 1200×600, 108,076 bytes; history-empty.webp 1200×600, 75,872 bytes; earned-stamp.webp 168×168, 10,598 bytes.\n\nGeneration prompts: Avatar — a front-facing cream floppy-eared dog with an orange collar and green tag, in 1990s virtual-pet pixel art on a flat cream background. Hero — using the avatar as reference, the same dog standing with one paw raised and tail wagging, ready for a walk. History — using the avatar as reference, the same dog sitting beside a coiled leash. Stamp — using the avatar as reference, the dog’s face in a round leaf-green badge with a transparent outside. All prompts requested crisp pixel edges, the brief’s limited palette, and no text, textures, gradients, or detailed scenery.",
+          "view": "The app still displays the original artwork; the generated candidates have not been installed.",
+          "path": "",
+          "commit": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+          "changed": false,
+          "ms": 168553,
+          "usage": null
+        },
+        {
+          "at": "2026-12-25T07:19:39.503Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Converted the existing pixel-art PNGs using nearest-neighbour resizing. The two wide scenes use lossy WebP compression to stay under the size limit; the avatar and transparent stamp use lossless WebP. Files: default-dog.webp 384×384, 55,148 bytes; home-hero.webp 1200×600, 15,782 bytes; history-empty.webp 1200×600, 17,998 bytes; earned-stamp.webp 168×168, 18,942 bytes.\n\nThe artwork test passed: 4 tests in 1 file. `vibe check --tier task` could not run because `vibe` is unavailable. Builds, integration, and full suites are deferred to the host’s shared final gate. Integration: not run; no integration tool was available, the host owns the check, and candidate is null. agentChecks: [].\n\nPreviously reported generation prompts: avatar—a front-facing cream floppy-eared dog with an orange collar and green tag, in 1990s virtual-pet pixel art on a flat cream background; hero—the same dog standing with one paw raised and tail wagging, ready for a walk; history—the same dog sitting beside a coiled leash; stamp—the dog’s face in a round leaf-green badge with a transparent outside. The latter three used the avatar as reference. All requested crisp pixel edges, the brief’s limited palette, and no text, textures, gradients, or detailed scenery.",
+          "view": "Compare the mascot on the home screen, empty walk history, avatar, and earned stamp.",
+          "path": "",
+          "commit": "8e419d742fa7fc24259a945372688ebe84e57e05",
+          "changed": true,
+          "ms": 48219,
+          "usage": null,
+          "followUp": true
+        }
+      ]
+    },
+    "e": {
+      "branch": "ab/dog-character/e",
+      "approach": "# Approach e — geometric logo mascot\nA mascot built only from basic geometric shapes: circles, half circles, rounded rectangles and triangles, as in a modern app logo. Perfectly clean edges, flat fills, no outline, strict symmetry in the face, ears as half circles or rounded triangles. Three or four colors. It should work as a brand mark: instantly recognisable at tiny size.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T07:14:48.496Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "blocked",
+          "summary": "The four mascot images were generated, but the variant could not be installed: this environment has no available WebP conversion or resizing tool, and the brief prohibits adding dependencies. No workspace files were changed. The green stamp also has visible artifacts in its fill.\n\nPrompts used: (1) A symmetrical, geometric tan dog face with dark floppy ears, cream muzzle and orange collar on flat cream, using simple shapes and no texture or text. (2) Using that avatar as reference, the same full-body dog in a happy walking pose on cream with a ground line. (3) Using the avatar as reference, the same dog sitting beside a leash on cream with a ground line. (4) Using the avatar as reference, a circular green-and-cream face stamp on transparency; a second stamp generation requested cleaner solid fills. All prompts specified flat shapes, no shading, and no text or watermark.\n\nThe requested Artwork test passed 4 tests against the existing assets, so it does not validate the generated candidate. `vibe check --tier task` could not run because `vibe` is unavailable. Build, integration, and full-suite checks are deferred to the host's shared final gate. Integration is not run; the host owns that gate. Candidate: null. agentChecks: []. Pixel sizes and byte counts for the required WebP files are unavailable because conversion was blocked.",
+          "view": "Generated image previews in this conversation; the app still displays its existing artwork.",
+          "path": "",
+          "commit": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+          "changed": false,
+          "ms": 189121,
+          "usage": null
+        },
+        {
+          "at": "2026-12-25T07:19:29.257Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Converted the existing geometric mascot images to WebP, preserving the stamp’s transparent background. The revised stamp retains small light artifacts in its green fill.\n\n- default-dog.webp: 384×384, 6,182 bytes\n- home-hero.webp: 1200×600, 14,428 bytes\n- history-empty.webp: 1200×600, 15,546 bytes\n- earned-stamp.webp: 168×168, 9,634 bytes\n\nThe requested Artwork test passed all 4 tests against the converted files. `vibe check --tier task` could not run because `vibe` is unavailable. Build, integration, and full-suite checks remain deferred to the host’s shared final gate; integration is not run, candidate is null, and agentChecks is [].\n\nThe prior generation prompts, as recorded in the previous run’s summary, requested: a symmetrical geometric tan dog face with dark floppy ears, cream muzzle and orange collar; the same full-body dog in a happy walking pose; the same dog sitting beside a leash; and a circular green-and-cream face stamp on transparency, followed by a request for cleaner solid fills. All specified flat shapes, no shading, text or watermark. Exact prompt wording was not retained.",
+          "view": "Compare the mascot on the home screen, circular avatar, empty history state and earned stamp.",
+          "path": "",
+          "commit": "71cc1d2d3242cd2024ac349893e1593a2e1eb89a",
+          "changed": true,
+          "ms": 37994,
+          "usage": null,
+          "followUp": true
+        }
+      ]
+    },
+    "f": {
+      "branch": "ab/dog-character/f",
+      "approach": "# Approach f — monoline\nA single continuous-looking line of constant medium weight in dark brown (ink #3b2a20) on cream, rounded line ends, no fills except one solid orange accent (collar or one ear). Simple and airy, like a friendly icon set or a line-art logo. Dot eyes, small curved smile. Keep the line count low and every curve smooth.\n",
+      "runs": [
+        {
+          "at": "2026-12-25T07:14:18.314Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "blocked",
+          "summary": "The four mascot images were generated, but the variant could not be installed: no available image converter or WebP encoder was found, and the brief prohibits adding a dependency. The workspace remains unchanged. The generated source PNGs are under /home/gusta-work/.codex/generated_images/01a2ac0a-824e-7583-94e5-cf0fc7064f55/ (avatar: exec-07640bd6-051b-42bf-9b30-5b6ca409aab2.png; hero: exec-28039a81-5b4d-40d6-a4dc-ba04ebe4d59b.png; history: exec-4589c8a1-2366-4975-ba67-e76d83cfda82.png; stamp: exec-3ed80cbe-88c2-48da-9583-f0d7a5d91c2d.png).\n\nBuilt-in image generation prompts requested: (1) a centered floppy-eared dog bust on cream, drawn in smooth dark-brown monoline with dot eyes, a smile and an orange collar; (2) the same referenced dog full body in a happy walking pose; (3) the same referenced dog sitting beside a leash; and (4) the referenced face in a round leaf-green stamp on transparency. All prompts excluded texture, shading, scenery and text.\n\nThe existing, unchanged assets measure: default-dog.webp 384×384, 16,694 bytes; home-hero.webp 1200×600, 108,076 bytes; history-empty.webp 1200×600, 75,872 bytes; earned-stamp.webp 168×168, 10,598 bytes. The isolated Artwork test passed all four tests against those existing assets, so it does not validate the candidate. `vibe check --tier task` could not run because `vibe` was not found. Builds, integration and full suites are deferred to the host's shared final gate. Integration-stage status: not run; no integration tool or candidate was observed, host owns that gate. Candidate: null. agentChecks: [].",
+          "view": "No candidate is installed in the app; review the generated source PNGs or provide an existing WebP conversion utility.",
+          "path": "",
+          "commit": "ef8c4c2211f6322ff0829d8cbb763c884bbc5570",
+          "changed": false,
+          "ms": 158965,
+          "usage": null
+        },
+        {
+          "at": "2026-12-25T07:19:20.374Z",
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "outcome": "completed",
+          "summary": "Converted the existing monoline mascot images to WebP using centered, aspect-preserving resizing. File sizes: default-dog.webp 384×384, 7,228 bytes; home-hero.webp 1200×600, 19,482 bytes; history-empty.webp 1200×600, 17,090 bytes; earned-stamp.webp 168×168, 7,722 bytes, with transparency. All are below the size limit. The original prompts requested: a floppy-eared dog bust in dark-brown monoline on cream with an orange collar; the same dog in a happy walking pose; the same dog sitting beside a leash; and its face as a leaf-green stamp on transparency. The prompts excluded texture, shading, scenery and text.\n\nThe isolated Artwork test passed all four tests against the converted assets. `vibe check --tier task` could not run because `vibe` is unavailable. Builds, integration and full suites are deferred to the host’s shared final gate. Integration status: not run; no integration tool or candidate was observed, and the host owns that gate. Candidate: null. agentChecks: [].",
+          "view": "View the home screen, avatar, empty history state and earned stamp in the app.",
+          "path": "",
+          "commit": "ff683bfdaaacf92dea1b7052e657cdf1e27aa835",
+          "changed": true,
+          "ms": 29106,
+          "usage": null,
+          "followUp": true
+        }
+      ]
+    }
+  }
+}
