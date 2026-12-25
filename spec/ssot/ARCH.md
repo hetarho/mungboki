@@ -4,7 +4,7 @@ gusta-parent: none
 gusta-first: [1, 2, 3, 5, 7, 13, 9]
 ---
 # ARCH Architecture
-> r3 | Stack, structure, conventions and verification for the dog-walk web app.
+> r4 | Stack, structure, conventions and verification for the dog-walk web app.
 
 ## decisions
 - ARCH-1 [o] Product stage and support scope
@@ -21,18 +21,19 @@ gusta-first: [1, 2, 3, 5, 7, 13, 9]
   - routing: React Router
   - package manager: npm, one lockfile per package
 - ARCH-3 [o] Location and distance: browser Geolocation API (`watchPosition`) only.
-  - No step counting.
+  - Owner's steps come from one step-source interface in `web/src/domain/`, handed out by the composition point. ← browsers expose no step-counter API; a real counter must be able to replace the stand-in without touching screens or records
+  - v1 implements it by deriving steps from the walked GPS distance. →= WALK-15
   - Tracking runs only while the page is open and the screen is on. No background tracking.
 - ARCH-4 [o] Map: Leaflet with OpenStreetMap tiles. The map must cost nothing. ← free and needs no API key; Kakao/Naver maps show Korean alleys in more detail but need a key and quota
-- ARCH-5 [o] Data storage: on the device, behind repository interfaces. No sign-in. ← no Supabase URL or key is configured for this project
-  - Each kind of data (dog, walks, active walk session) has one repository interface in `web/src/domain/`.
+- ARCH-5 [o] Data storage: on the device, behind repository interfaces. No accounts; signing in is a state of the device →= AUTH-1. ← no Supabase URL or key is configured for this project
+  - Each kind of data (dog, walks, active walk session, signed-in state) has one repository interface in `web/src/domain/`.
   - v1 implements them with browser storage in `web/src/data/`. Stored values carry a schema version.
   - UI and logic depend on the interfaces only, and receive the implementation from one composition point. Moving to Supabase means adding implementations and changing that point, nothing else.
   - Clearing browser data erases the records. The app says so on the My dog screen.
 - ARCH-6 [o] Folder structure
   - `web/src/domain/`: types, repository interfaces, pure logic
   - `web/src/data/`: repository implementations and browser I/O adapters (storage, geolocation, clock)
-  - `web/src/features/<name>/`: one folder per screen group (home, walk, history, dog)
+  - `web/src/features/<name>/`: one folder per screen group (login, home, walk, history, dog)
   - `web/src/ui/`: shared presentational components and design tokens
   - `web/src/app/`: routing, composition point, app shell
   - `server/src/`: HTTP API
@@ -62,12 +63,13 @@ gusta-first: [1, 2, 3, 5, 7, 13, 9]
   - Named exports. File names: `PascalCase.tsx` for components, `camelCase.ts` otherwise.
   - Tunable numbers are named constants in one config module per domain area, never inline literals.
   - Expected failures (permission refused, storage full, no signal) are returned as typed results, not thrown.
-  - No dead code, no commented-out code, no speculative abstraction beyond the repository interfaces of ARCH-5.
+  - No dead code, no commented-out code, no speculative abstraction beyond the repository interfaces of ARCH-5 and the step source of ARCH-3.
 
 ## constraints
-- Web only: anything a browser cannot do (step counter, health data, background location) is out of scope.
+- Web only: anything a browser cannot do (health data, background location) is out of scope. The missing step counter is stood in for by ARCH-3.
 
 ## chg
 - r1 261224 initial
 - r2 261224 ARCH-1 supports both Chrome on Android and Safari on iOS; ARCH-2 drops the no-paid-service rule (the free requirement covers the map only, ARCH-4); ARCH-11 decided: preview-only testing for the MVP
 - r3 261224 ARCH-5 decided: device storage behind repository interfaces, Supabase later; ARCH-2 adds routing and marks the server unused in v1; ARCH-6 ARCH-7 folder layout and dependency direction; ARCH-9 adds unit tests; ARCH-10 Vitest; ARCH-13+ code conventions
+- r4 261225 ARCH-3✎ no step counting → owner's steps from one replaceable step source, derived from distance in v1; ARCH-5✎ no sign-in → no accounts, signed-in state on the device; ARCH-6✎ + login feature folder; ARCH-13✎ abstraction exception + step source; constraint on the step counter follows ARCH-3

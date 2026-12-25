@@ -24,22 +24,28 @@ gusta-registered: true
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| VISION | 1 | 1 | - | 0 |
-| ARCH | 3 | 3 | - | 0 |
-| DESIGN | 2 | 2 | - | 0 |
-| WALK | 1 | 1 | - | 1 |
-| DOG | 1 | 1 | - | 0 |
-| MOTIVE | 1 | 1 | - | 0 |
+| VISION | 2 | 2 | - | 0 |
+| ARCH | 4 | 4 | - | 0 |
+| DESIGN | 3 | 3 | - | 0 |
+| WALK | 3 | 3 | - | 1 |
+| DOG | 2 | 2 | - | 0 |
+| MOTIVE | 2 | 2 | - | 0 |
+| AUTH | 1 | 1 | - | 1 |
+
+## review
+| id | st |
+|---|---|
+| yammy-territory | converted@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T009 | One-line artwork assets and the Artwork component | ARCH DESIGN | T020 | todo |
-| T020 | Warm grey and brown color tokens in the shared UI | DESIGN | - | todo |
-| T021 | Brown hierarchy and the primary-colour limit on every screen | DESIGN | T020 | todo |
-| T022 | Pictures, logo and the name 멍보기 on the screens | DESIGN | T009 T021 | todo |
+| T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | todo |
+| T035 | Fix review findings of T033 | ARCH | - | doing@261225.lgn7mb2k |
 
 ## next
-- gusta-implement-task T020
+- gusta-implement-task T035
+- gusta-implement-task T034
 - Decide WALK-11 (deleting a walk record) with the owner.
+- Decide AUTH-6 (real authentication, accounts, personal-data policy) with the owner before the first outside user.
 - ideation dog-character stays ready: app icon, breed-specific pictures (DOG) and Yammy candidates 2 and 3 are undecided.
