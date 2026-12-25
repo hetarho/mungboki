@@ -42,6 +42,11 @@ gusta-registered: true
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
 | T024 | Dog's diary: one line in the dog's voice for every walk | MOTIVE WALK DESIGN | - | todo |
 
+## work
+| id | workers | total | done | remaining | running | review | blocked | updated | history |
+|---|---|---|---|---|---|---|---|---|---|
+| yammy-mb7k2q9x-2 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2026-12-25T16:17:43.544Z | [history](work/yammy-mb7k2q9x-2.json) |
+
 ## next
 - gusta-implement-task T009
 - Decide WALK-11 (deleting a walk record) with the owner.

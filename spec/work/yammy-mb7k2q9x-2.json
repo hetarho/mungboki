@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T16:17:43.544Z",
+  "sourceCommit": "c3e4d58087355079ad5d348a27b7e3b91764f340",
+  "group": {
+    "id": "yammy-mb7k2q9x-2",
+    "branch": "yammy/mb7k2q9x/2",
+    "status": "active",
+    "createdAt": "2026-12-25T16:10:56.539Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T024"
+    ],
+    "lastRun": {
+      "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T16:17:43.115Z",
+      "stoppedAt": "2026-12-25T16:17:43.416Z",
+      "dispatched": 0,
+      "outcome": "needs-attention",
+      "failures": [
+        {
+          "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+          "role": "worker",
+          "error": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2"
+        }
+      ],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 1,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T024",
+      "title": "Dog's diary: one line in the dog's voice for every walk",
+      "dep": [],
+      "status": "blocked"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "group": "yammy-mb7k2q9x-2",
+      "taskId": "T024",
+      "tasks": [
+        "T024"
+      ],
+      "lane": null,
+      "owner": "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1",
+      "contributors": [
+        "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
+        "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1"
+      ],
+      "status": "blocked",
+      "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2",
+      "createdAt": "2026-12-25T16:10:57.073Z",
+      "startCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+      "submittedBase": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+      "submissionId": "f8534682-d02f-4ca4-b8d3-207a1eafc7ef",
+      "submittedAt": "2026-12-25T16:15:40.553Z",
+      "risk": null,
+      "dispatch": {
+        "id": "65f7b9ad-004e-4e88-8d01-c8ec3ac3efaf",
+        "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+        "role": "worker",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-25T16:16:21.236Z",
+        "finishedAt": "2026-12-25T16:16:58.999Z",
+        "error": null,
+        "summary": "리뷰에서 지적한 2건은 모두 사실이고, 기획 결정이 있어야 고칠 수 있어 멈췄습니다. 같은 산책의 일기 문구가 바뀌는 경우는 두 가지입니다.\n\n- **읽지 못하는 기록이 생기거나 다시 읽힐 때:** \"첫 산책\", \"제일 멀리\", \"목표 달성\" 문구가 다른 문구로 바뀝니다. 그 산책보다 나중의 기록이 깨져도 바뀝니다.\n- **휴대폰 시간대가 바뀔 때:** 산책의 날짜와 시각이 다르게 계산되어 문구가 바뀔 수 있습니다.\n\nMOTIVE-11은 문구가 바뀌지 않아야 하고 아무것도 저장하지 말라고 합니다. MOTIVE-7은 휴대폰의 현지 날짜를 따르라고 합니다. 세 가지를 모두 지킬 수는 없습니다.\n\n이번에는 코드를 고치지 않았고 검사도 다시 돌리지 않았습니다. 앞서 제출한 구현은 그대로 있습니다. 태스크 문서에는 이 문제를 적고, \"산책은 항상 같은 줄을 받는다\" 완료 기준의 체크를 풀었습니다."
+      },
+      "reviewHistory": [
+        {
+          "id": "937ff5c6-4f11-4728-9a05-200722356d05",
+          "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T024 commit 9aa2e8d adds diary lines to the three screens, but incomplete records can produce false claims or no line, and some copy asserts facts the walk record cannot establish. Worker evidence reports lint, build, 188 tests and the server syntax check passed; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/features/history/HistoryScreen.tsx:70",
+              "message": "T024: When an earlier saved walk is unreadable, the list excludes it but still derives lines from the remaining walks. A later walk can therefore be called the first or farthest, and its line can change if the missing record becomes readable. The result and detail screens also use incomplete lists. Handle incomplete history without presenting unsupported claims, and verify that case across the affected screens."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/features/history/WalkDetailScreen.tsx:50",
+              "message": "T024: If the individual walk is readable but the walk index cannot be read, the detail screen silently omits the diary card, contrary to the requirement that every walk detail show a line. Handle the list failure explicitly and provide a contract-consistent diary experience; verify the find-success/list-failure case."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/motivation/diaryLines.ts:27",
+              "message": "T024: Several variants assert facts absent from the saved record: the dawn line says the pair walked the road first, the night line says it was quiet enough to hear footsteps, and the morning line asserts wind. These can be selected solely from the start hour, contrary to MOTIVE-11's prohibition on invented events. Revise the copy to express the dog's feelings using facts the record establishes."
+            }
+          ],
+          "commit": "9aa2e8d12858f81384996548c0926f6b313712f5",
+          "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+          "submissionId": "971056d7-92b6-4d31-806a-39c7cf97f85e",
+          "createdAt": "2026-12-25T16:13:33.897Z",
+          "finishedAt": "2026-12-25T16:14:12.675Z",
+          "invalidatedAt": "2026-12-25T16:14:12.724Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "cfc35e96-d143-4d99-9ce7-1dd7ed91ef51",
+          "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T024 commit f1b3ac4 shows diary lines on all three screens, but the same walk’s line can change when history availability or the phone’s time zone changes, contrary to MOTIVE-11. Worker evidence reports lint, build, 195 tests and the server syntax check passed; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/motivation/diary.ts:21",
+              "message": "T024: If any saved record becomes unreadable, complete becomes false for every walk, so a previously displayed first-walk, farthest, or goal-completion line changes to another situation. It changes again if the record becomes readable. This also happens when the unreadable record is later than the walk being displayed. Resolve the conflict between stable lines, incomplete history, and the no-new-storage constraint with the product owner, then implement and verify the agreed behavior across the affected screens."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/motivation/diary.ts:43",
+              "message": "T024: Changing the phone’s time zone can change a saved walk’s local day or hour and therefore its diary situation and line. For example, the existing offset test selects morning for the same walk in Korea and night in UTC. MOTIVE-11 says a walk’s line never changes, while MOTIVE-7 requires local time and the task prohibits new storage. Obtain a product decision on that conflict and verify the agreed behavior when the phone’s time zone changes."
+            }
+          ],
+          "commit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c",
+          "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+          "submissionId": "f8534682-d02f-4ca4-b8d3-207a1eafc7ef",
+          "createdAt": "2026-12-25T16:15:40.715Z",
+          "finishedAt": "2026-12-25T16:16:21.064Z",
+          "invalidatedAt": "2026-12-25T16:16:21.122Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T024",
+          "commit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c",
+          "at": "2026-12-25T16:15:40.545Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T16:15:37.288Z",
+              "finishedAt": "2026-12-25T16:15:40.476Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T16:15:37.288Z",
+          "finishedAt": "2026-12-25T16:15:40.476Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 362,
+      "at": "2026-12-25T16:10:56.560Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-mb7k2q9x-2",
+        "branch": "yammy/mb7k2q9x/2",
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:10:56.539Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T024"
+        ]
+      }
+    },
+    {
+      "sequence": 363,
+      "at": "2026-12-25T16:10:56.598Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 364,
+      "at": "2026-12-25T16:10:56.999Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:10:56.993Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 365,
+      "at": "2026-12-25T16:10:57.073Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+        "group": "yammy-mb7k2q9x-2",
+        "taskId": "T024",
+        "tasks": [
+          "T024"
+        ],
+        "lane": null,
+        "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
+        "contributors": [
+          "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:10:57.073Z",
+        "startCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421"
+      }
+    },
+    {
+      "sequence": 366,
+      "at": "2026-12-25T16:11:00.659Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 367,
+      "at": "2026-12-25T16:11:00.936Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8a8a542f-379e-4a87-9f9a-8ea8dd54184f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:11:00.936Z"
+        }
+      }
+    },
+    {
+      "sequence": 368,
+      "at": "2026-12-25T16:11:00.960Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8a8a542f-379e-4a87-9f9a-8ea8dd54184f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:11:00.936Z"
+        }
+      }
+    },
+    {
+      "sequence": 369,
+      "at": "2026-12-25T16:13:30.295Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 370,
+      "at": "2026-12-25T16:13:30.425Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 371,
+      "at": "2026-12-25T16:13:30.452Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 372,
+      "at": "2026-12-25T16:13:33.729Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "9aa2e8d12858f81384996548c0926f6b313712f5",
+        "submittedBase": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+        "submissionId": "971056d7-92b6-4d31-806a-39c7cf97f85e",
+        "submittedAt": "2026-12-25T16:13:33.729Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T024",
+            "commit": "9aa2e8d12858f81384996548c0926f6b313712f5",
+            "at": "2026-12-25T16:13:33.718Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:13:30.510Z",
+                "finishedAt": "2026-12-25T16:13:33.643Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:13:30.510Z",
+            "finishedAt": "2026-12-25T16:13:33.643Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 373,
+      "at": "2026-12-25T16:13:33.743Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "8a8a542f-379e-4a87-9f9a-8ea8dd54184f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:11:00.936Z",
+          "finishedAt": "2026-12-25T16:13:33.743Z",
+          "error": null,
+          "summary": "모든 산책에 강아지 말투의 일기 한 줄이 붙습니다. 결과 화면과 산책 상세에는 `<이름>의 일기` 카드로, 기록 목록에는 날짜 아래에 나오고, 목록 제목은 `<이름>의 산책 일기`입니다. 일기는 저장하지 않고 볼 때마다 산책 기록에서 고르며, `web/src/data/`는 고치지 않았습니다.\n\n검증: `vibe check --tier task`로 lint, build, Vitest 188개, 서버 문법 검사가 모두 통과했습니다. 실제 브라우저에서는 보지 않았습니다.\n\n확인할 점:\n- 기록으로 알 수 없는 내용을 말할 수 있는 문구 4개를 바꿨습니다. \"하루에 두 번이라니\"(세 번째 산책이면 틀림), \"잠깐이었지만\"(거리는 짧아도 오래 걸었을 수 있음), \"해가 뜨기도 전에\"(여름에는 틀림), \"햇살 아래\"(날씨를 모름)입니다.\n- 읽을 수 없는 산책 기록은 세지 않습니다. 그래서 깨진 기록이 있으면 나중 산책에 \"첫 산책\"이나 \"제일 멀리\"가 나올 수 있습니다.\n- 산책 목록을 읽지 못하면 산책 상세에는 일기 카드가 나오지 않습니다.\n- 지난 날 산책의 일기에도 \"오늘\"이 나올 수 있습니다. 강아지가 그날 쓴 일기로 봤고, 결과 화면 테스트는 목표와 도장 문구에서만 \"오늘\"을 검사하도록 좁혔습니다."
+        }
+      }
+    },
+    {
+      "sequence": 374,
+      "at": "2026-12-25T16:13:33.897Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "937ff5c6-4f11-4728-9a05-200722356d05",
+          "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+          "status": "reviewing",
+          "commit": "9aa2e8d12858f81384996548c0926f6b313712f5",
+          "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+          "submissionId": "971056d7-92b6-4d31-806a-39c7cf97f85e",
+          "createdAt": "2026-12-25T16:13:33.897Z"
+        }
+      }
+    },
+    {
+      "sequence": 375,
+      "at": "2026-12-25T16:13:34.020Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "a6bc19c2-7688-4ebb-888c-9ca62fd7a834",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:13:34.020Z"
+        }
+      }
+    },
+    {
+      "sequence": 376,
+      "at": "2026-12-25T16:13:34.033Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "a6bc19c2-7688-4ebb-888c-9ca62fd7a834",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:13:34.020Z"
+        }
+      }
+    },
+    {
+      "sequence": 377,
+      "at": "2026-12-25T16:14:12.675Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T024 commit 9aa2e8d adds diary lines to the three screens, but incomplete records can produce false claims or no line, and some copy asserts facts the walk record cannot establish. Worker evidence reports lint, build, 188 tests and the server syntax check passed; the coordinator host owns the final gate.",
+        "review": {
+          "id": "937ff5c6-4f11-4728-9a05-200722356d05",
+          "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T024 commit 9aa2e8d adds diary lines to the three screens, but incomplete records can produce false claims or no line, and some copy asserts facts the walk record cannot establish. Worker evidence reports lint, build, 188 tests and the server syntax check passed; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/features/history/HistoryScreen.tsx:70",
+              "message": "T024: When an earlier saved walk is unreadable, the list excludes it but still derives lines from the remaining walks. A later walk can therefore be called the first or farthest, and its line can change if the missing record becomes readable. The result and detail screens also use incomplete lists. Handle incomplete history without presenting unsupported claims, and verify that case across the affected screens."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/features/history/WalkDetailScreen.tsx:50",
+              "message": "T024: If the individual walk is readable but the walk index cannot be read, the detail screen silently omits the diary card, contrary to the requirement that every walk detail show a line. Handle the list failure explicitly and provide a contract-consistent diary experience; verify the find-success/list-failure case."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/motivation/diaryLines.ts:27",
+              "message": "T024: Several variants assert facts absent from the saved record: the dawn line says the pair walked the road first, the night line says it was quiet enough to hear footsteps, and the morning line asserts wind. These can be selected solely from the start hour, contrary to MOTIVE-11's prohibition on invented events. Revise the copy to express the dog's feelings using facts the record establishes."
+            }
+          ],
+          "commit": "9aa2e8d12858f81384996548c0926f6b313712f5",
+          "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+          "submissionId": "971056d7-92b6-4d31-806a-39c7cf97f85e",
+          "createdAt": "2026-12-25T16:13:33.897Z",
+          "finishedAt": "2026-12-25T16:14:12.675Z"
+        }
+      }
+    },
+    {
+      "sequence": 378,
+      "at": "2026-12-25T16:14:12.686Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "a6bc19c2-7688-4ebb-888c-9ca62fd7a834",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:13:34.020Z",
+          "finishedAt": "2026-12-25T16:14:12.686Z",
+          "error": null,
+          "summary": "T024 commit 9aa2e8d adds diary lines to the three screens, but incomplete records can produce false claims or no line, and some copy asserts facts the walk record cannot establish. Worker evidence reports lint, build, 188 tests and the server syntax check passed; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 379,
+      "at": "2026-12-25T16:14:12.724Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "937ff5c6-4f11-4728-9a05-200722356d05",
+            "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T024 commit 9aa2e8d adds diary lines to the three screens, but incomplete records can produce false claims or no line, and some copy asserts facts the walk record cannot establish. Worker evidence reports lint, build, 188 tests and the server syntax check passed; the coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/features/history/HistoryScreen.tsx:70",
+                "message": "T024: When an earlier saved walk is unreadable, the list excludes it but still derives lines from the remaining walks. A later walk can therefore be called the first or farthest, and its line can change if the missing record becomes readable. The result and detail screens also use incomplete lists. Handle incomplete history without presenting unsupported claims, and verify that case across the affected screens."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/features/history/WalkDetailScreen.tsx:50",
+                "message": "T024: If the individual walk is readable but the walk index cannot be read, the detail screen silently omits the diary card, contrary to the requirement that every walk detail show a line. Handle the list failure explicitly and provide a contract-consistent diary experience; verify the find-success/list-failure case."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/domain/motivation/diaryLines.ts:27",
+                "message": "T024: Several variants assert facts absent from the saved record: the dawn line says the pair walked the road first, the night line says it was quiet enough to hear footsteps, and the morning line asserts wind. These can be selected solely from the start hour, contrary to MOTIVE-11's prohibition on invented events. Revise the copy to express the dog's feelings using facts the record establishes."
+              }
+            ],
+            "commit": "9aa2e8d12858f81384996548c0926f6b313712f5",
+            "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+            "submissionId": "971056d7-92b6-4d31-806a-39c7cf97f85e",
+            "createdAt": "2026-12-25T16:13:33.897Z",
+            "finishedAt": "2026-12-25T16:14:12.675Z",
+            "invalidatedAt": "2026-12-25T16:14:12.724Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 380,
+      "at": "2026-12-25T16:14:12.833Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "c77fee91-3ca4-4bc2-a8e6-3333e4e7ef9f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:14:12.833Z"
+        }
+      }
+    },
+    {
+      "sequence": 381,
+      "at": "2026-12-25T16:14:12.847Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "c77fee91-3ca4-4bc2-a8e6-3333e4e7ef9f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:14:12.833Z"
+        }
+      }
+    },
+    {
+      "sequence": 382,
+      "at": "2026-12-25T16:15:37.084Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 383,
+      "at": "2026-12-25T16:15:37.203Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 384,
+      "at": "2026-12-25T16:15:37.226Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 385,
+      "at": "2026-12-25T16:15:40.553Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "f8534682-d02f-4ca4-b8d3-207a1eafc7ef",
+        "submittedAt": "2026-12-25T16:15:40.553Z",
+        "steps": [
+          {
+            "taskId": "T024",
+            "commit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c",
+            "at": "2026-12-25T16:15:40.545Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:15:37.288Z",
+                "finishedAt": "2026-12-25T16:15:40.476Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:15:37.288Z",
+            "finishedAt": "2026-12-25T16:15:40.476Z"
+          }
+        ],
+        "verifiedCommit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c"
+      }
+    },
+    {
+      "sequence": 386,
+      "at": "2026-12-25T16:15:40.562Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "c77fee91-3ca4-4bc2-a8e6-3333e4e7ef9f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:14:12.833Z",
+          "finishedAt": "2026-12-25T16:15:40.562Z",
+          "error": null,
+          "summary": "리뷰에서 지적한 3건을 모두 고쳤습니다. `vibe check --tier task`로 lint, build, Vitest 195개, 서버 문법 검사가 통과했고, 실제 브라우저에서는 보지 않았습니다.\n\n- **읽지 못한 기록이 있을 때:** 세 화면 모두 그 사실을 일기 선택에 반영합니다. 이때는 \"첫 산책\", \"제일 멀리\", \"목표 달성\"이라고 말하지 않고, 그 산책과 읽을 수 있는 기록으로 확인되는 내용만 씁니다. 세 화면 각각 테스트를 추가했습니다.\n- **산책 상세:** 산책은 읽혔는데 목록을 읽지 못해도 일기 카드가 항상 나옵니다. 이 경우도 테스트로 확인했습니다.\n- **문구:** 바람, 조용함, \"제일 먼저\", 보호자가 한 말처럼 기록에 없는 내용을 빼고 강아지의 기분으로 바꿨습니다. 같은 기준으로 표 전체를 다시 봐서, 태스크에 적힌 24줄 중 12줄이 원안과 다릅니다.\n\n남은 한계:\n- 일기를 저장하지 않으므로, 이전 기록이 깨지거나 다시 읽히면 그 산책의 문구가 바뀔 수 있습니다. 바뀌어도 읽을 수 있는 기록과 맞는 말만 합니다.\n- 산책 목록 전체를 읽지 못하면 결과 화면은 이 작업 전과 같이 \"산책 기록을 찾지 못했어요.\"를 보여 줍니다."
+        }
+      }
+    },
+    {
+      "sequence": 387,
+      "at": "2026-12-25T16:15:40.715Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "cfc35e96-d143-4d99-9ce7-1dd7ed91ef51",
+          "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+          "status": "reviewing",
+          "commit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c",
+          "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+          "submissionId": "f8534682-d02f-4ca4-b8d3-207a1eafc7ef",
+          "createdAt": "2026-12-25T16:15:40.715Z"
+        }
+      }
+    },
+    {
+      "sequence": 388,
+      "at": "2026-12-25T16:15:40.841Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "42e05581-c7ce-470e-8628-32769c40572f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:15:40.841Z"
+        }
+      }
+    },
+    {
+      "sequence": 389,
+      "at": "2026-12-25T16:15:40.854Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "42e05581-c7ce-470e-8628-32769c40572f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:15:40.841Z"
+        }
+      }
+    },
+    {
+      "sequence": 390,
+      "at": "2026-12-25T16:16:21.064Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T024 commit f1b3ac4 shows diary lines on all three screens, but the same walk’s line can change when history availability or the phone’s time zone changes, contrary to MOTIVE-11. Worker evidence reports lint, build, 195 tests and the server syntax check passed; the coordinator host owns the final gate.",
+        "review": {
+          "id": "cfc35e96-d143-4d99-9ce7-1dd7ed91ef51",
+          "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T024 commit f1b3ac4 shows diary lines on all three screens, but the same walk’s line can change when history availability or the phone’s time zone changes, contrary to MOTIVE-11. Worker evidence reports lint, build, 195 tests and the server syntax check passed; the coordinator host owns the final gate.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/motivation/diary.ts:21",
+              "message": "T024: If any saved record becomes unreadable, complete becomes false for every walk, so a previously displayed first-walk, farthest, or goal-completion line changes to another situation. It changes again if the record becomes readable. This also happens when the unreadable record is later than the walk being displayed. Resolve the conflict between stable lines, incomplete history, and the no-new-storage constraint with the product owner, then implement and verify the agreed behavior across the affected screens."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/domain/motivation/diary.ts:43",
+              "message": "T024: Changing the phone’s time zone can change a saved walk’s local day or hour and therefore its diary situation and line. For example, the existing offset test selects morning for the same walk in Korea and night in UTC. MOTIVE-11 says a walk’s line never changes, while MOTIVE-7 requires local time and the task prohibits new storage. Obtain a product decision on that conflict and verify the agreed behavior when the phone’s time zone changes."
+            }
+          ],
+          "commit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c",
+          "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+          "submissionId": "f8534682-d02f-4ca4-b8d3-207a1eafc7ef",
+          "createdAt": "2026-12-25T16:15:40.715Z",
+          "finishedAt": "2026-12-25T16:16:21.064Z"
+        }
+      }
+    },
+    {
+      "sequence": 391,
+      "at": "2026-12-25T16:16:21.076Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "42e05581-c7ce-470e-8628-32769c40572f",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:15:40.841Z",
+          "finishedAt": "2026-12-25T16:16:21.076Z",
+          "error": null,
+          "summary": "T024 commit f1b3ac4 shows diary lines on all three screens, but the same walk’s line can change when history availability or the phone’s time zone changes, contrary to MOTIVE-11. Worker evidence reports lint, build, 195 tests and the server syntax check passed; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 392,
+      "at": "2026-12-25T16:16:21.122Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "937ff5c6-4f11-4728-9a05-200722356d05",
+            "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T024 commit 9aa2e8d adds diary lines to the three screens, but incomplete records can produce false claims or no line, and some copy asserts facts the walk record cannot establish. Worker evidence reports lint, build, 188 tests and the server syntax check passed; the coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/features/history/HistoryScreen.tsx:70",
+                "message": "T024: When an earlier saved walk is unreadable, the list excludes it but still derives lines from the remaining walks. A later walk can therefore be called the first or farthest, and its line can change if the missing record becomes readable. The result and detail screens also use incomplete lists. Handle incomplete history without presenting unsupported claims, and verify that case across the affected screens."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/features/history/WalkDetailScreen.tsx:50",
+                "message": "T024: If the individual walk is readable but the walk index cannot be read, the detail screen silently omits the diary card, contrary to the requirement that every walk detail show a line. Handle the list failure explicitly and provide a contract-consistent diary experience; verify the find-success/list-failure case."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/domain/motivation/diaryLines.ts:27",
+                "message": "T024: Several variants assert facts absent from the saved record: the dawn line says the pair walked the road first, the night line says it was quiet enough to hear footsteps, and the morning line asserts wind. These can be selected solely from the start hour, contrary to MOTIVE-11's prohibition on invented events. Revise the copy to express the dog's feelings using facts the record establishes."
+              }
+            ],
+            "commit": "9aa2e8d12858f81384996548c0926f6b313712f5",
+            "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+            "submissionId": "971056d7-92b6-4d31-806a-39c7cf97f85e",
+            "createdAt": "2026-12-25T16:13:33.897Z",
+            "finishedAt": "2026-12-25T16:14:12.675Z",
+            "invalidatedAt": "2026-12-25T16:14:12.724Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "cfc35e96-d143-4d99-9ce7-1dd7ed91ef51",
+            "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T024 commit f1b3ac4 shows diary lines on all three screens, but the same walk’s line can change when history availability or the phone’s time zone changes, contrary to MOTIVE-11. Worker evidence reports lint, build, 195 tests and the server syntax check passed; the coordinator host owns the final gate.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/motivation/diary.ts:21",
+                "message": "T024: If any saved record becomes unreadable, complete becomes false for every walk, so a previously displayed first-walk, farthest, or goal-completion line changes to another situation. It changes again if the record becomes readable. This also happens when the unreadable record is later than the walk being displayed. Resolve the conflict between stable lines, incomplete history, and the no-new-storage constraint with the product owner, then implement and verify the agreed behavior across the affected screens."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/domain/motivation/diary.ts:43",
+                "message": "T024: Changing the phone’s time zone can change a saved walk’s local day or hour and therefore its diary situation and line. For example, the existing offset test selects morning for the same walk in Korea and night in UTC. MOTIVE-11 says a walk’s line never changes, while MOTIVE-7 requires local time and the task prohibits new storage. Obtain a product decision on that conflict and verify the agreed behavior when the phone’s time zone changes."
+              }
+            ],
+            "commit": "f1b3ac4cb036c0f3f4336eebdf78d6cbfd8c9d9c",
+            "baseCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
+            "submissionId": "f8534682-d02f-4ca4-b8d3-207a1eafc7ef",
+            "createdAt": "2026-12-25T16:15:40.715Z",
+            "finishedAt": "2026-12-25T16:16:21.064Z",
+            "invalidatedAt": "2026-12-25T16:16:21.122Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 393,
+      "at": "2026-12-25T16:16:21.237Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "65f7b9ad-004e-4e88-8d01-c8ec3ac3efaf",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:16:21.236Z"
+        }
+      }
+    },
+    {
+      "sequence": 394,
+      "at": "2026-12-25T16:16:21.252Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "65f7b9ad-004e-4e88-8d01-c8ec3ac3efaf",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:16:21.236Z"
+        }
+      }
+    },
+    {
+      "sequence": 395,
+      "at": "2026-12-25T16:16:58.990Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: 같은 산책의 일기 문구는 어디까지 그대로여야 하나요? 지금은 저장하지 않고 매번 고르기 때문에, 읽지 못하는 기록이 생기거나 휴대폰 시간대가 바뀌면 문구가 바뀔 수 있습니다."
+      }
+    },
+    {
+      "sequence": 396,
+      "at": "2026-12-25T16:16:58.999Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "65f7b9ad-004e-4e88-8d01-c8ec3ac3efaf",
+          "runner": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:16:21.236Z",
+          "finishedAt": "2026-12-25T16:16:58.999Z",
+          "error": null,
+          "summary": "리뷰에서 지적한 2건은 모두 사실이고, 기획 결정이 있어야 고칠 수 있어 멈췄습니다. 같은 산책의 일기 문구가 바뀌는 경우는 두 가지입니다.\n\n- **읽지 못하는 기록이 생기거나 다시 읽힐 때:** \"첫 산책\", \"제일 멀리\", \"목표 달성\" 문구가 다른 문구로 바뀝니다. 그 산책보다 나중의 기록이 깨져도 바뀝니다.\n- **휴대폰 시간대가 바뀔 때:** 산책의 날짜와 시각이 다르게 계산되어 문구가 바뀔 수 있습니다.\n\nMOTIVE-11은 문구가 바뀌지 않아야 하고 아무것도 저장하지 말라고 합니다. MOTIVE-7은 휴대폰의 현지 날짜를 따르라고 합니다. 세 가지를 모두 지킬 수는 없습니다.\n\n이번에는 코드를 고치지 않았고 검사도 다시 돌리지 않았습니다. 앞서 제출한 구현은 그대로 있습니다. 태스크 문서에는 이 문제를 적고, \"산책은 항상 같은 줄을 받는다\" 완료 기준의 체크를 풀었습니다."
+        }
+      }
+    },
+    {
+      "sequence": 397,
+      "at": "2026-12-25T16:16:59.193Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:10:56.993Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-25T16:16:59.189Z",
+            "deadlineAt": "2026-12-25T16:31:58.942Z",
+            "attempts": [
+              {
+                "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+                "taskId": "T024",
+                "question": "같은 산책의 일기 문구는 어디까지 그대로여야 하나요? 지금은 저장하지 않고 매번 고르기 때문에, 읽지 못하는 기록이 생기거나 휴대폰 시간대가 바뀌면 문구가 바뀔 수 있습니다.",
+                "requestedAt": "2026-12-25T16:16:58.990Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 398,
+      "at": "2026-12-25T16:17:27.749Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 399,
+      "at": "2026-12-25T16:17:29.245Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "worker retry limit; inspect review findings"
+      }
+    },
+    {
+      "sequence": 400,
+      "at": "2026-12-25T16:17:29.463Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:10:56.993Z",
+          "stoppedAt": "2026-12-25T16:17:29.463Z",
+          "dispatched": 5,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+              "error": "worker retry limit"
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-25T16:16:59.189Z",
+            "deadlineAt": "2026-12-25T16:31:58.942Z",
+            "attempts": [
+              {
+                "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+                "taskId": "T024",
+                "question": "같은 산책의 일기 문구는 어디까지 그대로여야 하나요? 지금은 저장하지 않고 매번 고르기 때문에, 읽지 못하는 기록이 생기거나 휴대폰 시간대가 바뀌면 문구가 바뀔 수 있습니다.",
+                "requestedAt": "2026-12-25T16:16:58.990Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 401,
+      "at": "2026-12-25T16:17:42.713Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 402,
+      "at": "2026-12-25T16:17:43.122Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:17:43.115Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 403,
+      "at": "2026-12-25T16:17:43.140Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1",
+        "contributors": [
+          "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
+          "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 404,
+      "at": "2026-12-25T16:17:43.212Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2"
+      }
+    },
+    {
+      "sequence": 405,
+      "at": "2026-12-25T16:17:43.416Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:17:43.115Z",
+          "stoppedAt": "2026-12-25T16:17:43.416Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+              "role": "worker",
+              "error": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2"
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
