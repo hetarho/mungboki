@@ -20,6 +20,7 @@ gusta-kind: sessions
 - 261225 suggest DESIGN-8: Yammy muxtlg4p: 지도 확대·축소 애니메이션(250ms)은 '동작 줄이기' 설정에서도 그대로입니다. 설정을 따르게 할지 정해 주세요. 불러오기 실패·기록 없음 화면 5곳에 그림을 넣는 안도 제안으로 남겼습니다
 - 261225 decided T020: 비활성 버튼 배경 색은? → line 배경에 ink 글자. 대안: sub 배경 유지. 이유: DESIGN-2가 비활성 상태를 line으로 정함
 - 261225 decided DESIGN-9: 강아지 등록 화면에 로고와 아바타 그림이 함께 primary를 써도 되는가? → 둘 다 유지(버튼 포함 3곳). 대안: 아바타의 primary 제거. 이유: 3곳 한도 안이고 DESIGN-7은 그림마다 primary 한 부분을 요구함
+- 261225 suggest -: Yammy mb7k2q9x left two differentiators unbuilt because they change the stored walk or dog record: 킁킁 타임 (sniff stops counted live; a saved route cannot tell a stop from a pause or lost signal) and a dog size choice of its own for 멍보 (now inferred from the breed text). Both need the owner's decision on the storage format.
 
 ## unlanded
 | id | tag | branch | commit | at |
