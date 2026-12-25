@@ -26,15 +26,21 @@ gusta-registered: true
 |---|---|---|---|---|
 | VISION | 1 | 1 | - | 0 |
 | ARCH | 3 | 3 | - | 0 |
-| DESIGN | 1 | 1 | - | 0 |
-| WALK | 1 | 1 | - | 1 |
+| DESIGN | 2 | 2 | - | 0 |
+| WALK | 2 | 2 | - | 1 |
 | DOG | 1 | 1 | - | 0 |
-| MOTIVE | 1 | 1 | - | 0 |
+| MOTIVE | 2 | 2 | - | 0 |
+
+## review
+| id | st |
+|---|---|
+| yammy-dog-diary | ready@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
+| T024 | Dog's diary: one line in the dog's voice for every walk | MOTIVE WALK DESIGN | - | todo |
 
 ## next
 - gusta-implement-task T009

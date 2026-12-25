@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2]
 ---
 # MOTIVE Motivation
-> r1 | What makes the owner want to walk the dog: goal progress, stamps, streak, greetings.
+> r2 | What makes the owner want to walk the dog: goal progress, stamps, streak, greetings, the dog's diary.
 
 ## decisions
 - MOTIVE-1 [o] Every motivation element rewards going out, never punishes staying in. ← VISION-3: the owner must want to walk
@@ -19,7 +19,15 @@ gusta-first: [1, 2]
 - MOTIVE-6 [o] Greeting: Home opens with one line in the dog's name that fits the moment (time of day, today's progress, streak). It invites; it does not instruct.
 - MOTIVE-7 [o] Days follow the phone's local date. A walk counts for the day it started.
 - MOTIVE-8 [o] Home shows this week's total distance and the best single-walk distance.
+- MOTIVE-11 [o] Dog's diary: every finished walk has one diary line written by the dog about that walk. ← a record in the dog's voice is what a distance tracker does not have; the dog is the main character →~DESIGN-1
+  - The line is chosen from the facts of the walk, the first that applies: first walk ever · farthest walk so far · the walk that completed the day's goal · a second or later walk of the day · shorter than the minimum counted distance · before dawn · at night · long · unhurried · otherwise the time of day.
+  - It states only what the record shows. No invented events.
+  - Every line is glad about the walk, also a short one. →!MOTIVE-1
+  - A situation has more than one line; which one a walk gets never changes for that walk.
+  - Shown on the result screen, on each History row and on the walk detail. History is titled as the dog's diary.
+  - Nothing is stored: the line is derived from the saved walk each time.
 - MOTIVE-9 [o] Not in v1: push notifications or reminders, friends, rankings, badges beyond the daily stamp, points.
 
 ## chg
 - r1 261224 initial
+- r2 261225 MOTIVE-11+ dog's diary: one line in the dog's voice for every finished walk
