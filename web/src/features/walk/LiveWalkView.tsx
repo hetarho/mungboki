@@ -7,6 +7,7 @@ import { formatDuration, formatKm, formatPace } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Stats } from '../../ui/Stats.tsx'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
+import { DogStepsStat, type DogStepsStatProps } from './DogStepsStat.tsx'
 import styles from './WalkingScreen.module.css'
 
 const SIGNAL_LABELS: Record<SignalState, string> = {
@@ -19,6 +20,8 @@ type LiveWalkViewProps = {
   session: LiveWalkSession
   /** The time the signal state is judged at. */
   clock: number
+  /** The dog's steps so far. `null` without a step ratio. */
+  dogSteps: DogStepsStatProps | null
   /** Distance walked today, this walk included, against the goal. `null` while unknown. */
   today: { distanceMeters: number; goalMeters: number } | null
   onPause: () => void
@@ -29,6 +32,7 @@ type LiveWalkViewProps = {
 export function LiveWalkView({
   session,
   clock,
+  dogSteps,
   today,
   onPause,
   onResume,
@@ -54,6 +58,11 @@ export function LiveWalkView({
       <Card>
         <Stats items={stats} />
       </Card>
+      {dogSteps && (
+        <Card>
+          <DogStepsStat {...dogSteps} />
+        </Card>
+      )}
       {today && (
         <Card>
           <GoalProgress label="오늘 목표" {...today} />

@@ -1,3 +1,4 @@
+import { dogStepsOf } from '../../domain/dogSteps.ts'
 import { distanceOnDayMeters } from '../../domain/walk/dayProgress.ts'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
 import { Button } from '../../ui/Button.tsx'
@@ -8,6 +9,7 @@ import { LiveWalkView } from './LiveWalkView.tsx'
 import { LocationHelp } from './LocationHelp.tsx'
 import { ScreenOffNotice } from './ScreenOffNotice.tsx'
 import { useDayProgress } from './useDayProgress.ts'
+import { useDogStepProfile } from './useDogStepProfile.ts'
 import { useWalkRecording, type WalkRecordingDeps } from './useWalkRecording.ts'
 import styles from './WalkingScreen.module.css'
 
@@ -22,6 +24,7 @@ type WalkingScreenProps = WalkRecordingDeps & {
 export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: WalkingScreenProps) {
   const walk = useWalkRecording(deps, onFinished)
   const day = useDayProgress(deps.dog, deps.walks)
+  const dogProfile = useDogStepProfile(deps.dog)
   const { session, saved } = walk
   const finishProblem = walk.finishFailed && (
     <Card highlighted>
@@ -32,6 +35,7 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
   )
 
   if (session.status === 'walking' || session.status === 'paused') {
+    const dogSteps = dogProfile && dogStepsOf(deps.steps.stepsOf(session), dogProfile.stepRatio)
     return (
       <Screen title="산책 중">
         <ScreenOffNotice repository={screenNotice} />
@@ -47,6 +51,9 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
         <LiveWalkView
           session={session}
           clock={walk.clock}
+          dogSteps={
+            dogProfile && dogSteps !== null ? { dogName: dogProfile.dogName, dogSteps } : null
+          }
           today={
             day && {
               distanceMeters:

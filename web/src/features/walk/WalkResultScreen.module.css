@@ -4,6 +4,12 @@
   text-align: center;
 }
 
+.stepsBasis {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-sub);
+  text-align: center;
+}
+
 .goalMet {
   margin: var(--space-sm) 0 0;
   color: var(--color-ink);

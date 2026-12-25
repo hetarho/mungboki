@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import type { DogRepository } from '../../domain/dog.ts'
+import { dailyGoalMetersOf, type DogRepository } from '../../domain/dog.ts'
+import { stepRatioInForce } from '../../domain/dogSteps.ts'
 import type { ActiveWalk, ActiveWalkRepository } from '../../domain/walk/activeWalk.ts'
 import type { PositionFailure, PositionSource } from '../../domain/walk/positionSource.ts'
+import type { StepSource } from '../../domain/walk/stepSource.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { WALK_CONFIG } from '../../domain/walk/walkConfig.ts'
 import {
@@ -11,11 +13,11 @@ import {
   type LiveWalkSession,
   type WalkSession,
 } from '../../domain/walk/walkSession.ts'
-import { loadDailyGoalMeters } from './dailyGoal.ts'
 import { useActiveWalkAutosave } from './useActiveWalkAutosave.ts'
 
 export type WalkRecordingDeps = {
   positions: PositionSource
+  steps: StepSource
   /** Keeps the screen on until the returned function is called. */
   keepScreenAwake: () => () => void
   /** Epoch milliseconds. */
@@ -32,7 +34,7 @@ type SavedWalk =
 
 /** Wires the position source, the clock and storage to the walk session. */
 export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: string) => void) {
-  const { positions, keepScreenAwake, now, activeWalk, walks, dog } = deps
+  const { positions, steps, keepScreenAwake, now, activeWalk, walks, dog } = deps
   const [session, setSession] = useState<WalkSession>(IDLE_WALK_SESSION)
   const [clock, setClock] = useState(now)
   const [saved, setSaved] = useState<SavedWalk>({ status: 'loading' })
@@ -129,14 +131,18 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
     const { startedAt, durationMs, distanceMeters, route } = finished
     // A walk has one start, so finishing it again replaces its record instead of adding one.
     const id = String(startedAt)
-    const goalMetersAtFinish = await loadDailyGoalMeters(dog)
+    // The goal and the step ratio in force now stay with the walk, whatever the profile says later.
+    const loadedDog = await dog.load()
+    const stepRatio = stepRatioInForce(loadedDog)
     const written = await walks.save({
       id,
       startedAt,
       durationMs,
       distanceMeters,
       route,
-      goalMetersAtFinish,
+      goalMetersAtFinish: dailyGoalMetersOf(loadedDog),
+      ownerSteps: steps.stepsOf(finished),
+      ...(stepRatio !== null && { stepRatio }),
     })
     if (!written.ok) {
       finishing.current = false

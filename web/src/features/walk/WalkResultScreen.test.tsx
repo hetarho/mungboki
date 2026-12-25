@@ -151,6 +151,26 @@ describe('walk result (WALK-8)', () => {
     expect(shows(/영역/)).toBe(false)
   })
 
+  it("shows the dog's steps with the owner's steps and the saved ratio (WALK-16)", async () => {
+    // The dog of this screen has no weight now; the walk keeps the ratio it was finished with.
+    await open([{ ...walk(700), ownerSteps: 1_000, stepRatio: 3.2 }])
+    expect(stat('콩의 걸음')).toBe('약 3,200 멍보')
+    expect(shows('내 걸음 약 1,000 × 3.2')).toBe(true)
+    expect(shows(/몸무게/)).toBe(false)
+  })
+
+  it('invites to add the weight when the walk was finished without a ratio', async () => {
+    await open([{ ...walk(700), ownerSteps: 1_000 }])
+    expect(shows('‘우리 강아지’에서 몸무게를 적어 주면 콩의 걸음도 세어 드릴게요.')).toBe(true)
+    expect(shows(/멍보|내 걸음/)).toBe(false)
+  })
+
+  it('shows no steps for a walk saved without them (WALK-15)', async () => {
+    await open([walk(700)])
+    expect(stat('거리 (km)')).toBe('0.70')
+    expect(shows(/멍보|걸음|몸무게/)).toBe(false)
+  })
+
   it('says so when the walk is not there', async () => {
     await open([walk(500)], 'gone')
     expect(shows('산책 기록을 찾지 못했어요.')).toBe(true)

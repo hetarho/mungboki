@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PositionFailure, PositionSource } from '../../domain/walk/positionSource.ts'
+import { distanceStepSource } from '../../domain/walk/stepSource.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
 import { pointAt } from '../../domain/walk/trackPointFixture.ts'
 import type { Walk } from '../../domain/walk/walk.ts'
@@ -59,6 +60,7 @@ async function open(memory = memoryRepositories({ dog }), source?: PositionSourc
     <WalkingScreen
       {...memory.repositories}
       positions={source ?? positions.source}
+      steps={distanceStepSource}
       keepScreenAwake={keepScreenAwake}
       now={() => Date.now()}
       onFinished={onFinished}
@@ -176,6 +178,31 @@ describe('live numbers (WALK-3)', () => {
     expect(stat('시간')).toBe('00:40')
     expect(progress()).toBe('35')
     expect(keepScreenAwake).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe("dog's steps while walking (WALK-16)", () => {
+  it('grow under the dog’s name as the owner walks', async () => {
+    const weighed = { ...dog, name: '콩', breed: '말티즈', weightKg: 3 }
+    const { walkTo } = await startWalk(memoryRepositories({ dog: weighed }))
+    expect(stat('콩의 걸음')).toBe('약 0 멍보')
+
+    await walkTo(51)
+    expect(stat('콩의 걸음')).toBe('약 230 멍보')
+    await walkTo(101)
+    await walkTo(151)
+    await walkTo(201)
+    await walkTo(251)
+    await walkTo(301)
+    await walkTo(351)
+    expect(stat('콩의 걸음')).toBe('약 1,603 멍보')
+  })
+
+  it('are not mentioned without a step ratio', async () => {
+    const { walkTo } = await startWalk()
+    await walkTo(51)
+    expect(stat('거리 (km)')).toBe('0.05')
+    expect(shows(/멍보|걸음|몸무게/)).toBe(false)
   })
 })
 

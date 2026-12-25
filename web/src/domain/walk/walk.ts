@@ -13,6 +13,10 @@ export type Walk = {
   route: TrackPoint[]
   /** The daily goal in force when the walk finished, so a later goal change leaves past days alone. */
   goalMetersAtFinish: number
+  /** The owner's steps (WALK-15). Absent on a walk saved before steps were recorded. */
+  ownerSteps?: number
+  /** The dog's steps per owner's step in force when the walk finished (WALK-16). Absent without one. */
+  stepRatio?: number
 }
 
 export type WalkList = {

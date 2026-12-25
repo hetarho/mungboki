@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
+import { distanceStepSource } from '../domain/walk/stepSource.ts'
 import { fakePositions, memoryRepositories } from '../features/walk/walkFakes.ts'
 import { AppShell } from './AppShell.tsx'
 import { DevicesContext, RepositoriesContext } from './composition.ts'
@@ -17,6 +18,7 @@ describe('home', () => {
   it('opens the Walking route from the start button', async () => {
     const devices = {
       positions: fakePositions().source,
+      steps: distanceStepSource,
       keepScreenAwake: () => () => {},
       now: () => 90_000,
       timezoneOffsetAt: () => 0,

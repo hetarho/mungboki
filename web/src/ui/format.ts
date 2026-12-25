@@ -8,6 +8,13 @@ export function formatApproxLength(meters: number): string {
   return meters < 1000 ? `약 ${meters} m` : `약 ${formatKm(meters)} km`
 }
 
+const COUNT_FORMAT = new Intl.NumberFormat('ko-KR')
+
+/** A step count. It reads as rough, because steps are worked out from the distance (WALK-15). */
+export function formatSteps(steps: number): string {
+  return `약 ${COUNT_FORMAT.format(steps)}`
+}
+
 function twoDigits(value: number): string {
   return String(value).padStart(2, '0')
 }

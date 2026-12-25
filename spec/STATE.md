@@ -40,7 +40,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T033 | Owner's and dog's steps on a walk | WALK ARCH DOG DESIGN MOTIVE | T030 T032 | todo |
+| T033 | Owner's and dog's steps on a walk | WALK ARCH DOG DESIGN MOTIVE | T030 T032 | doing@261225.lgn7mb2k |
 | T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | todo |
 
 ## next

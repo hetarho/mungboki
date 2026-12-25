@@ -1,4 +1,5 @@
 import type { DogRepository } from '../../domain/dog.ts'
+import { dogStepsOf } from '../../domain/dogSteps.ts'
 import { withName } from '../../domain/motivation/greetings.ts'
 import { localDayOf, type TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import { MOTIVE_CONFIG } from '../../domain/motivation/motivationConfig.ts'
@@ -7,11 +8,12 @@ import type { TerritoryGain } from '../../domain/walk/territory.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
+import { formatDate, formatDuration, formatKm, formatSteps } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Screen } from '../../ui/Screen.tsx'
 import { Stats } from '../../ui/Stats.tsx'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
+import { DogStepsStat } from './DogStepsStat.tsx'
 import { useWalkResult } from './useWalkResult.ts'
 import styles from './WalkResultScreen.module.css'
 
@@ -75,6 +77,22 @@ export function WalkResultScreen({
       : `${dayName} ${dogName}의 영역이 약 ${meters} m 넓어졌어요.`
   }
 
+  /** The ratio is the one saved with the walk, not the profile's current one (WALK-16). */
+  function stepsCard(ownerSteps: number) {
+    const dogSteps = dogStepsOf(ownerSteps, walk.stepRatio ?? null)
+    if (dogSteps === null) {
+      return <Card>‘우리 강아지’에서 몸무게를 적어 주면 {dogName}의 걸음도 세어 드릴게요.</Card>
+    }
+    return (
+      <Card>
+        <DogStepsStat dogName={dogName} dogSteps={dogSteps} />
+        <p className={styles.stepsBasis}>
+          내 걸음 {formatSteps(ownerSteps)} × {walk.stepRatio}
+        </p>
+      </Card>
+    )
+  }
+
   return (
     <Screen title="산책 결과">
       <Card highlighted>
@@ -89,6 +107,7 @@ export function WalkResultScreen({
           ]}
         />
       </Card>
+      {walk.ownerSteps !== undefined && stepsCard(walk.ownerSteps)}
       {walk.route.length > 0 ? (
         <RouteMap route={walk.route} />
       ) : (

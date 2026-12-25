@@ -166,6 +166,40 @@ describe('stored dog', () => {
   )
 })
 
+describe('walks stored before steps were recorded', () => {
+  it('still load, finished and unfinished', async () => {
+    const storage = memoryStorage()
+    storage.items.set(STORAGE_KEYS.walkIndex, envelope([walk.id]))
+    storage.items.set(STORAGE_KEYS.walkPrefix + walk.id, envelope(walk))
+    storage.items.set(STORAGE_KEYS.activeWalk, envelope(activeWalk))
+    expect(await storageWalkRepository(storage).list()).toEqual({
+      ok: true,
+      value: { walks: [walk], unreadable: [] },
+    })
+    expect(await storageActiveWalkRepository(storage).load()).toEqual({ ok: true, value: activeWalk })
+  })
+})
+
+describe('stored walk steps', () => {
+  const stored = async (fields: object) => {
+    const storage = memoryStorage()
+    storage.items.set(STORAGE_KEYS.walkPrefix + walk.id, envelope({ ...walk, ...fields }))
+    return storageWalkRepository(storage).find(walk.id)
+  }
+
+  it('are kept with the ratio', async () => {
+    const fields = { ownerSteps: 1_160, stepRatio: 3.2 }
+    expect(await stored(fields)).toEqual({ ok: true, value: { ...walk, ...fields } })
+  })
+
+  it.each([{ ownerSteps: -1 }, { ownerSteps: 1.5 }, { stepRatio: 0 }, { stepRatio: '3.2' }])(
+    'report %o as unreadable',
+    async (field) => {
+      expect(await stored(field)).toEqual({ ok: false, error: 'invalid' })
+    },
+  )
+})
+
 describe('sign-in state', () => {
   const signedIn = { ok: true, value: true }
   const signedOut = { ok: true, value: false }

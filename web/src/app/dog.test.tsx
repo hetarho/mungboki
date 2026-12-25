@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { KeyValueStorage } from '../data/browserStorage.ts'
 import { storageDogRepository } from '../data/storageDogRepository.ts'
 import type { Dog, DogRepository, PhotoResizer } from '../domain/dog.ts'
+import { distanceStepSource } from '../domain/walk/stepSource.ts'
 import { fakePositions, memoryRepositories } from '../features/walk/walkFakes.ts'
 import { AppShell } from './AppShell.tsx'
 import { DevicesContext, RepositoriesContext } from './composition.ts'
@@ -48,6 +49,7 @@ async function openApp(
 ) {
   const devices = {
     positions: fakePositions().source,
+    steps: distanceStepSource,
     keepScreenAwake: () => () => {},
     now: () => Date.UTC(2026, 5, 15),
     timezoneOffsetAt: () => 0,

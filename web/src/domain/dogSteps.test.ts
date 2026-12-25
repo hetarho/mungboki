@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultStepRatio, stepRatioOf } from './dogSteps.ts'
+import { defaultStepRatio, dogStepsOf, stepRatioOf } from './dogSteps.ts'
 
 describe('default step ratio (DOG-7)', () => {
   it.each([
@@ -32,5 +32,20 @@ describe('ratio in force (DOG-8)', () => {
   it('holds for an observed ratio without a weight', () => {
     expect(stepRatioOf({ name: '뭉치', observedStepRatio: 2.4, dailyGoalKm: 2 })).toBe(2.4)
     expect(stepRatioOf({ name: '뭉치', dailyGoalKm: 2 })).toBeNull()
+  })
+})
+
+describe("dog's steps (WALK-16)", () => {
+  it.each([
+    { ownerSteps: 1_000, ratio: 3.2, dogSteps: 3_200 },
+    { ownerSteps: 3, ratio: 3.5, dogSteps: 11 },
+    { ownerSteps: 7, ratio: 1.6, dogSteps: 11 },
+    { ownerSteps: 0, ratio: 3.2, dogSteps: 0 },
+  ])('are $dogSteps for $ownerSteps steps × $ratio', ({ ownerSteps, ratio, dogSteps }) => {
+    expect(dogStepsOf(ownerSteps, ratio)).toBe(dogSteps)
+  })
+
+  it('are none without a ratio', () => {
+    expect(dogStepsOf(1_000, null)).toBeNull()
   })
 })

@@ -70,7 +70,9 @@ export function isWalk(value: unknown): value is Walk {
     isAmount(value.durationMs) &&
     isAmount(value.distanceMeters) &&
     isRoute(value.route) &&
-    isAmount(value.goalMetersAtFinish)
+    isAmount(value.goalMetersAtFinish) &&
+    isOptional(value.ownerSteps, (steps) => Number.isInteger(steps) && isAmount(steps)) &&
+    isOptional(value.stepRatio, (ratio) => isAmount(ratio) && ratio > 0)
   )
 }
 

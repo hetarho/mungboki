@@ -3,6 +3,7 @@
 import { act, cleanup, render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
+import { distanceStepSource } from '../domain/walk/stepSource.ts'
 import { fakePositions, memoryRepositories } from '../features/walk/walkFakes.ts'
 import { AppShell } from './AppShell.tsx'
 import { DevicesContext, RepositoriesContext } from './composition.ts'
@@ -13,6 +14,7 @@ async function renderAt(path: string): Promise<HTMLElement> {
   const dog = path === ROUTE_PATHS.dogSetup ? undefined : { name: '뭉치', dailyGoalKm: 2 }
   const devices = {
     positions: fakePositions().source,
+    steps: distanceStepSource,
     keepScreenAwake: () => () => {},
     now: () => 90_000,
     timezoneOffsetAt: () => 0,

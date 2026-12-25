@@ -12,6 +12,7 @@ import { storageSignInRepository } from '../data/storageSignInRepository.ts'
 import { storageWalkRepository } from '../data/storageWalkRepository.ts'
 import type { Dog } from '../domain/dog.ts'
 import type { ActiveWalk } from '../domain/walk/activeWalk.ts'
+import { distanceStepSource } from '../domain/walk/stepSource.ts'
 import { fakePositions, memoryRepositories } from '../features/walk/walkFakes.ts'
 import { AppShell } from './AppShell.tsx'
 import { DevicesContext, RepositoriesContext, type Repositories } from './composition.ts'
@@ -46,6 +47,7 @@ function Address() {
 async function openApp(repositories: Repositories, path: string = ROUTE_PATHS.home) {
   const devices = {
     positions: fakePositions().source,
+    steps: distanceStepSource,
     keepScreenAwake: () => () => {},
     now: () => 90_000,
     timezoneOffsetAt: () => 0,

@@ -15,6 +15,7 @@ import type { SignInRepository } from '../domain/signIn.ts'
 import type { ActiveWalkRepository } from '../domain/walk/activeWalk.ts'
 import type { PositionSource } from '../domain/walk/positionSource.ts'
 import type { ScreenNoticeRepository } from '../domain/walk/screenNotice.ts'
+import { distanceStepSource, type StepSource } from '../domain/walk/stepSource.ts'
 import type { WalkRepository } from '../domain/walk/walk.ts'
 
 export type Repositories = {
@@ -41,6 +42,8 @@ export function useRepositories(): Repositories {
 /** The parts of the phone the app reaches, other than storage. */
 export type Devices = {
   positions: PositionSource
+  /** The owner's steps of a walk (ARCH-3). */
+  steps: StepSource
   keepScreenAwake: () => () => void
   now: () => number
   timezoneOffsetAt: TimezoneOffsetAt
@@ -50,6 +53,7 @@ export type Devices = {
 /** Defaults to the browser; a test provides its own devices. */
 export const DevicesContext = createContext<Devices>({
   positions: geolocationSource,
+  steps: distanceStepSource,
   keepScreenAwake,
   now: () => Date.now(),
   timezoneOffsetAt: (at) => new Date(at).getTimezoneOffset(),
