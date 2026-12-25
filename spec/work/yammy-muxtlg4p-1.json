@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T05:24:58.196Z",
-  "sourceCommit": "d7112edf81c00328810706702b629bbfc7a5b3b0",
+  "snapshotAt": "2026-12-25T05:28:51.516Z",
+  "sourceCommit": "b7ed02795690009e1f0319432bf39859ba1fe65e",
   "group": {
     "id": "yammy-muxtlg4p-1",
     "branch": "yammy/muxtlg4p/1",
@@ -18,7 +18,7 @@
       "T009"
     ],
     "lastRun": {
-      "id": "906c855a-e683-4d7a-8e73-561a3cfad431",
+      "id": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,15 +39,15 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-25T05:24:57.976Z",
-      "stoppedAt": "2026-12-25T05:24:58.109Z",
-      "dispatched": 0,
+      "startedAt": "2026-12-25T05:28:18.887Z",
+      "stoppedAt": "2026-12-25T05:28:51.429Z",
+      "dispatched": 1,
       "outcome": "needs-attention",
       "failures": [
         {
           "attempt": "e9684c44-001a-4559-b6ef-151afbd667d8",
           "role": "worker",
-          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+          "error": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
         }
       ],
       "autopilot": true,
@@ -82,27 +82,28 @@
         "T009"
       ],
       "lane": null,
-      "owner": "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1",
+      "owner": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2/worker-1",
       "contributors": [
         "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1",
-        "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1"
+        "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1",
+        "54c173f4-0fc3-4954-ab3b-444e2f31a5b2/worker-1"
       ],
       "status": "blocked",
-      "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요.",
+      "reason": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
       "createdAt": "2026-12-25T05:07:46.212Z",
       "startCommit": "06fea09dda60530e5f3d7b3e49bf74611395971d",
       "dispatch": {
-        "id": "0024d4b7-dc25-4780-a3b1-f23c7afdd269",
-        "runner": "ff67e7a3-f7a3-486b-aba9-bcd726583145",
+        "id": "59be2bdf-30c0-4495-91c8-f5d9ac8b041b",
+        "runner": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2",
         "role": "worker",
         "slot": 1,
         "provider": "codex",
         "model": "gpt-6.2-sol",
         "status": "finished",
-        "startedAt": "2026-12-25T05:17:36.680Z",
-        "finishedAt": "2026-12-25T05:20:01.405Z",
-        "error": "T009: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
-        "summary": "T009를 완료했습니다. Home 인사말 바로 아래에 히어로를 배치하고, 기본 아바타·기록 빈 화면·획득 도장을 공용 `Artwork`로 연결했습니다. 3× WebP 4개 모두 파일당 128 KiB 미만입니다. 린트, 서버 구문 검사, 컴포넌트 테스트 23건이 통과했습니다. 빌드·전체 테스트·통합 검증은 공동 최종 관문으로 이관했으며 브라우저와 E2E 검사는 실행하지 않았습니다."
+        "startedAt": "2026-12-25T05:28:19.133Z",
+        "finishedAt": "2026-12-25T05:28:51.283Z",
+        "error": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+        "summary": "T009의 완료 기준 문구와 기존 결과 기록을 유지했고, 세 항목 모두 [v]로 표시되어 있음을 확인했습니다. 동기화된 커밋 a0d3a645b5157368cb1111325e783d6b4f237328에서 작업 검사를 다시 실행해 린트, 서버 구문 검사, 컴포넌트 테스트 23건이 통과했습니다. 제출은 호스트 러너에, 빌드·전체 테스트·통합 검증은 공동 최종 관문에 인계합니다."
       }
     }
   ],
@@ -662,6 +663,243 @@
               "attempt": "e9684c44-001a-4559-b6ef-151afbd667d8",
               "role": "worker",
               "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 24,
+      "at": "2026-12-25T05:28:10.780Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 25,
+      "at": "2026-12-25T05:28:18.889Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:28:18.887Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 26,
+      "at": "2026-12-25T05:28:18.894Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2/worker-1",
+        "contributors": [
+          "ff67e7a3-f7a3-486b-aba9-bcd726583145/worker-1",
+          "906c855a-e683-4d7a-8e73-561a3cfad431/worker-1",
+          "54c173f4-0fc3-4954-ab3b-444e2f31a5b2/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 27,
+      "at": "2026-12-25T05:28:19.133Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "59be2bdf-30c0-4495-91c8-f5d9ac8b041b",
+          "runner": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T05:28:19.133Z"
+        }
+      }
+    },
+    {
+      "sequence": 28,
+      "at": "2026-12-25T05:28:19.141Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "59be2bdf-30c0-4495-91c8-f5d9ac8b041b",
+          "runner": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T05:28:19.133Z"
+        }
+      }
+    },
+    {
+      "sequence": 29,
+      "at": "2026-12-25T05:28:50.646Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 30,
+      "at": "2026-12-25T05:28:50.732Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 31,
+      "at": "2026-12-25T05:28:50.743Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 32,
+      "at": "2026-12-25T05:28:51.279Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
+      }
+    },
+    {
+      "sequence": 33,
+      "at": "2026-12-25T05:28:51.283Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-1",
+      "attemptId": "e9684c44-001a-4559-b6ef-151afbd667d8",
+      "taskId": "T009",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "59be2bdf-30c0-4495-91c8-f5d9ac8b041b",
+          "runner": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T05:28:19.133Z",
+          "finishedAt": "2026-12-25T05:28:51.283Z",
+          "error": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "summary": "T009의 완료 기준 문구와 기존 결과 기록을 유지했고, 세 항목 모두 [v]로 표시되어 있음을 확인했습니다. 동기화된 커밋 a0d3a645b5157368cb1111325e783d6b4f237328에서 작업 검사를 다시 실행해 린트, 서버 구문 검사, 컴포넌트 테스트 23건이 통과했습니다. 제출은 호스트 러너에, 빌드·전체 테스트·통합 검증은 공동 최종 관문에 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 34,
+      "at": "2026-12-25T05:28:51.429Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "54c173f4-0fc3-4954-ab3b-444e2f31a5b2",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T05:28:18.887Z",
+          "stoppedAt": "2026-12-25T05:28:51.429Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "e9684c44-001a-4559-b6ef-151afbd667d8",
+              "role": "worker",
+              "error": "검증 실패: npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
             }
           ],
           "autopilot": true,
