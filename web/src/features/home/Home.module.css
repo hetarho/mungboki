@@ -26,6 +26,10 @@
   margin-top: var(--space-md);
 }
 
+.wish {
+  margin-bottom: var(--space-md);
+}
+
 .line {
   margin: 0;
 }

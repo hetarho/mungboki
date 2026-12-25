@@ -30,7 +30,11 @@ function walk(distanceMeters: number, date = 24, hour = 10): Walk {
   }
 }
 
-async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
+async function open(
+  walks: Walk[],
+  walkId = walks.at(-1)?.id ?? null,
+  now = () => koreaTime(24, 11),
+) {
   const { repositories } = memoryRepositories({ dog: { name: '콩', dailyGoalKm: 3 }, walks })
   const onDone = vi.fn()
   await act(async () => {
@@ -39,7 +43,7 @@ async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
         walkId={walkId}
         walks={repositories.walks}
         dog={repositories.dog}
-        now={() => koreaTime(24, 11)}
+        now={now}
         timezoneOffsetAt={koreaOffset}
         onDone={onDone}
       />,
@@ -102,6 +106,38 @@ describe('walk result (WALK-8)', () => {
     expect(shows('콩이랑 이날 목표를 다 걸었어요. 정말 멋져요!')).toBe(true)
     expect(shows('이날 도장을 받았어요!')).toBe(true)
     expect(shows(/오늘/)).toBe(false)
+  })
+
+  it("gladly says that today's wish is granted (MOTIVE-12)", async () => {
+    await open([walk(400, 24, 8), walk(400)])
+    expect(shows('콩의 오늘 소원')).toBe(true)
+    expect(shows('15분, 같이 걸어 줘서 소원을 이뤘어요!')).toBe(true)
+  })
+
+  it.each([
+    ['today, while the wish is open', [walk(500, 23), walk(400)]],
+    // The wish of the 23rd is just to go out, which this walk granted.
+    ['an earlier day', [walk(600, 23)]],
+  ])('has no wish line for a walk of %s', async (_, walks) => {
+    await open(walks)
+    expect(shows('산책 결과')).toBe(true)
+    expect(shows(/소원/)).toBe(false)
+  })
+
+  it('drops the wish line when it stays open past midnight', async () => {
+    vi.useFakeTimers()
+    try {
+      let at = koreaTime(23, 23, 59)
+      await open([walk(600, 23)], undefined, () => at)
+      expect(shows('같이 나가 줘서 고마워요. 오늘 소원을 이뤘어요!')).toBe(true)
+
+      at = koreaTime(24, 0)
+      await act(() => vi.advanceTimersByTimeAsync(1_000))
+      expect(shows(/소원|오늘/)).toBe(false)
+      expect(shows('이날 도장을 받았어요!')).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('says so when the walk is not there', async () => {

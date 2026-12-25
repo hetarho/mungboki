@@ -1,3 +1,6 @@
+import { wishOfDay } from '../../domain/motivation/dogWish.ts'
+import type { TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
+import { wishLine } from '../../domain/motivation/wishes.ts'
 import { distanceOnDayMeters } from '../../domain/walk/dayProgress.ts'
 import type { ScreenNoticeRepository } from '../../domain/walk/screenNotice.ts'
 import { Button } from '../../ui/Button.tsx'
@@ -13,13 +16,20 @@ import styles from './WalkingScreen.module.css'
 
 type WalkingScreenProps = WalkRecordingDeps & {
   screenNotice: ScreenNoticeRepository
+  timezoneOffsetAt: TimezoneOffsetAt
   /** The walk was saved under this id. */
   onFinished: (walkId: string) => void
   /** The owner leaves without walking. */
   onLeave: () => void
 }
 
-export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: WalkingScreenProps) {
+export function WalkingScreen({
+  screenNotice,
+  timezoneOffsetAt,
+  onFinished,
+  onLeave,
+  ...deps
+}: WalkingScreenProps) {
   const walk = useWalkRecording(deps, onFinished)
   const day = useDayProgress(deps.dog, deps.walks)
   const { session, saved } = walk
@@ -52,6 +62,12 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
               distanceMeters:
                 distanceOnDayMeters(day.walks, session.startedAt) + session.distanceMeters,
               goalMeters: day.goalMeters,
+            }
+          }
+          wish={
+            day && {
+              dogName: day.dogName,
+              text: wishLine(wishOfDay(walk.clock, timezoneOffsetAt), 'ask', day.goalMeters),
             }
           }
           onPause={walk.pause}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { GREETINGS } from './greetings.ts'
 import { selectGreeting } from './selectGreeting.ts'
+import { SCOLDING } from './toneFixture.ts'
 import { koreaOffset, koreaTime, walkOn } from './walkFixture.ts'
 
 const dog = { name: '콩이', goalMeters: 2_000 }
@@ -43,11 +44,9 @@ describe('greeting selection (MOTIVE-6)', () => {
 })
 
 describe('greeting texts (MOTIVE-1, DESIGN-4)', () => {
-  const scolding = /안 |않|못|잊|놓치|끊|깨지|실패|아직|게으|해야|하세요|해라|[?!]{2}/
-
   it.each(Object.entries(GREETINGS))('%s names the dog and never scolds', (_key, text) => {
     expect(text('콩이')).toContain('콩이랑')
-    expect(text('콩이')).not.toMatch(scolding)
+    expect(text('콩이')).not.toMatch(SCOLDING)
     expect(text('콩이')).toMatch(/요[.!?]$/)
   })
 

@@ -1,0 +1,10 @@
+.label {
+  margin: 0;
+  color: var(--color-sub);
+  font-size: 0.75rem;
+}
+
+.text {
+  margin: 0;
+  font-weight: 700;
+}

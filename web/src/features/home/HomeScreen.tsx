@@ -8,6 +8,7 @@ import { Card } from '../../ui/Card.tsx'
 import { formatKm } from '../../ui/format.ts'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
 import { Screen } from '../../ui/Screen.tsx'
+import { TodayWish } from '../../ui/TodayWish.tsx'
 import { DogCard } from './DogCard.tsx'
 import styles from './Home.module.css'
 import { StatCard } from './StatCard.tsx'
@@ -52,6 +53,9 @@ export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: H
   return (
     <Screen title={home.greeting}>
       <DogCard name={home.dogName} photoDataUrl={home.photoDataUrl}>
+        <div className={styles.wish}>
+          <TodayWish dogName={home.dogName} text={home.wishText} />
+        </div>
         {home.firstDay ? (
           <>
             <p className={styles.line}>오늘 목표는 {formatKm(today.goalMeters)} km예요.</p>
