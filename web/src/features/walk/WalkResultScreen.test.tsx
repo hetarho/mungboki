@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { koreaOffset, koreaTime } from '../../domain/motivation/walkFixture.ts'
 import { pointAt } from '../../domain/walk/trackPointFixture.ts'
 import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
-import type { Walk } from '../../domain/walk/walk.ts'
+import type { Walk, WalkList } from '../../domain/walk/walk.ts'
 import { memoryRepositories } from './walkFakes.ts'
 import { WalkResultScreen } from './WalkResultScreen.tsx'
 
@@ -30,8 +30,13 @@ function walk(distanceMeters: number, date = 24, hour = 10): Walk {
   }
 }
 
-async function open(walks: Walk[], walkId = walks.at(-1)?.id ?? null) {
-  const { repositories } = memoryRepositories({ dog: { name: '콩', dailyGoalKm: 3 }, walks })
+async function open(
+  walks: Walk[],
+  walkId = walks.at(-1)?.id ?? null,
+  unreadable: WalkList['unreadable'] = [],
+) {
+  const dog = { name: '콩', dailyGoalKm: 3 }
+  const { repositories } = memoryRepositories({ dog, walks, unreadable })
   const onDone = vi.fn()
   await act(async () => {
     render(
@@ -102,6 +107,48 @@ describe('walk result (WALK-8)', () => {
     expect(shows('콩이랑 이날 목표를 다 걸었어요. 정말 멋져요!')).toBe(true)
     expect(shows('이날 도장을 받았어요!')).toBe(true)
     expect(shows(/오늘/)).toBe(false)
+  })
+
+  it('words the first walk as the start of the territory (WALK-14)', async () => {
+    await open([walk(505)])
+    expect(shows('콩의 영역이 생겼어요. 약 50 m부터 시작해요.')).toBe(true)
+  })
+
+  it('says how much a later walk widened the territory', async () => {
+    const elsewhere = { ...walk(505), route: [pointAt(5_000, 0), pointAt(6_000, 0)] }
+    await open([walk(505, 23), elsewhere])
+    expect(shows('오늘 콩의 영역이 약 50 m 넓어졌어요.')).toBe(true)
+    expect(shows(/영역이 생겼어요/)).toBe(false)
+  })
+
+  it('keeps to metres for a kilometre or more of new territory', async () => {
+    const far = Array.from({ length: 31 }, (_, step) => pointAt(5_000 + step * 50, 0))
+    const long = { ...walk(1_500), route: far }
+    await open([long])
+    expect(shows(/^콩의 영역이 생겼어요\. 약 15\d0 m부터 시작해요\.$/)).toBe(true)
+    cleanup()
+    await open([walk(505, 23), long])
+    expect(shows(/^오늘 콩의 영역이 약 15\d0 m 넓어졌어요\.$/)).toBe(true)
+  })
+
+  it('says nothing about less than 50 m of new territory', async () => {
+    await open([walk(505, 23), walk(505)])
+    expect(shows(/영역/)).toBe(false)
+    cleanup()
+    const oneNewCell = { ...walk(505), route: [pointAt(0, 0), pointAt(5_000, 0)] }
+    await open([walk(505, 23), oneNewCell])
+    expect(shows(/영역/)).toBe(false)
+  })
+
+  it('claims no new territory while an earlier walk cannot be read', async () => {
+    const broken: WalkList['unreadable'] = [{ id: 'broken', error: 'invalid' }]
+    await open([walk(505)], undefined, broken)
+    expect(stat('거리 (km)')).toBe('0.50')
+    expect(shows(/영역/)).toBe(false)
+    cleanup()
+    const elsewhere = { ...walk(505), route: [pointAt(5_000, 0), pointAt(6_000, 0)] }
+    await open([walk(505, 23), elsewhere], undefined, broken)
+    expect(shows(/영역/)).toBe(false)
   })
 
   it('says so when the walk is not there', async () => {

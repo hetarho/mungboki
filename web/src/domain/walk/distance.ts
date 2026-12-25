@@ -1,10 +1,10 @@
 import type { TrackPoint } from './trackPoint.ts'
 
-const EARTH_RADIUS_METERS = 6_371_000
+export const EARTH_RADIUS_METERS = 6_371_000
 
-type Coordinates = Pick<TrackPoint, 'latitude' | 'longitude'>
+export type Coordinates = Pick<TrackPoint, 'latitude' | 'longitude'>
 
-function toRadians(degrees: number): number {
+export function toRadians(degrees: number): number {
   return (degrees * Math.PI) / 180
 }
 

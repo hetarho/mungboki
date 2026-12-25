@@ -1,0 +1,1590 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T16:28:03.156Z",
+  "sourceCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+  "group": {
+    "id": "yammy-mb7k2q9x-3",
+    "branch": "yammy/mb7k2q9x/3",
+    "status": "active",
+    "createdAt": "2026-12-25T16:20:08.389Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T025"
+    ],
+    "runner": {
+      "id": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T16:20:08.937Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "group": "yammy-mb7k2q9x-3",
+      "taskId": "T025",
+      "tasks": [
+        "T025"
+      ],
+      "lane": null,
+      "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/worker-1",
+      "contributors": [
+        "37fa92ac-6ec0-485b-91a3-cfe02d848c28/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T16:20:09.016Z",
+      "startCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+      "verifiedCommit": "ec681ffeb872588a23431142277090c9b7490144",
+      "submittedBase": "d31985e1d35dec8a80397e262852fee036dbed9e",
+      "submissionId": "2381387b-53ef-431d-b247-a1668079ab4c",
+      "submittedAt": "2026-12-25T16:27:30.414Z",
+      "risk": null,
+      "dispatch": {
+        "id": "99504935-2e4c-4913-8f26-04066aa35f14",
+        "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T16:27:30.845Z",
+        "finishedAt": "2026-12-25T16:28:02.819Z",
+        "error": null,
+        "summary": "T025 commit ec681ffeb872588a23431142277090c9b7490144 adds the territory map and new-ground messages. The previous unreadable-history issue is addressed. Worker evidence reports lint, build, 181 tests, and the server syntax check passing; browser and phone checks were not performed, and the final gate remains with the coordinator host."
+      },
+      "review": {
+        "id": "b8f6ef30-878f-46f1-a0c7-2e572c0af3df",
+        "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T025 commit ec681ffeb872588a23431142277090c9b7490144 adds the territory map and new-ground messages. The previous unreadable-history issue is addressed. Worker evidence reports lint, build, 181 tests, and the server syntax check passing; browser and phone checks were not performed, and the final gate remains with the coordinator host.",
+        "findings": [],
+        "commit": "ec681ffeb872588a23431142277090c9b7490144",
+        "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+        "submissionId": "2381387b-53ef-431d-b247-a1668079ab4c",
+        "createdAt": "2026-12-25T16:27:30.692Z",
+        "finishedAt": "2026-12-25T16:28:02.801Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "09a42f7f-c73d-4fbd-8b36-08098760ced4",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T025 adds a territory map and new-ground messages, but commit 118dfea408f4fb4ed43a60d3e7771facb24c6512 mishandles routes crossing the antimeridian. Worker evidence reports lint, build, 174 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/walk/territory.ts:42",
+              "message": "T025: Two valid points at latitude 0 and longitudes 179.9999 and -179.9999 are about 22 m apart, but the line traversal crosses approximately 1.6 million columns and reports about 40,030 km of territory. Computing this on the main thread can also freeze the result and history screens. Traverse the short path across the longitude boundary, use consistent cell identities there, and verify the crossing and repeat-route cases."
+            }
+          ],
+          "commit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "364d5174-151e-49a4-adf4-36c58a276a3c",
+          "createdAt": "2026-12-25T16:22:57.176Z",
+          "finishedAt": "2026-12-25T16:23:41.512Z",
+          "invalidatedAt": "2026-12-25T16:23:41.570Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "aa2e1012-60cf-40c6-b742-590caa1c3720",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T025 commit 18cc42c76e18a794e65706b17e5a9fe940095b3d corrects antimeridian territory counting, but the new History map still fits nearby routes across that boundary as a nearly worldwide span. The result screen also changes the specified unit for gains of at least 1 km. Worker evidence reports lint, build, 177 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/ui/RouteMap.tsx:39",
+              "message": "T025: When saved routes lie on opposite sides of the antimeridian, such as longitudes 179.9999 and -179.9999, the new History map passes their raw longitudes to Leaflet. Its bounds span almost 360 degrees, so the map zooms out to the world even though the routes are nearby; a crossing route is also drawn the long way. Unwrap the routes into a consistent nearby longitude range for the territory map and verify its bounds and separate lines across the boundary."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/features/walk/WalkResultScreen.tsx:73",
+              "message": "T025: A gain of 1,000 m or more is shown in kilometres because the result screen uses the History formatter. The task specifies metres for both result-screen messages and kilometres only for the History card. Format result gains in metres and verify a gain at or above 1,000 m."
+            }
+          ],
+          "commit": "18cc42c76e18a794e65706b17e5a9fe940095b3d",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "6e1ac42e-3de4-4592-b083-fbce7541afbb",
+          "createdAt": "2026-12-25T16:24:31.405Z",
+          "finishedAt": "2026-12-25T16:25:16.400Z",
+          "invalidatedAt": "2026-12-25T16:25:16.460Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "7b201820-b088-4dc0-8c9f-ed0f01af24c4",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T025 commit 4641e97e87476d0181cbbc557c5e73773ee7d312 fixes the previously reported map and unit issues, but can present an incomplete history as a definite territory gain. Worker evidence reports lint, build, 180 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/features/walk/useWalkResult.ts:38",
+              "message": "T025: When an earlier saved walk is unreadable, the result computes territory gain using only readable walks and ignores `list.value.unreadable`. A repeated route can therefore be announced as entirely new, or even as the start of the dog's territory, although the missing record may cover it. Handle incomplete history without presenting the gain or first-walk status as certain, and verify the result screen with an unreadable prior record."
+            }
+          ],
+          "commit": "4641e97e87476d0181cbbc557c5e73773ee7d312",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "f612b90b-aa2a-4c31-be8a-f37bab7059fe",
+          "createdAt": "2026-12-25T16:26:12.555Z",
+          "finishedAt": "2026-12-25T16:26:51.298Z",
+          "invalidatedAt": "2026-12-25T16:26:51.380Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T025",
+          "commit": "ec681ffeb872588a23431142277090c9b7490144",
+          "at": "2026-12-25T16:27:30.400Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T16:27:25.563Z",
+              "finishedAt": "2026-12-25T16:27:30.309Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T16:27:25.563Z",
+          "finishedAt": "2026-12-25T16:27:30.309Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 428,
+      "at": "2026-12-25T16:20:08.411Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-3",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-mb7k2q9x-3",
+        "branch": "yammy/mb7k2q9x/3",
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:20:08.389Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T025"
+        ]
+      }
+    },
+    {
+      "sequence": 429,
+      "at": "2026-12-25T16:20:08.449Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-3",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 430,
+      "at": "2026-12-25T16:20:08.943Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:20:08.937Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 431,
+      "at": "2026-12-25T16:20:09.016Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "1de97566-7fe7-4d25-8175-d3e27633714d",
+        "group": "yammy-mb7k2q9x-3",
+        "taskId": "T025",
+        "tasks": [
+          "T025"
+        ],
+        "lane": null,
+        "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/worker-1",
+        "contributors": [
+          "37fa92ac-6ec0-485b-91a3-cfe02d848c28/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:20:09.016Z",
+        "startCommit": "d31985e1d35dec8a80397e262852fee036dbed9e"
+      }
+    },
+    {
+      "sequence": 432,
+      "at": "2026-12-25T16:20:12.595Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 433,
+      "at": "2026-12-25T16:20:12.873Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "b4b85ae7-9624-415f-b13f-8e9042d8e2ba",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:20:12.873Z"
+        }
+      }
+    },
+    {
+      "sequence": 434,
+      "at": "2026-12-25T16:20:12.893Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "b4b85ae7-9624-415f-b13f-8e9042d8e2ba",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:20:12.873Z"
+        }
+      }
+    },
+    {
+      "sequence": 435,
+      "at": "2026-12-25T16:22:53.512Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 436,
+      "at": "2026-12-25T16:22:53.654Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 437,
+      "at": "2026-12-25T16:22:53.685Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 438,
+      "at": "2026-12-25T16:22:56.972Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+        "submittedBase": "d31985e1d35dec8a80397e262852fee036dbed9e",
+        "submissionId": "364d5174-151e-49a4-adf4-36c58a276a3c",
+        "submittedAt": "2026-12-25T16:22:56.972Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T025",
+            "commit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+            "at": "2026-12-25T16:22:56.962Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:22:53.755Z",
+                "finishedAt": "2026-12-25T16:22:56.884Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:22:53.755Z",
+            "finishedAt": "2026-12-25T16:22:56.884Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 439,
+      "at": "2026-12-25T16:22:56.985Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "b4b85ae7-9624-415f-b13f-8e9042d8e2ba",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:20:12.873Z",
+          "finishedAt": "2026-12-25T16:22:56.985Z",
+          "error": null,
+          "summary": "T025 구현을 마쳤습니다. 저장된 모든 경로가 기록 화면 맨 위 영역 카드의 지도 하나에 함께 그려지고, 산책 결과 화면은 새로 밟은 영역이 50 m 이상일 때 한 줄로 알려 줍니다(첫 산책은 별도 문구).\n\n- 영역 계산: `web/src/domain/walk/territory.ts`에 순수 로직으로 두었고, 조정값 4개는 `WALK_CONFIG`에 있습니다.\n- 지도: `RouteMap`에 선택 속성 `otherRoutes`를 더해 경로마다 따로 선을 긋고 전체에 맞춰 보여 줍니다. 경로가 하나일 때 그려지는 SVG는 이전 코드와 같음을 jsdom 임시 렌더로 확인했습니다.\n- 저장: `web/src/data/`는 고치지 않았습니다.\n\n검증: `vibe check --tier task`가 통과했습니다(lint, 빌드, Vitest 174개, server 문법 검사). 기존 테스트 케이스는 그대로 두었고, `HistoryScreen.test.tsx`에는 새 케이스용 지도 대역을 추가했습니다.\n\n한계:\n- 실제 휴대폰이나 브라우저 화면으로는 보지 않았습니다.\n- 1 km 이상은 결과 화면에서도 \"약 X.XX km\"로 표시합니다. 구현 메모에는 결과 화면 단위가 m로만 적혀 있습니다.\n- 지난 날짜의 산책은 \"오늘\" 대신 \"이날\"로 표시합니다.\n- 이전 기록을 모두 읽을 수 없으면 첫 산책 문구가 나옵니다.\n\nspec lint는 오류 없이 경고 2건입니다(cfg level 미정, WALK.md 변경 이력에 이전 값 없음). 둘 다 이 태스크 범위 밖이라 고치지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 440,
+      "at": "2026-12-25T16:22:57.176Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "09a42f7f-c73d-4fbd-8b36-08098760ced4",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "reviewing",
+          "commit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "364d5174-151e-49a4-adf4-36c58a276a3c",
+          "createdAt": "2026-12-25T16:22:57.176Z"
+        }
+      }
+    },
+    {
+      "sequence": 441,
+      "at": "2026-12-25T16:22:57.311Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "01a26837-3766-41c0-bbfe-e1fe8d4dc6b5",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:22:57.311Z"
+        }
+      }
+    },
+    {
+      "sequence": 442,
+      "at": "2026-12-25T16:22:57.327Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "01a26837-3766-41c0-bbfe-e1fe8d4dc6b5",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:22:57.311Z"
+        }
+      }
+    },
+    {
+      "sequence": 443,
+      "at": "2026-12-25T16:23:41.512Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T025 adds a territory map and new-ground messages, but commit 118dfea408f4fb4ed43a60d3e7771facb24c6512 mishandles routes crossing the antimeridian. Worker evidence reports lint, build, 174 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+        "review": {
+          "id": "09a42f7f-c73d-4fbd-8b36-08098760ced4",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T025 adds a territory map and new-ground messages, but commit 118dfea408f4fb4ed43a60d3e7771facb24c6512 mishandles routes crossing the antimeridian. Worker evidence reports lint, build, 174 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/walk/territory.ts:42",
+              "message": "T025: Two valid points at latitude 0 and longitudes 179.9999 and -179.9999 are about 22 m apart, but the line traversal crosses approximately 1.6 million columns and reports about 40,030 km of territory. Computing this on the main thread can also freeze the result and history screens. Traverse the short path across the longitude boundary, use consistent cell identities there, and verify the crossing and repeat-route cases."
+            }
+          ],
+          "commit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "364d5174-151e-49a4-adf4-36c58a276a3c",
+          "createdAt": "2026-12-25T16:22:57.176Z",
+          "finishedAt": "2026-12-25T16:23:41.512Z"
+        }
+      }
+    },
+    {
+      "sequence": 444,
+      "at": "2026-12-25T16:23:41.524Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "01a26837-3766-41c0-bbfe-e1fe8d4dc6b5",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:22:57.311Z",
+          "finishedAt": "2026-12-25T16:23:41.524Z",
+          "error": null,
+          "summary": "T025 adds a territory map and new-ground messages, but commit 118dfea408f4fb4ed43a60d3e7771facb24c6512 mishandles routes crossing the antimeridian. Worker evidence reports lint, build, 174 tests, and the server syntax check passing; the final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 445,
+      "at": "2026-12-25T16:23:41.570Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "09a42f7f-c73d-4fbd-8b36-08098760ced4",
+            "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T025 adds a territory map and new-ground messages, but commit 118dfea408f4fb4ed43a60d3e7771facb24c6512 mishandles routes crossing the antimeridian. Worker evidence reports lint, build, 174 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/walk/territory.ts:42",
+                "message": "T025: Two valid points at latitude 0 and longitudes 179.9999 and -179.9999 are about 22 m apart, but the line traversal crosses approximately 1.6 million columns and reports about 40,030 km of territory. Computing this on the main thread can also freeze the result and history screens. Traverse the short path across the longitude boundary, use consistent cell identities there, and verify the crossing and repeat-route cases."
+              }
+            ],
+            "commit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+            "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+            "submissionId": "364d5174-151e-49a4-adf4-36c58a276a3c",
+            "createdAt": "2026-12-25T16:22:57.176Z",
+            "finishedAt": "2026-12-25T16:23:41.512Z",
+            "invalidatedAt": "2026-12-25T16:23:41.570Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 446,
+      "at": "2026-12-25T16:23:41.689Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "20b35768-2708-4d29-ae74-c7c1f7602b32",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:23:41.688Z"
+        }
+      }
+    },
+    {
+      "sequence": 447,
+      "at": "2026-12-25T16:23:41.704Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "20b35768-2708-4d29-ae74-c7c1f7602b32",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:23:41.688Z"
+        }
+      }
+    },
+    {
+      "sequence": 448,
+      "at": "2026-12-25T16:24:27.742Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 449,
+      "at": "2026-12-25T16:24:27.885Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 450,
+      "at": "2026-12-25T16:24:27.918Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 451,
+      "at": "2026-12-25T16:24:31.195Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "6e1ac42e-3de4-4592-b083-fbce7541afbb",
+        "submittedAt": "2026-12-25T16:24:31.195Z",
+        "steps": [
+          {
+            "taskId": "T025",
+            "commit": "18cc42c76e18a794e65706b17e5a9fe940095b3d",
+            "at": "2026-12-25T16:24:31.184Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:24:27.995Z",
+                "finishedAt": "2026-12-25T16:24:31.107Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:24:27.995Z",
+            "finishedAt": "2026-12-25T16:24:31.107Z"
+          }
+        ],
+        "verifiedCommit": "18cc42c76e18a794e65706b17e5a9fe940095b3d"
+      }
+    },
+    {
+      "sequence": 452,
+      "at": "2026-12-25T16:24:31.210Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "20b35768-2708-4d29-ae74-c7c1f7602b32",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:23:41.688Z",
+          "finishedAt": "2026-12-25T16:24:31.210Z",
+          "error": null,
+          "summary": "리뷰 지적(P2, 경도 180°를 넘는 경로)을 고쳤습니다.\n\n- 원인: 경도 179.9999와 -179.9999처럼 180° 양쪽에 있는 두 점을 지구 반대쪽으로 돌아가며 이어 약 160만 칸을 셌습니다.\n- 수정(`web/src/domain/walk/territory.ts`): 칸 줄마다 지구 한 바퀴를 정수 개의 칸으로 나눠 180°에서 정확히 맞물리게 했습니다. 180°와 -180°는 이제 같은 칸이고, 두 점 사이 선은 항상 짧은 쪽으로 갑니다. 칸 크기는 그대로 약 25 m입니다.\n- 추가한 테스트: 위도 0, 52, -17에서 180°를 넘는 경로의 칸 수(2~4칸), 같은 경로 반복과 역방향의 새 칸 0개, 180°와 -180°의 칸 일치를 확인합니다.\n\n검증: `vibe check --tier task`가 통과했습니다(lint, 빌드, Vitest 177개, server 문법 검사). spec lint는 오류 없이 이전과 같은 경고 2건입니다.\n\n한계:\n- 지도(`RouteMap`)는 180°를 넘는 경로의 선을 여전히 먼 쪽으로 돌려 그립니다. 이 태스크 이전부터 있던 동작이고 이번 지적 범위 밖이라 고치지 않고 result limits에 적었습니다.\n- 실제 휴대폰이나 브라우저 화면으로는 보지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 453,
+      "at": "2026-12-25T16:24:31.405Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "aa2e1012-60cf-40c6-b742-590caa1c3720",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "reviewing",
+          "commit": "18cc42c76e18a794e65706b17e5a9fe940095b3d",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "6e1ac42e-3de4-4592-b083-fbce7541afbb",
+          "createdAt": "2026-12-25T16:24:31.405Z"
+        }
+      }
+    },
+    {
+      "sequence": 454,
+      "at": "2026-12-25T16:24:31.542Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "f7f82f2a-b0ac-41da-ac9d-da69a754ad46",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:24:31.542Z"
+        }
+      }
+    },
+    {
+      "sequence": 455,
+      "at": "2026-12-25T16:24:31.560Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "f7f82f2a-b0ac-41da-ac9d-da69a754ad46",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:24:31.542Z"
+        }
+      }
+    },
+    {
+      "sequence": 456,
+      "at": "2026-12-25T16:25:16.400Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T025 commit 18cc42c76e18a794e65706b17e5a9fe940095b3d corrects antimeridian territory counting, but the new History map still fits nearby routes across that boundary as a nearly worldwide span. The result screen also changes the specified unit for gains of at least 1 km. Worker evidence reports lint, build, 177 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+        "review": {
+          "id": "aa2e1012-60cf-40c6-b742-590caa1c3720",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T025 commit 18cc42c76e18a794e65706b17e5a9fe940095b3d corrects antimeridian territory counting, but the new History map still fits nearby routes across that boundary as a nearly worldwide span. The result screen also changes the specified unit for gains of at least 1 km. Worker evidence reports lint, build, 177 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/ui/RouteMap.tsx:39",
+              "message": "T025: When saved routes lie on opposite sides of the antimeridian, such as longitudes 179.9999 and -179.9999, the new History map passes their raw longitudes to Leaflet. Its bounds span almost 360 degrees, so the map zooms out to the world even though the routes are nearby; a crossing route is also drawn the long way. Unwrap the routes into a consistent nearby longitude range for the territory map and verify its bounds and separate lines across the boundary."
+            },
+            {
+              "priority": "P2",
+              "where": "web/src/features/walk/WalkResultScreen.tsx:73",
+              "message": "T025: A gain of 1,000 m or more is shown in kilometres because the result screen uses the History formatter. The task specifies metres for both result-screen messages and kilometres only for the History card. Format result gains in metres and verify a gain at or above 1,000 m."
+            }
+          ],
+          "commit": "18cc42c76e18a794e65706b17e5a9fe940095b3d",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "6e1ac42e-3de4-4592-b083-fbce7541afbb",
+          "createdAt": "2026-12-25T16:24:31.405Z",
+          "finishedAt": "2026-12-25T16:25:16.400Z"
+        }
+      }
+    },
+    {
+      "sequence": 457,
+      "at": "2026-12-25T16:25:16.414Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "f7f82f2a-b0ac-41da-ac9d-da69a754ad46",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:24:31.542Z",
+          "finishedAt": "2026-12-25T16:25:16.414Z",
+          "error": null,
+          "summary": "T025 commit 18cc42c76e18a794e65706b17e5a9fe940095b3d corrects antimeridian territory counting, but the new History map still fits nearby routes across that boundary as a nearly worldwide span. The result screen also changes the specified unit for gains of at least 1 km. Worker evidence reports lint, build, 177 tests, and the server syntax check passing; the final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 458,
+      "at": "2026-12-25T16:25:16.460Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "09a42f7f-c73d-4fbd-8b36-08098760ced4",
+            "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T025 adds a territory map and new-ground messages, but commit 118dfea408f4fb4ed43a60d3e7771facb24c6512 mishandles routes crossing the antimeridian. Worker evidence reports lint, build, 174 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/walk/territory.ts:42",
+                "message": "T025: Two valid points at latitude 0 and longitudes 179.9999 and -179.9999 are about 22 m apart, but the line traversal crosses approximately 1.6 million columns and reports about 40,030 km of territory. Computing this on the main thread can also freeze the result and history screens. Traverse the short path across the longitude boundary, use consistent cell identities there, and verify the crossing and repeat-route cases."
+              }
+            ],
+            "commit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+            "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+            "submissionId": "364d5174-151e-49a4-adf4-36c58a276a3c",
+            "createdAt": "2026-12-25T16:22:57.176Z",
+            "finishedAt": "2026-12-25T16:23:41.512Z",
+            "invalidatedAt": "2026-12-25T16:23:41.570Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "aa2e1012-60cf-40c6-b742-590caa1c3720",
+            "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T025 commit 18cc42c76e18a794e65706b17e5a9fe940095b3d corrects antimeridian territory counting, but the new History map still fits nearby routes across that boundary as a nearly worldwide span. The result screen also changes the specified unit for gains of at least 1 km. Worker evidence reports lint, build, 177 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/ui/RouteMap.tsx:39",
+                "message": "T025: When saved routes lie on opposite sides of the antimeridian, such as longitudes 179.9999 and -179.9999, the new History map passes their raw longitudes to Leaflet. Its bounds span almost 360 degrees, so the map zooms out to the world even though the routes are nearby; a crossing route is also drawn the long way. Unwrap the routes into a consistent nearby longitude range for the territory map and verify its bounds and separate lines across the boundary."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/features/walk/WalkResultScreen.tsx:73",
+                "message": "T025: A gain of 1,000 m or more is shown in kilometres because the result screen uses the History formatter. The task specifies metres for both result-screen messages and kilometres only for the History card. Format result gains in metres and verify a gain at or above 1,000 m."
+              }
+            ],
+            "commit": "18cc42c76e18a794e65706b17e5a9fe940095b3d",
+            "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+            "submissionId": "6e1ac42e-3de4-4592-b083-fbce7541afbb",
+            "createdAt": "2026-12-25T16:24:31.405Z",
+            "finishedAt": "2026-12-25T16:25:16.400Z",
+            "invalidatedAt": "2026-12-25T16:25:16.460Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 459,
+      "at": "2026-12-25T16:25:16.579Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "0f629be9-8921-40d3-99e2-aab00be4040e",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:25:16.579Z"
+        }
+      }
+    },
+    {
+      "sequence": 460,
+      "at": "2026-12-25T16:25:16.598Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "0f629be9-8921-40d3-99e2-aab00be4040e",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:25:16.579Z"
+        }
+      }
+    },
+    {
+      "sequence": 461,
+      "at": "2026-12-25T16:26:08.029Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 462,
+      "at": "2026-12-25T16:26:08.180Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 463,
+      "at": "2026-12-25T16:26:08.224Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 464,
+      "at": "2026-12-25T16:26:12.311Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "f612b90b-aa2a-4c31-be8a-f37bab7059fe",
+        "submittedAt": "2026-12-25T16:26:12.311Z",
+        "steps": [
+          {
+            "taskId": "T025",
+            "commit": "4641e97e87476d0181cbbc557c5e73773ee7d312",
+            "at": "2026-12-25T16:26:12.295Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:26:08.318Z",
+                "finishedAt": "2026-12-25T16:26:12.208Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:26:08.318Z",
+            "finishedAt": "2026-12-25T16:26:12.208Z"
+          }
+        ],
+        "verifiedCommit": "4641e97e87476d0181cbbc557c5e73773ee7d312"
+      }
+    },
+    {
+      "sequence": 465,
+      "at": "2026-12-25T16:26:12.339Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "0f629be9-8921-40d3-99e2-aab00be4040e",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:25:16.579Z",
+          "finishedAt": "2026-12-25T16:26:12.339Z",
+          "error": null,
+          "summary": "리뷰 지적 두 건(P2)을 모두 고쳤습니다.\n\n- 지도(`web/src/ui/RouteMap.tsx`): 경도 180° 양쪽의 경로를 이어지는 경도로 바꿔 그립니다. 그래서 지도가 세계 전체로 축소되지 않고 가까운 경로에 맞춰지며, 180°를 넘는 경로도 짧은 쪽으로 그려집니다. 산책 중 현재 위치 표시도 경로와 어긋나지 않습니다. 변환 함수는 `web/src/domain/walk/longitude.ts`에 있고, 180°를 넘지 않는 단일 경로의 좌표는 바뀌지 않습니다.\n- 결과 화면 단위: 첫 산책 문구와 영역이 넓어졌다는 문구 모두 1,000 m 이상이어도 m로 표시합니다. km 표시는 기록 화면 카드에만 남았습니다.\n- 추가한 테스트: 실제 지도 컴포넌트를 jsdom으로 렌더해 180° 양쪽 경로의 화면 맞춤과 분리된 선, 180°를 넘는 경로, 현재 위치를 확인합니다. 결과 화면은 1,000 m가 넘는 경우를 두 문구 모두 확인합니다.\n\n검증: `vibe check --tier task`가 통과했습니다(lint, 빌드, Vitest 180개, server 문법 검사). spec lint는 오류 없이 이전과 같은 경고 2건입니다.\n\n한계:\n- 실제 휴대폰이나 브라우저 화면으로는 보지 않았습니다.\n- 지난 날짜의 산책은 \"오늘\" 대신 \"이날\"로 표시합니다.\n- 이전 기록을 모두 읽을 수 없으면 첫 산책 문구가 나옵니다."
+        }
+      }
+    },
+    {
+      "sequence": 466,
+      "at": "2026-12-25T16:26:12.555Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "7b201820-b088-4dc0-8c9f-ed0f01af24c4",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "reviewing",
+          "commit": "4641e97e87476d0181cbbc557c5e73773ee7d312",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "f612b90b-aa2a-4c31-be8a-f37bab7059fe",
+          "createdAt": "2026-12-25T16:26:12.555Z"
+        }
+      }
+    },
+    {
+      "sequence": 467,
+      "at": "2026-12-25T16:26:12.701Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5e076559-0abb-4512-b5b0-4ea18903ebbb",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:26:12.701Z"
+        }
+      }
+    },
+    {
+      "sequence": 468,
+      "at": "2026-12-25T16:26:12.724Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5e076559-0abb-4512-b5b0-4ea18903ebbb",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:26:12.701Z"
+        }
+      }
+    },
+    {
+      "sequence": 469,
+      "at": "2026-12-25T16:26:51.298Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T025 commit 4641e97e87476d0181cbbc557c5e73773ee7d312 fixes the previously reported map and unit issues, but can present an incomplete history as a definite territory gain. Worker evidence reports lint, build, 180 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+        "review": {
+          "id": "7b201820-b088-4dc0-8c9f-ed0f01af24c4",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T025 commit 4641e97e87476d0181cbbc557c5e73773ee7d312 fixes the previously reported map and unit issues, but can present an incomplete history as a definite territory gain. Worker evidence reports lint, build, 180 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/features/walk/useWalkResult.ts:38",
+              "message": "T025: When an earlier saved walk is unreadable, the result computes territory gain using only readable walks and ignores `list.value.unreadable`. A repeated route can therefore be announced as entirely new, or even as the start of the dog's territory, although the missing record may cover it. Handle incomplete history without presenting the gain or first-walk status as certain, and verify the result screen with an unreadable prior record."
+            }
+          ],
+          "commit": "4641e97e87476d0181cbbc557c5e73773ee7d312",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "f612b90b-aa2a-4c31-be8a-f37bab7059fe",
+          "createdAt": "2026-12-25T16:26:12.555Z",
+          "finishedAt": "2026-12-25T16:26:51.298Z"
+        }
+      }
+    },
+    {
+      "sequence": 470,
+      "at": "2026-12-25T16:26:51.316Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "5e076559-0abb-4512-b5b0-4ea18903ebbb",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:26:12.701Z",
+          "finishedAt": "2026-12-25T16:26:51.316Z",
+          "error": null,
+          "summary": "T025 commit 4641e97e87476d0181cbbc557c5e73773ee7d312 fixes the previously reported map and unit issues, but can present an incomplete history as a definite territory gain. Worker evidence reports lint, build, 180 tests, and the server syntax check passing; the final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 471,
+      "at": "2026-12-25T16:26:51.380Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "09a42f7f-c73d-4fbd-8b36-08098760ced4",
+            "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T025 adds a territory map and new-ground messages, but commit 118dfea408f4fb4ed43a60d3e7771facb24c6512 mishandles routes crossing the antimeridian. Worker evidence reports lint, build, 174 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/walk/territory.ts:42",
+                "message": "T025: Two valid points at latitude 0 and longitudes 179.9999 and -179.9999 are about 22 m apart, but the line traversal crosses approximately 1.6 million columns and reports about 40,030 km of territory. Computing this on the main thread can also freeze the result and history screens. Traverse the short path across the longitude boundary, use consistent cell identities there, and verify the crossing and repeat-route cases."
+              }
+            ],
+            "commit": "118dfea408f4fb4ed43a60d3e7771facb24c6512",
+            "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+            "submissionId": "364d5174-151e-49a4-adf4-36c58a276a3c",
+            "createdAt": "2026-12-25T16:22:57.176Z",
+            "finishedAt": "2026-12-25T16:23:41.512Z",
+            "invalidatedAt": "2026-12-25T16:23:41.570Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "aa2e1012-60cf-40c6-b742-590caa1c3720",
+            "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T025 commit 18cc42c76e18a794e65706b17e5a9fe940095b3d corrects antimeridian territory counting, but the new History map still fits nearby routes across that boundary as a nearly worldwide span. The result screen also changes the specified unit for gains of at least 1 km. Worker evidence reports lint, build, 177 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/ui/RouteMap.tsx:39",
+                "message": "T025: When saved routes lie on opposite sides of the antimeridian, such as longitudes 179.9999 and -179.9999, the new History map passes their raw longitudes to Leaflet. Its bounds span almost 360 degrees, so the map zooms out to the world even though the routes are nearby; a crossing route is also drawn the long way. Unwrap the routes into a consistent nearby longitude range for the territory map and verify its bounds and separate lines across the boundary."
+              },
+              {
+                "priority": "P2",
+                "where": "web/src/features/walk/WalkResultScreen.tsx:73",
+                "message": "T025: A gain of 1,000 m or more is shown in kilometres because the result screen uses the History formatter. The task specifies metres for both result-screen messages and kilometres only for the History card. Format result gains in metres and verify a gain at or above 1,000 m."
+              }
+            ],
+            "commit": "18cc42c76e18a794e65706b17e5a9fe940095b3d",
+            "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+            "submissionId": "6e1ac42e-3de4-4592-b083-fbce7541afbb",
+            "createdAt": "2026-12-25T16:24:31.405Z",
+            "finishedAt": "2026-12-25T16:25:16.400Z",
+            "invalidatedAt": "2026-12-25T16:25:16.460Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "7b201820-b088-4dc0-8c9f-ed0f01af24c4",
+            "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T025 commit 4641e97e87476d0181cbbc557c5e73773ee7d312 fixes the previously reported map and unit issues, but can present an incomplete history as a definite territory gain. Worker evidence reports lint, build, 180 tests, and the server syntax check passing; the final gate remains with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/features/walk/useWalkResult.ts:38",
+                "message": "T025: When an earlier saved walk is unreadable, the result computes territory gain using only readable walks and ignores `list.value.unreadable`. A repeated route can therefore be announced as entirely new, or even as the start of the dog's territory, although the missing record may cover it. Handle incomplete history without presenting the gain or first-walk status as certain, and verify the result screen with an unreadable prior record."
+              }
+            ],
+            "commit": "4641e97e87476d0181cbbc557c5e73773ee7d312",
+            "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+            "submissionId": "f612b90b-aa2a-4c31-be8a-f37bab7059fe",
+            "createdAt": "2026-12-25T16:26:12.555Z",
+            "finishedAt": "2026-12-25T16:26:51.298Z",
+            "invalidatedAt": "2026-12-25T16:26:51.380Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 472,
+      "at": "2026-12-25T16:26:51.517Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "27b73cac-7e28-43aa-8cc1-b6dd0f2d9a78",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:26:51.517Z"
+        }
+      }
+    },
+    {
+      "sequence": 473,
+      "at": "2026-12-25T16:26:51.548Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "27b73cac-7e28-43aa-8cc1-b6dd0f2d9a78",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:26:51.517Z"
+        }
+      }
+    },
+    {
+      "sequence": 474,
+      "at": "2026-12-25T16:27:25.254Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 475,
+      "at": "2026-12-25T16:27:25.423Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 476,
+      "at": "2026-12-25T16:27:25.474Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 477,
+      "at": "2026-12-25T16:27:30.414Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "2381387b-53ef-431d-b247-a1668079ab4c",
+        "submittedAt": "2026-12-25T16:27:30.414Z",
+        "steps": [
+          {
+            "taskId": "T025",
+            "commit": "ec681ffeb872588a23431142277090c9b7490144",
+            "at": "2026-12-25T16:27:30.400Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:27:25.563Z",
+                "finishedAt": "2026-12-25T16:27:30.309Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:27:25.563Z",
+            "finishedAt": "2026-12-25T16:27:30.309Z"
+          }
+        ],
+        "verifiedCommit": "ec681ffeb872588a23431142277090c9b7490144"
+      }
+    },
+    {
+      "sequence": 478,
+      "at": "2026-12-25T16:27:30.433Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "27b73cac-7e28-43aa-8cc1-b6dd0f2d9a78",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:26:51.517Z",
+          "finishedAt": "2026-12-25T16:27:30.433Z",
+          "error": null,
+          "summary": "리뷰 지적(P2, 읽지 못한 산책 기록)을 고쳤습니다.\n\n- 수정: 읽지 못한 산책 기록이 하나라도 있으면 결과 화면에 영역 문구를 띄우지 않습니다. 그 기록이 같은 길을 이미 지났을 수 있어 \"넓어졌어요\"도 \"영역이 생겼어요\"도 확실하지 않기 때문입니다. 이 판단은 `web/src/domain/walk/territory.ts`의 `territoryGain`이 하고, 거리·시간·목표·도장 표시는 그대로입니다.\n- 추가한 테스트: 읽지 못한 기록이 있을 때 첫 산책과 이후 산책 모두 영역 문구가 나오지 않는지 결과 화면에서 확인합니다.\n\n검증: `vibe check --tier task`가 통과했습니다(lint, 빌드, Vitest 181개, server 문법 검사). spec lint는 오류 없이 이전과 같은 경고 2건입니다.\n\n한계:\n- 읽지 못한 기록은 저장소에 계속 남고 날짜를 알 수 없습니다. 그래서 이런 기록이 하나라도 있으면 이후 모든 결과 화면에서 영역 문구가 나오지 않습니다. WALK-14에는 이 경우의 문구가 없어, 다른 안내가 필요하면 기획에서 정해야 합니다.\n- 실제 휴대폰이나 브라우저 화면으로는 보지 않았습니다.\n- 지난 날짜의 산책은 \"오늘\" 대신 \"이날\"로 표시합니다."
+        }
+      }
+    },
+    {
+      "sequence": 479,
+      "at": "2026-12-25T16:27:30.692Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b8f6ef30-878f-46f1-a0c7-2e572c0af3df",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "reviewing",
+          "commit": "ec681ffeb872588a23431142277090c9b7490144",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "2381387b-53ef-431d-b247-a1668079ab4c",
+          "createdAt": "2026-12-25T16:27:30.692Z"
+        }
+      }
+    },
+    {
+      "sequence": 480,
+      "at": "2026-12-25T16:27:30.845Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "99504935-2e4c-4913-8f26-04066aa35f14",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:27:30.845Z"
+        }
+      }
+    },
+    {
+      "sequence": 481,
+      "at": "2026-12-25T16:27:30.871Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "99504935-2e4c-4913-8f26-04066aa35f14",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:27:30.845Z"
+        }
+      }
+    },
+    {
+      "sequence": 482,
+      "at": "2026-12-25T16:28:02.801Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b8f6ef30-878f-46f1-a0c7-2e572c0af3df",
+          "owner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T025 commit ec681ffeb872588a23431142277090c9b7490144 adds the territory map and new-ground messages. The previous unreadable-history issue is addressed. Worker evidence reports lint, build, 181 tests, and the server syntax check passing; browser and phone checks were not performed, and the final gate remains with the coordinator host.",
+          "findings": [],
+          "commit": "ec681ffeb872588a23431142277090c9b7490144",
+          "baseCommit": "d31985e1d35dec8a80397e262852fee036dbed9e",
+          "submissionId": "2381387b-53ef-431d-b247-a1668079ab4c",
+          "createdAt": "2026-12-25T16:27:30.692Z",
+          "finishedAt": "2026-12-25T16:28:02.801Z"
+        }
+      }
+    },
+    {
+      "sequence": 483,
+      "at": "2026-12-25T16:28:02.819Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "99504935-2e4c-4913-8f26-04066aa35f14",
+          "runner": "37fa92ac-6ec0-485b-91a3-cfe02d848c28",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:27:30.845Z",
+          "finishedAt": "2026-12-25T16:28:02.819Z",
+          "error": null,
+          "summary": "T025 commit ec681ffeb872588a23431142277090c9b7490144 adds the territory map and new-ground messages. The previous unreadable-history issue is addressed. Worker evidence reports lint, build, 181 tests, and the server syntax check passing; browser and phone checks were not performed, and the final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 484,
+      "at": "2026-12-25T16:28:02.889Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-3",
+      "attemptId": "1de97566-7fe7-4d25-8175-d3e27633714d",
+      "taskId": "T025",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

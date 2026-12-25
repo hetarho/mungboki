@@ -40,9 +40,14 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
-| T025 | Territory: every route on one map and new ground called out | WALK | - | todo |
+
+## work
+| id | workers | total | done | remaining | running | review | blocked | updated | history |
+|---|---|---|---|---|---|---|---|---|---|
+| yammy-mb7k2q9x-3 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T16:28:03.156Z | [history](work/yammy-mb7k2q9x-3.json) |
 
 ## next
+- inspect work board for remaining tasks
 - gusta-implement-task T009
 - Decide WALK-11 (deleting a walk record) with the owner.
 - T009 waits for the Codex CLI on this machine.
