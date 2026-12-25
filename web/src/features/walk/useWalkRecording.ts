@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { dailyGoalMetersOf, type DogRepository } from '../../domain/dog.ts'
 import { stepRatioInForce } from '../../domain/dogSteps.ts'
 import type { ActiveWalk, ActiveWalkRepository } from '../../domain/walk/activeWalk.ts'
+import { finishAgain } from '../../domain/walk/finishAgain.ts'
 import type { PositionFailure, PositionSource } from '../../domain/walk/positionSource.ts'
 import type { StepSource } from '../../domain/walk/stepSource.ts'
-import type { WalkRepository } from '../../domain/walk/walk.ts'
+import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
 import { WALK_CONFIG } from '../../domain/walk/walkConfig.ts'
 import {
   IDLE_WALK_SESSION,
@@ -32,6 +33,9 @@ type SavedWalk =
   | { status: 'loading' | 'none' | 'unreadable' }
   | { status: 'found'; activeWalk: ActiveWalk }
 
+/** Why a finished walk is not saved yet. */
+export type FinishProblem = 'notSaved' | 'profileUnreadable'
+
 /** Wires the position source, the clock and storage to the walk session. */
 export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: string) => void) {
   const { positions, steps, keepScreenAwake, now, activeWalk, walks, dog } = deps
@@ -40,7 +44,7 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
   const [saved, setSaved] = useState<SavedWalk>({ status: 'loading' })
   const [requesting, setRequesting] = useState(false)
   const [failure, setFailure] = useState<PositionFailure | null>(null)
-  const [finishFailed, setFinishFailed] = useState(false)
+  const [finishProblem, setFinishProblem] = useState<FinishProblem | null>(null)
   const stopWatching = useRef(() => {})
   const finishing = useRef(false)
   const saveFailed = useActiveWalkAutosave(session, activeWalk, now, finishing)
@@ -122,19 +126,32 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
     })
   }
 
-  async function record(live: LiveWalkSession, at: number) {
+  /**
+   * Saves the finished walk. While the dog profile cannot be read nothing is saved, unless the
+   * owner chose to go `withoutProfile` (WALK-8).
+   */
+  async function record(live: LiveWalkSession, at: number, withoutProfile: boolean) {
     if (finishing.current) return
     const finished = walkSessionReducer(live, { type: 'finished', at })
     if (finished.status !== 'finished') return
     finishing.current = true
-    setFinishFailed(false)
+    setFinishProblem(null)
+    const giveUp = (problem: FinishProblem) => {
+      finishing.current = false
+      setFinishProblem(problem)
+    }
     const { startedAt, durationMs, distanceMeters, route } = finished
-    // A walk has one start, so finishing it again replaces its record instead of adding one.
+    // A walk has one start, so finishing it again finds its record instead of adding one.
     const id = String(startedAt)
+    const earlier = await walks.find(id)
+    // A broken record is replaced; one that cannot be reached may hold an earlier finish.
+    if (!earlier.ok && earlier.error !== 'invalid') return giveUp('notSaved')
+    const saved = earlier.ok ? earlier.value : null
     // The goal and the step ratio in force now stay with the walk, whatever the profile says later.
     const loadedDog = await dog.load()
+    if (!saved && !loadedDog.ok && !withoutProfile) return giveUp('profileUnreadable')
     const stepRatio = stepRatioInForce(loadedDog)
-    const written = await walks.save({
+    const walk: Walk = {
       id,
       startedAt,
       durationMs,
@@ -143,12 +160,9 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
       goalMetersAtFinish: dailyGoalMetersOf(loadedDog),
       ownerSteps: steps.stepsOf(finished),
       ...(stepRatio !== null && { stepRatio }),
-    })
-    if (!written.ok) {
-      finishing.current = false
-      setFinishFailed(true)
-      return
     }
+    const written = await walks.save(saved ? finishAgain(saved, walk) : walk)
+    if (!written.ok) return giveUp('notSaved')
     // Should this fail, the walk is offered back once more; its record is already safe.
     await activeWalk.clear()
     stopWatching.current()
@@ -162,7 +176,7 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
     requesting,
     failure,
     saveFailed,
-    finishFailed,
+    finishProblem,
     start: () =>
       track((at) => walkSessionReducer(IDLE_WALK_SESSION, { type: 'started', at })),
     // Continuing means walking again, also when the walk was left paused.
@@ -178,10 +192,11 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
       setSession((current) => walkSessionReducer(current, { type: 'paused', at: now() })),
     resume: () =>
       setSession((current) => walkSessionReducer(current, { type: 'resumed', at: now() })),
-    finish: (live: LiveWalkSession) => void record(live, now()),
-    finishSaved: (walk: ActiveWalk) => {
+    finish: (live: LiveWalkSession, withoutProfile = false) =>
+      void record(live, now(), withoutProfile),
+    finishSaved: (walk: ActiveWalk, withoutProfile = false) => {
       const at = now()
-      void record(restoreWalkSession(walk, at), at)
+      void record(restoreWalkSession(walk, at), at, withoutProfile)
     },
   }
 }

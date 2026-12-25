@@ -5,6 +5,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { formatDuration, formatKm } from '../../ui/format.ts'
 import { Screen } from '../../ui/Screen.tsx'
+import { FinishProblemCard } from './FinishProblemCard.tsx'
 import { LiveWalkView } from './LiveWalkView.tsx'
 import { LocationHelp } from './LocationHelp.tsx'
 import { ScreenOffNotice } from './ScreenOffNotice.tsx'
@@ -26,13 +27,6 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
   const day = useDayProgress(deps.dog, deps.walks)
   const dogProfile = useDogStepProfile(deps.dog)
   const { session, saved } = walk
-  const finishProblem = walk.finishFailed && (
-    <Card highlighted>
-      <p role="alert" className={styles.line}>
-        산책을 저장하지 못했어요. 휴대폰 저장 공간을 확인하고 다시 눌러 주세요.
-      </p>
-    </Card>
-  )
 
   if (session.status === 'walking' || session.status === 'paused') {
     const dogSteps = dogProfile && dogStepsOf(deps.steps.stepsOf(session), dogProfile.stepRatio)
@@ -47,7 +41,10 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
             </p>
           </Card>
         )}
-        {finishProblem}
+        <FinishProblemCard
+          problem={walk.finishProblem}
+          onSaveWithoutProfile={() => walk.finish(session, true)}
+        />
         <LiveWalkView
           session={session}
           clock={walk.clock}
@@ -91,7 +88,10 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
               {formatKm(activeWalk.distanceMeters)} km · {formatDuration(activeWalk.durationMs)}
             </p>
           </Card>
-          {finishProblem}
+          <FinishProblemCard
+            problem={walk.finishProblem}
+            onSaveWithoutProfile={() => walk.finishSaved(activeWalk, true)}
+          />
           <div className={styles.actions}>
             <Button onClick={() => walk.continueSaved(activeWalk)}>이어서 걷기</Button>
             <button

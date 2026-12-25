@@ -61,7 +61,9 @@ export function memoryRepositories(seed: {
     find: async (id) => ({ ok: true, value: walks.find((walk) => walk.id === id) ?? null }),
     async save(walk): Promise<Result<void, StorageError>> {
       if (seed.walkSaveError) return { ok: false, error: seed.walkSaveError }
-      walks.push(walk)
+      const position = walks.findIndex(({ id }) => id === walk.id)
+      if (position === -1) walks.push(walk)
+      else walks[position] = walk
       return done
     },
   }
