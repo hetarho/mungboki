@@ -17,3 +17,8 @@ Yammy run muxtlg4p, candidate 2 (level product, focus: visual completeness with 
 - Expected effect: dog icon in the tab and on the home screen; cream browser bar.
 - Checks: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js`; independent review of the final SHA. Add-to-home-screen on a real phone stays with the owner.
 - Measurement: not a performance change. Recorded instead: pixel size and bytes per exported file.
+- Result: T012 done. Worker codex/gpt-6.2-sol@high generated the icon with Codex image generation; reviewer claude/opus approved 258738f with one optional P3 note on the icon margin. Later commits change only spec files, so `web/` and `server/` equal the reviewed tree.
+- Measured on the candidate head: favicon-32.png 32x32 px 1,897 B; apple-touch-icon.png 180x180 px 44,007 B; icon-192.png 192x192 px 49,491 B; icon-512.png 512x512 px 95,006 B; manifest 290 B. JS and CSS bundles are byte-identical in size to base (449.82 kB, 22.24 kB); index.html 0.40 → 0.66 kB.
+- Checks on the candidate head: lint, build (all five files present in `web/dist`), 161 tests in 21 files and the server syntax check pass.
+- Coordinator decision during the run: build and the full test run moved from the task stage to the shared final gate, because the worker session does not run them.
+- Left for the owner: add-to-home-screen on a real Android and iOS phone; whether the icon margin suits round masks.
