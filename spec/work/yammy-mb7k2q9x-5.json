@@ -1,0 +1,1199 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T16:56:17.821Z",
+  "sourceCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+  "group": {
+    "id": "yammy-mb7k2q9x-5",
+    "branch": "yammy/mb7k2q9x/5",
+    "status": "active",
+    "createdAt": "2026-12-25T16:52:34.019Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T027"
+    ],
+    "runner": {
+      "id": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T16:52:34.505Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "group": "yammy-mb7k2q9x-5",
+      "taskId": "T027",
+      "tasks": [
+        "T027"
+      ],
+      "lane": null,
+      "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/worker-1",
+      "contributors": [
+        "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T16:52:34.624Z",
+      "startCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+      "verifiedCommit": "deb55eb48c493404f3f86622a3f50aa73560e5eb",
+      "submittedBase": "d8564098a52875c2b7806c306dadb4e0764c143f",
+      "submissionId": "6992d31c-a08d-4be1-b185-0b0831f19946",
+      "submittedAt": "2026-12-25T16:55:53.895Z",
+      "risk": null,
+      "dispatch": {
+        "id": "9eaa8a9c-6f39-48a9-bb5d-9981c30ebfd2",
+        "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T16:55:54.280Z",
+        "finishedAt": "2026-12-25T16:56:17.530Z",
+        "error": null,
+        "summary": "T027 커밋 deb55eb은 산책 화면에 걸음새를 표시하고 이전 리뷰의 소수 거리 경계 사례를 처리합니다. 작업자 검증에서 lint, build, 테스트 168개와 서버 구문 검사가 통과했습니다. 브라우저 확인은 수행되지 않았으며 최종 게이트는 코디네이터 호스트에 남깁니다."
+      },
+      "review": {
+        "id": "9c7620c2-db3e-4429-b131-a4759844c997",
+        "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T027 커밋 deb55eb은 산책 화면에 걸음새를 표시하고 이전 리뷰의 소수 거리 경계 사례를 처리합니다. 작업자 검증에서 lint, build, 테스트 168개와 서버 구문 검사가 통과했습니다. 브라우저 확인은 수행되지 않았으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+        "findings": [],
+        "commit": "deb55eb48c493404f3f86622a3f50aa73560e5eb",
+        "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+        "submissionId": "6992d31c-a08d-4be1-b185-0b0831f19946",
+        "createdAt": "2026-12-25T16:55:54.129Z",
+        "finishedAt": "2026-12-25T16:56:17.508Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "c8d01248-b20c-4128-b1e9-7e9cbb4fc5c1",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T027에서 산책 화면의 페이스 숫자를 걸음새로 바꿨지만, 제출 커밋 ff45fb3의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/walk/gait.ts:11",
+              "message": "T027: 정확히 12분/km인 50m·36초 산책은 부동소수점 계산 결과가 11.999999999999998이 되어 총총총 대신 우다다로 표시됩니다. 정확히 20분/km인 235m·282초도 느긋느긋으로 표시됩니다. 두 경계의 정확한 값이 총총총으로 판정되도록 비교를 수정하고, 이 거리들과 각 경계 양쪽을 검증해 주세요."
+            }
+          ],
+          "commit": "ff45fb3d695cfe53cdf18daebd143041f0578b2e",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "af812a46-7dfe-4d84-8c0c-8ff1bef09913",
+          "createdAt": "2026-12-25T16:53:39.706Z",
+          "finishedAt": "2026-12-25T16:54:07.886Z",
+          "invalidatedAt": "2026-12-25T16:54:07.962Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "991054a8-6b6f-4a38-a0a1-b2bf7486cbfa",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T027 커밋 05d8f36은 산책 화면에 걸음새를 표시하지만, 소수 거리의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/walk/pace.ts:12",
+              "message": "T027: GPS 거리는 소수일 수 있는데, 정확히 12분/km인 64.4m·46,368ms는 계산값이 11.999999999999998이 되어 총총총 대신 우다다로 표시됩니다. 정확히 20분/km인 64.1m·76,920ms도 20.000000000000004가 되어 느긋느긋으로 표시됩니다. 소수 거리에서도 정확한 경계가 총총총이 되도록 판정을 수정하고 두 사례와 경계 양쪽을 검증해 주세요."
+            }
+          ],
+          "commit": "05d8f36d474a4bd7e57ac1e3613fbf95583ea32d",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "29f8c31d-3180-42c3-afb0-7e561f40a6c7",
+          "createdAt": "2026-12-25T16:54:41.670Z",
+          "finishedAt": "2026-12-25T16:55:13.709Z",
+          "invalidatedAt": "2026-12-25T16:55:13.778Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T027",
+          "commit": "deb55eb48c493404f3f86622a3f50aa73560e5eb",
+          "at": "2026-12-25T16:55:53.882Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T16:55:50.703Z",
+              "finishedAt": "2026-12-25T16:55:53.799Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T16:55:50.703Z",
+          "finishedAt": "2026-12-25T16:55:53.799Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 555,
+      "at": "2026-12-25T16:52:34.043Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-5",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-mb7k2q9x-5",
+        "branch": "yammy/mb7k2q9x/5",
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:52:34.019Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T027"
+        ]
+      }
+    },
+    {
+      "sequence": 556,
+      "at": "2026-12-25T16:52:34.091Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-5",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 557,
+      "at": "2026-12-25T16:52:34.518Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-5",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:52:34.505Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 558,
+      "at": "2026-12-25T16:52:34.624Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+        "group": "yammy-mb7k2q9x-5",
+        "taskId": "T027",
+        "tasks": [
+          "T027"
+        ],
+        "lane": null,
+        "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/worker-1",
+        "contributors": [
+          "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T16:52:34.624Z",
+        "startCommit": "d8564098a52875c2b7806c306dadb4e0764c143f"
+      }
+    },
+    {
+      "sequence": 559,
+      "at": "2026-12-25T16:52:38.261Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 560,
+      "at": "2026-12-25T16:52:38.555Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "206de646-e656-4ad5-8236-b55e2bf714ed",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:52:38.555Z"
+        }
+      }
+    },
+    {
+      "sequence": 561,
+      "at": "2026-12-25T16:52:38.585Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "206de646-e656-4ad5-8236-b55e2bf714ed",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:52:38.555Z"
+        }
+      }
+    },
+    {
+      "sequence": 562,
+      "at": "2026-12-25T16:53:35.775Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 563,
+      "at": "2026-12-25T16:53:35.924Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 564,
+      "at": "2026-12-25T16:53:35.966Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 565,
+      "at": "2026-12-25T16:53:39.478Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "ff45fb3d695cfe53cdf18daebd143041f0578b2e",
+        "submittedBase": "d8564098a52875c2b7806c306dadb4e0764c143f",
+        "submissionId": "af812a46-7dfe-4d84-8c0c-8ff1bef09913",
+        "submittedAt": "2026-12-25T16:53:39.478Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T027",
+            "commit": "ff45fb3d695cfe53cdf18daebd143041f0578b2e",
+            "at": "2026-12-25T16:53:39.467Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:53:36.041Z",
+                "finishedAt": "2026-12-25T16:53:39.386Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:53:36.041Z",
+            "finishedAt": "2026-12-25T16:53:39.386Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 566,
+      "at": "2026-12-25T16:53:39.493Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "206de646-e656-4ad5-8236-b55e2bf714ed",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:52:38.555Z",
+          "finishedAt": "2026-12-25T16:53:39.493Z",
+          "error": null,
+          "summary": "산책 화면의 세 번째 항목이 페이스 숫자 대신 `걸음새`를 한 단어로 보여 줍니다. 1km에 20분보다 느리면 느긋느긋, 20분부터 12분까지는 총총총, 12분보다 빠르면 우다다입니다. 50m 미만이면 기존처럼 `–`가 나옵니다.\n\n- 코드: 판정은 새 순수 함수 `gaitOf`(`web/src/domain/walk/gait.ts`)가 하고, 두 경계값은 `walkConfig.ts`에 있습니다. 쓰는 곳이 없어진 `formatPace`는 지웠고, `Stats.tsx`의 설명 주석 한 줄도 바뀐 내용에 맞췄습니다.\n- 검사: `vibe check --tier task`에서 린트, 타입 검사, 산책 관련 테스트 56개가 통과했습니다. 산책 화면을 쓰는 `src/app` 테스트 22개도 따로 돌려 통과했습니다. 첫 검사는 새 테스트의 대기 시간을 잘못 잡아 실패했고, 그 테스트를 고쳐 다시 돌렸습니다.\n- 남은 확인: `vite build`, 나머지 테스트, 서버 문법 검사는 돌리지 않았고 최종 관문에 넘깁니다. 브라우저에서 실제 화면은 보지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 567,
+      "at": "2026-12-25T16:53:39.706Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c8d01248-b20c-4128-b1e9-7e9cbb4fc5c1",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "reviewing",
+          "commit": "ff45fb3d695cfe53cdf18daebd143041f0578b2e",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "af812a46-7dfe-4d84-8c0c-8ff1bef09913",
+          "createdAt": "2026-12-25T16:53:39.706Z"
+        }
+      }
+    },
+    {
+      "sequence": 568,
+      "at": "2026-12-25T16:53:39.854Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8224b647-e19b-4e12-a633-731ff27c7719",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:53:39.854Z"
+        }
+      }
+    },
+    {
+      "sequence": 569,
+      "at": "2026-12-25T16:53:39.873Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8224b647-e19b-4e12-a633-731ff27c7719",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:53:39.854Z"
+        }
+      }
+    },
+    {
+      "sequence": 570,
+      "at": "2026-12-25T16:54:07.886Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T027에서 산책 화면의 페이스 숫자를 걸음새로 바꿨지만, 제출 커밋 ff45fb3의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "c8d01248-b20c-4128-b1e9-7e9cbb4fc5c1",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T027에서 산책 화면의 페이스 숫자를 걸음새로 바꿨지만, 제출 커밋 ff45fb3의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/walk/gait.ts:11",
+              "message": "T027: 정확히 12분/km인 50m·36초 산책은 부동소수점 계산 결과가 11.999999999999998이 되어 총총총 대신 우다다로 표시됩니다. 정확히 20분/km인 235m·282초도 느긋느긋으로 표시됩니다. 두 경계의 정확한 값이 총총총으로 판정되도록 비교를 수정하고, 이 거리들과 각 경계 양쪽을 검증해 주세요."
+            }
+          ],
+          "commit": "ff45fb3d695cfe53cdf18daebd143041f0578b2e",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "af812a46-7dfe-4d84-8c0c-8ff1bef09913",
+          "createdAt": "2026-12-25T16:53:39.706Z",
+          "finishedAt": "2026-12-25T16:54:07.886Z"
+        }
+      }
+    },
+    {
+      "sequence": 571,
+      "at": "2026-12-25T16:54:07.904Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "8224b647-e19b-4e12-a633-731ff27c7719",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:53:39.854Z",
+          "finishedAt": "2026-12-25T16:54:07.904Z",
+          "error": null,
+          "summary": "T027에서 산책 화면의 페이스 숫자를 걸음새로 바꿨지만, 제출 커밋 ff45fb3의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 572,
+      "at": "2026-12-25T16:54:07.962Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "c8d01248-b20c-4128-b1e9-7e9cbb4fc5c1",
+            "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T027에서 산책 화면의 페이스 숫자를 걸음새로 바꿨지만, 제출 커밋 ff45fb3의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/walk/gait.ts:11",
+                "message": "T027: 정확히 12분/km인 50m·36초 산책은 부동소수점 계산 결과가 11.999999999999998이 되어 총총총 대신 우다다로 표시됩니다. 정확히 20분/km인 235m·282초도 느긋느긋으로 표시됩니다. 두 경계의 정확한 값이 총총총으로 판정되도록 비교를 수정하고, 이 거리들과 각 경계 양쪽을 검증해 주세요."
+              }
+            ],
+            "commit": "ff45fb3d695cfe53cdf18daebd143041f0578b2e",
+            "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+            "submissionId": "af812a46-7dfe-4d84-8c0c-8ff1bef09913",
+            "createdAt": "2026-12-25T16:53:39.706Z",
+            "finishedAt": "2026-12-25T16:54:07.886Z",
+            "invalidatedAt": "2026-12-25T16:54:07.962Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 573,
+      "at": "2026-12-25T16:54:08.108Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "549e3ff8-80b5-4a57-b634-66bab229d95e",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:54:08.108Z"
+        }
+      }
+    },
+    {
+      "sequence": 574,
+      "at": "2026-12-25T16:54:08.132Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "549e3ff8-80b5-4a57-b634-66bab229d95e",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:54:08.108Z"
+        }
+      }
+    },
+    {
+      "sequence": 575,
+      "at": "2026-12-25T16:54:37.951Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 576,
+      "at": "2026-12-25T16:54:38.092Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 577,
+      "at": "2026-12-25T16:54:38.128Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 578,
+      "at": "2026-12-25T16:54:41.436Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "29f8c31d-3180-42c3-afb0-7e561f40a6c7",
+        "submittedAt": "2026-12-25T16:54:41.436Z",
+        "steps": [
+          {
+            "taskId": "T027",
+            "commit": "05d8f36d474a4bd7e57ac1e3613fbf95583ea32d",
+            "at": "2026-12-25T16:54:41.424Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:54:38.204Z",
+                "finishedAt": "2026-12-25T16:54:41.346Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:54:38.204Z",
+            "finishedAt": "2026-12-25T16:54:41.346Z"
+          }
+        ],
+        "verifiedCommit": "05d8f36d474a4bd7e57ac1e3613fbf95583ea32d"
+      }
+    },
+    {
+      "sequence": 579,
+      "at": "2026-12-25T16:54:41.451Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "549e3ff8-80b5-4a57-b634-66bab229d95e",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:54:08.108Z",
+          "finishedAt": "2026-12-25T16:54:41.451Z",
+          "error": null,
+          "summary": "리뷰에서 지적한 P2를 고쳤습니다. 이제 1km에 정확히 12분이나 20분인 산책은 총총총으로 나옵니다. 50m·36초와 235m·282초도 마찬가지입니다.\n\n- 원인과 수정: `paceMinutesPerKm`(`web/src/domain/walk/pace.ts`)이 나눗셈을 거듭하면서 반올림 오차가 쌓여 경계값이 밀렸습니다. 한 번만 나누도록 바꿨고, `gait.ts`의 비교식은 그대로입니다.\n- 테스트: 50m, 235m, 1000m에서 두 경계의 정확한 값과 1ms 벗어난 값을 확인하도록 `gait.test.ts`를 바꿨습니다.\n- 추가 확인: 50m부터 50km까지 1m 간격으로 두 경계와 앞뒤 1ms를 일회성 스크립트로 계산했고, 틀린 판정은 없었습니다. 이전 계산식은 정확한 경계값 99,902건 중 11,396건을 틀렸습니다.\n- 검사: `vibe check --tier task`에서 린트, 타입 검사, 산책과 `src/app` 테스트 77개가 통과했습니다.\n- 남은 확인: `vite build`, 나머지 테스트, 서버 문법 검사는 돌리지 않았고 최종 관문에 넘깁니다. 브라우저에서 실제 화면은 보지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 580,
+      "at": "2026-12-25T16:54:41.670Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "991054a8-6b6f-4a38-a0a1-b2bf7486cbfa",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "reviewing",
+          "commit": "05d8f36d474a4bd7e57ac1e3613fbf95583ea32d",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "29f8c31d-3180-42c3-afb0-7e561f40a6c7",
+          "createdAt": "2026-12-25T16:54:41.670Z"
+        }
+      }
+    },
+    {
+      "sequence": 581,
+      "at": "2026-12-25T16:54:41.816Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0446faa8-bc6a-4112-afd3-1df7c8a67f48",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:54:41.816Z"
+        }
+      }
+    },
+    {
+      "sequence": 582,
+      "at": "2026-12-25T16:54:41.837Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0446faa8-bc6a-4112-afd3-1df7c8a67f48",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:54:41.816Z"
+        }
+      }
+    },
+    {
+      "sequence": 583,
+      "at": "2026-12-25T16:55:13.709Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T027 커밋 05d8f36은 산책 화면에 걸음새를 표시하지만, 소수 거리의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "991054a8-6b6f-4a38-a0a1-b2bf7486cbfa",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T027 커밋 05d8f36은 산책 화면에 걸음새를 표시하지만, 소수 거리의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "web/src/domain/walk/pace.ts:12",
+              "message": "T027: GPS 거리는 소수일 수 있는데, 정확히 12분/km인 64.4m·46,368ms는 계산값이 11.999999999999998이 되어 총총총 대신 우다다로 표시됩니다. 정확히 20분/km인 64.1m·76,920ms도 20.000000000000004가 되어 느긋느긋으로 표시됩니다. 소수 거리에서도 정확한 경계가 총총총이 되도록 판정을 수정하고 두 사례와 경계 양쪽을 검증해 주세요."
+            }
+          ],
+          "commit": "05d8f36d474a4bd7e57ac1e3613fbf95583ea32d",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "29f8c31d-3180-42c3-afb0-7e561f40a6c7",
+          "createdAt": "2026-12-25T16:54:41.670Z",
+          "finishedAt": "2026-12-25T16:55:13.709Z"
+        }
+      }
+    },
+    {
+      "sequence": 584,
+      "at": "2026-12-25T16:55:13.727Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "0446faa8-bc6a-4112-afd3-1df7c8a67f48",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:54:41.816Z",
+          "finishedAt": "2026-12-25T16:55:13.727Z",
+          "error": null,
+          "summary": "T027 커밋 05d8f36은 산책 화면에 걸음새를 표시하지만, 소수 거리의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 585,
+      "at": "2026-12-25T16:55:13.778Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "c8d01248-b20c-4128-b1e9-7e9cbb4fc5c1",
+            "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T027에서 산책 화면의 페이스 숫자를 걸음새로 바꿨지만, 제출 커밋 ff45fb3의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/walk/gait.ts:11",
+                "message": "T027: 정확히 12분/km인 50m·36초 산책은 부동소수점 계산 결과가 11.999999999999998이 되어 총총총 대신 우다다로 표시됩니다. 정확히 20분/km인 235m·282초도 느긋느긋으로 표시됩니다. 두 경계의 정확한 값이 총총총으로 판정되도록 비교를 수정하고, 이 거리들과 각 경계 양쪽을 검증해 주세요."
+              }
+            ],
+            "commit": "ff45fb3d695cfe53cdf18daebd143041f0578b2e",
+            "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+            "submissionId": "af812a46-7dfe-4d84-8c0c-8ff1bef09913",
+            "createdAt": "2026-12-25T16:53:39.706Z",
+            "finishedAt": "2026-12-25T16:54:07.886Z",
+            "invalidatedAt": "2026-12-25T16:54:07.962Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "991054a8-6b6f-4a38-a0a1-b2bf7486cbfa",
+            "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T027 커밋 05d8f36은 산책 화면에 걸음새를 표시하지만, 소수 거리의 경계값 판정에 수정이 필요합니다. 작업자 검증은 통과했으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "web/src/domain/walk/pace.ts:12",
+                "message": "T027: GPS 거리는 소수일 수 있는데, 정확히 12분/km인 64.4m·46,368ms는 계산값이 11.999999999999998이 되어 총총총 대신 우다다로 표시됩니다. 정확히 20분/km인 64.1m·76,920ms도 20.000000000000004가 되어 느긋느긋으로 표시됩니다. 소수 거리에서도 정확한 경계가 총총총이 되도록 판정을 수정하고 두 사례와 경계 양쪽을 검증해 주세요."
+              }
+            ],
+            "commit": "05d8f36d474a4bd7e57ac1e3613fbf95583ea32d",
+            "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+            "submissionId": "29f8c31d-3180-42c3-afb0-7e561f40a6c7",
+            "createdAt": "2026-12-25T16:54:41.670Z",
+            "finishedAt": "2026-12-25T16:55:13.709Z",
+            "invalidatedAt": "2026-12-25T16:55:13.778Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 586,
+      "at": "2026-12-25T16:55:13.896Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8ee24594-b3ac-4999-aa5d-c9909fc2b215",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:55:13.896Z"
+        }
+      }
+    },
+    {
+      "sequence": 587,
+      "at": "2026-12-25T16:55:13.922Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8ee24594-b3ac-4999-aa5d-c9909fc2b215",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T16:55:13.896Z"
+        }
+      }
+    },
+    {
+      "sequence": 588,
+      "at": "2026-12-25T16:55:50.430Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 589,
+      "at": "2026-12-25T16:55:50.586Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 590,
+      "at": "2026-12-25T16:55:50.625Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 591,
+      "at": "2026-12-25T16:55:53.895Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "6992d31c-a08d-4be1-b185-0b0831f19946",
+        "submittedAt": "2026-12-25T16:55:53.895Z",
+        "steps": [
+          {
+            "taskId": "T027",
+            "commit": "deb55eb48c493404f3f86622a3f50aa73560e5eb",
+            "at": "2026-12-25T16:55:53.882Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T16:55:50.703Z",
+                "finishedAt": "2026-12-25T16:55:53.799Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:55:50.703Z",
+            "finishedAt": "2026-12-25T16:55:53.799Z"
+          }
+        ],
+        "verifiedCommit": "deb55eb48c493404f3f86622a3f50aa73560e5eb"
+      }
+    },
+    {
+      "sequence": 592,
+      "at": "2026-12-25T16:55:53.911Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "8ee24594-b3ac-4999-aa5d-c9909fc2b215",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:55:13.896Z",
+          "finishedAt": "2026-12-25T16:55:53.911Z",
+          "error": null,
+          "summary": "리뷰에서 지적한 P2를 고쳤습니다. 이제 소수 거리에서도 1km에 정확히 12분이나 20분인 산책은 총총총으로 나옵니다. 지적된 64.4m·46,368ms와 64.1m·76,920ms도 총총총입니다.\n\n- 원인: 64.4 같은 소수는 컴퓨터가 정확히 저장하지 못합니다. 그래서 계산식만 바꾼 지난 수정으로는 소수 거리를 해결할 수 없었습니다.\n- 수정: `gaitOf`(`web/src/domain/walk/gait.ts`)가 경계와 비교할 때 아주 작은 허용 오차(1km당 1e-9분)를 둡니다. 반올림 오차보다는 크고, 산책 시간 1ms 차이보다는 훨씬 작습니다. 값은 `walkConfig.ts`에 있습니다. 필요 없어진 지난번 `pace.ts` 변경은 되돌려 원래 파일과 같습니다.\n- 테스트: 50m, 64.1m, 64.4m, 235m, 1000m에서 두 경계의 정확한 값과 앞뒤 1ms를 확인합니다.\n- 추가 확인: 50m부터 100km까지 정확한 경계값 약 879만 건과 각각의 앞뒤 1ms를 일회성 스크립트로 계산했고, 틀린 판정은 없었습니다.\n- 검사: `vibe check --tier task`에서 린트, 타입 검사, 산책과 `src/app` 테스트 79개가 통과했습니다.\n- 남은 확인: `vite build`, 나머지 테스트, 서버 문법 검사는 돌리지 않았고 최종 관문에 넘깁니다. 브라우저에서 실제 화면은 보지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 593,
+      "at": "2026-12-25T16:55:54.129Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9c7620c2-db3e-4429-b131-a4759844c997",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "reviewing",
+          "commit": "deb55eb48c493404f3f86622a3f50aa73560e5eb",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "6992d31c-a08d-4be1-b185-0b0831f19946",
+          "createdAt": "2026-12-25T16:55:54.129Z"
+        }
+      }
+    },
+    {
+      "sequence": 594,
+      "at": "2026-12-25T16:55:54.280Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9eaa8a9c-6f39-48a9-bb5d-9981c30ebfd2",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T16:55:54.280Z"
+        }
+      }
+    },
+    {
+      "sequence": 595,
+      "at": "2026-12-25T16:55:54.300Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9eaa8a9c-6f39-48a9-bb5d-9981c30ebfd2",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T16:55:54.280Z"
+        }
+      }
+    },
+    {
+      "sequence": 596,
+      "at": "2026-12-25T16:56:17.508Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9c7620c2-db3e-4429-b131-a4759844c997",
+          "owner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T027 커밋 deb55eb은 산책 화면에 걸음새를 표시하고 이전 리뷰의 소수 거리 경계 사례를 처리합니다. 작업자 검증에서 lint, build, 테스트 168개와 서버 구문 검사가 통과했습니다. 브라우저 확인은 수행되지 않았으며 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [],
+          "commit": "deb55eb48c493404f3f86622a3f50aa73560e5eb",
+          "baseCommit": "d8564098a52875c2b7806c306dadb4e0764c143f",
+          "submissionId": "6992d31c-a08d-4be1-b185-0b0831f19946",
+          "createdAt": "2026-12-25T16:55:54.129Z",
+          "finishedAt": "2026-12-25T16:56:17.508Z"
+        }
+      }
+    },
+    {
+      "sequence": 597,
+      "at": "2026-12-25T16:56:17.530Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "9eaa8a9c-6f39-48a9-bb5d-9981c30ebfd2",
+          "runner": "47ce0ef5-d8b2-4816-8904-2e9a64218a1a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T16:55:54.280Z",
+          "finishedAt": "2026-12-25T16:56:17.530Z",
+          "error": null,
+          "summary": "T027 커밋 deb55eb은 산책 화면에 걸음새를 표시하고 이전 리뷰의 소수 거리 경계 사례를 처리합니다. 작업자 검증에서 lint, build, 테스트 168개와 서버 구문 검사가 통과했습니다. 브라우저 확인은 수행되지 않았으며 최종 게이트는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 598,
+      "at": "2026-12-25T16:56:17.592Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-5",
+      "attemptId": "85d0af64-3e86-47f5-8f14-b44633f7bd21",
+      "taskId": "T027",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import styles from './Stats.module.css'
 
-/** A walk's numbers side by side. */
+/** What a walk measured, side by side. */
 export function Stats({ items }: { items: readonly { label: string; value: string }[] }) {
   return (
     <dl className={styles.stats}>

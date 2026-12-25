@@ -1,9 +1,9 @@
-import { paceMinutesPerKm } from '../../domain/walk/pace.ts'
+import { gaitOf, type Gait } from '../../domain/walk/gait.ts'
 import { signalState, type SignalState } from '../../domain/walk/signalState.ts'
 import type { LiveWalkSession } from '../../domain/walk/walkSession.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { formatDuration, formatKm, formatPace } from '../../ui/format.ts'
+import { formatDuration, formatKm } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Stats } from '../../ui/Stats.tsx'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
@@ -13,6 +13,12 @@ const SIGNAL_LABELS: Record<SignalState, string> = {
   good: 'GPS 좋음',
   weak: 'GPS 약함',
   lost: 'GPS 끊김',
+}
+
+const GAIT_LABELS: Record<Gait, string> = {
+  unhurried: '느긋느긋',
+  trotting: '총총총',
+  dashing: '우다다',
 }
 
 type LiveWalkViewProps = {
@@ -36,13 +42,11 @@ export function LiveWalkView({
 }: LiveWalkViewProps) {
   const signal = signalState(session.lastReading, clock)
   const isPaused = session.status === 'paused'
+  const gait = gaitOf(session.durationMs, session.distanceMeters)
   const stats = [
     { label: '거리 (km)', value: formatKm(session.distanceMeters) },
     { label: '시간', value: formatDuration(session.durationMs) },
-    {
-      label: '페이스 (/km)',
-      value: formatPace(paceMinutesPerKm(session.durationMs, session.distanceMeters)),
-    },
+    { label: '걸음새', value: gait ? GAIT_LABELS[gait] : '–' },
   ]
   return (
     <>

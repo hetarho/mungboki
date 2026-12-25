@@ -9,8 +9,14 @@ export const WALK_CONFIG = {
   signalLostAfterMs: 15_000,
   /** The signal is weak when the latest reading is less accurate than this. */
   weakAccuracyMeters: 20,
-  /** No pace is shown for a distance shorter than this. */
+  /** A distance shorter than this has no pace, so no gait is shown. */
   minPaceDistanceMeters: 50,
+  /** The dog is unhurried when the walk's pace is slower than this. */
+  unhurriedAboveMinutesPerKm: 20,
+  /** The dog is dashing when the walk's pace is faster than this. */
+  dashingBelowMinutesPerKm: 12,
+  /** A pace this close to a gait limit is on it: wider than rounding errors, finer than 1 ms of a walk. */
+  gaitLimitToleranceMinutesPerKm: 1e-9,
   /** How often the elapsed time and the signal state are brought up to date. */
   tickEveryMs: 1_000,
   /** The walk in progress is saved at most this often, except when it pauses or resumes. */
