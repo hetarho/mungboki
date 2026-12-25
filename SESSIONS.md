@@ -7,7 +7,7 @@ gusta-kind: sessions
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| lgn7mb2k | srv2304254 | autopilot | 2026-12-25T23:41Z | 2026-12-25T23:44Z | T042 | gusta-session-start-lgn7mb2k-404bf6a4 | 7cba4ec3b0d2 | 2c30c9e7719fcc21868467dc |
+| lgn7mb2k | srv2304254 | autopilot | 2026-12-25T23:41Z | 2026-12-25T23:44Z | - | gusta-session-start-lgn7mb2k-404bf6a4 | 7cba4ec3b0d2 | 2c30c9e7719fcc21868467dc |
 
 ## inbox
 - 261224 decided T001: 시작 파비콘 제거를 위해 touches 밖 web/index.html 수정 여부: 파비콘 링크 삭제, lang=ko, 제목 "강아지 산책"으로 결정(대안: 시작 로고 유지). 이유: 시작 콘텐츠 제거가 완료기준이며 UI가 한국어이고 쉽게 되돌릴 수 있음
@@ -47,7 +47,13 @@ gusta-kind: sessions
 - 261225 decided DOG-6: 선택 상자의 견종 순서와 믹스견 자리는? → 견종은 가나다순, 그 뒤에 믹스견, 맨 끝에 직접 입력 (대안: 믹스견을 맨 위에 / 지금처럼 소형견부터). 이유: 26개 중 자기 견종을 찾기 쉽고, 못 찾은 사람이 끝에서 두 대안을 함께 봄
 - 261225 decided DOG-6: 믹스견 안내 문구는 남길까? → 남기되 고르는 말로 바꿈: 잘 모르겠으면 믹스견을 골라 주세요 (대안: 문구 삭제). 이유: 믹스견이 목록 끝 쪽에 있어 견종을 모르는 사람에게 길잡이가 필요함
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T042 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 7cba4ec3b0d2 | 2026-12-25T23:44Z |
+
 ## log
+- 261225 T042 done
 - 261225 gusta-create-task DOG r3 → T042 (breed select box)
 - 261225 gusta-update-ssot DOG start
 - 261225 T041 done
@@ -67,4 +73,3 @@ gusta-kind: sessions
 - 261225 T036 done
 - 261225 T035 done
 - 261225 gusta-update-ssot WALK r3: WALK-8 finish with unreadable profile / finish again (implemented in T035)
-- 261225 T033 done
