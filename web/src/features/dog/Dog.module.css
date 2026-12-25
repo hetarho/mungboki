@@ -1,3 +1,17 @@
+.welcomeArtwork {
+  align-self: center;
+}
+
+.welcomeNote {
+  align-self: center;
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--color-soft);
+  color: var(--color-ink);
+  text-align: center;
+}
+
 .form {
   display: flex;
   flex-direction: column;
