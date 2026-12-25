@@ -7,7 +7,7 @@ gusta-kind: sessions
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| lgn7mb2k | srv2304254 | autopilot | 2026-12-25T18:51Z | 2026-12-25T18:56Z | T030 | gusta-session-start-lgn7mb2k-404bf6a4 | 0391adcedc28 | 2c30c9e7719fcc21868467dc |
+| lgn7mb2k | srv2304254 | autopilot | 2026-12-25T18:51Z | 2026-12-25T18:57Z | - | gusta-session-start-lgn7mb2k-404bf6a4 | a8b2ad4aa7d0 | 2c30c9e7719fcc21868467dc |
 
 ## inbox
 - 261224 decided T001: 시작 파비콘 제거를 위해 touches 밖 web/index.html 수정 여부: 파비콘 링크 삭제, lang=ko, 제목 "강아지 산책"으로 결정(대안: 시작 로고 유지). 이유: 시작 콘텐츠 제거가 완료기준이며 UI가 한국어이고 쉽게 되돌릴 수 있음
@@ -37,7 +37,13 @@ gusta-kind: sessions
 - 261225 decided T030: 영역 후보를 어떻게 가져오나? → 후보 브랜치를 병합하지 않고 web 변경만 적용하는 새 태스크 T030, 검토 문서는 틀린 문장을 고쳐 옮김(대안: 브랜치 병합). 이유: 후보의 STATE와 작업 이력이 현재 상태와 충돌함
 - 261225 parked AUTH-6: 실제 로그인(계정·비밀번호·소셜 로그인)과 개인정보 정책은 정하지 않았습니다. 첫 외부 사용자 전에 사용자의 결정이 필요합니다. 지금 요청한 태스크는 이 결정 없이 진행됩니다
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T030 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | a8b2ad4aa7d0 | 2026-12-25T18:57Z |
+
 ## log
+- 261225 T030 done
 - 261225 gusta-create-task T030 T031 T032 T033 T034 from VISION@2 ARCH@4 DESIGN@3 WALK@2 DOG@2 MOTIVE@2 AUTH@1
 - 261225 gusta-update-ssot VISION ARCH DESIGN DOG WALK MOTIVE + gusta-create-ssot AUTH start
 - 261225 T022 done
@@ -57,4 +63,3 @@ gusta-kind: sessions
 - 261224 T003 done
 - 261224 T002 done
 - 261224 T001 done
-- 261224 sketch walk-design-concept converted; ssot DESIGN WALK DOG MOTIVE r1, ARCH r3; tasks T001-T009
