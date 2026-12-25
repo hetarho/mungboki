@@ -47,11 +47,6 @@ gusta-kind: sessions
 - 261225 decided DOG-6: 선택 상자의 견종 순서와 믹스견 자리는? → 견종은 가나다순, 그 뒤에 믹스견, 맨 끝에 직접 입력 (대안: 믹스견을 맨 위에 / 지금처럼 소형견부터). 이유: 26개 중 자기 견종을 찾기 쉽고, 못 찾은 사람이 끝에서 두 대안을 함께 봄
 - 261225 decided DOG-6: 믹스견 안내 문구는 남길까? → 남기되 고르는 말로 바꿈: 잘 모르겠으면 믹스견을 골라 주세요 (대안: 문구 삭제). 이유: 믹스견이 목록 끝 쪽에 있어 견종을 모르는 사람에게 길잡이가 필요함
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T042 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 7cba4ec3b0d2 | 2026-12-25T23:44Z |
-
 ## log
 - 261225 T042 done
 - 261225 gusta-create-task DOG r3 → T042 (breed select box)
