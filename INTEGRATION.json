@@ -30,10 +30,11 @@
       "branch": "gusta-session-start-dsn-35eb5907",
       "head": "d83f71289839984aa56d7b45c64d30224800faa8",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-25T16:10:17.997Z",
+      "status": "paused",
+      "at": "2026-12-25T16:10:19.719Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
