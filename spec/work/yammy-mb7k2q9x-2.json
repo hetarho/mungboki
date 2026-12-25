@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T16:19:13.783Z",
-  "sourceCommit": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
+  "snapshotAt": "2026-12-25T16:19:22.401Z",
+  "sourceCommit": "a8a238ade6f3a281d8d04eff99904b14214e725a",
   "group": {
     "id": "yammy-mb7k2q9x-2",
     "branch": "yammy/mb7k2q9x/2",
@@ -12,12 +12,31 @@
       "reviewers": 1,
       "maxPending": 8
     },
+    "ready": {
+      "commit": "a8a238ade6f3a281d8d04eff99904b14214e725a",
+      "at": "2026-12-25T16:19:21.409Z",
+      "verified": false,
+      "owner": {
+        "tag": "mb7k2q9x",
+        "branch": "yammy/mb7k2q9x/2"
+      },
+      "checks": [
+        "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
     "push": null,
     "review": "all",
     "taskScope": [
       "T024"
     ],
-    "runner": {
+    "lastRun": {
       "id": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
       "adapter": "builtin",
       "providers": {
@@ -40,42 +59,10 @@
         }
       ],
       "startedAt": "2026-12-25T16:17:56.398Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        },
-        "reviewer": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      },
-      "workers": [
-        {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      ],
-      "startedAt": "2026-12-25T16:17:43.115Z",
-      "stoppedAt": "2026-12-25T16:17:43.416Z",
-      "dispatched": 0,
-      "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
-          "role": "worker",
-          "error": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2"
-        }
-      ],
+      "stoppedAt": "2026-12-25T16:19:22.267Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -113,6 +100,9 @@
       "submittedBase": "c4c3bd9d86d6a4f938bd14712ac512fc65a7b177",
       "submissionId": "26c1704b-353e-4b54-9831-ace0c7d9de74",
       "submittedAt": "2026-12-25T16:18:40.485Z",
+      "integratedCommit": "a8a238ade6f3a281d8d04eff99904b14214e725a",
+      "integratedAt": "2026-12-25T16:19:21.048Z",
+      "cleanedAt": "2026-12-25T16:19:22.254Z",
       "risk": null,
       "dispatch": {
         "id": "d6556700-ad9c-443a-9dd1-00059fff35a0",
@@ -218,6 +208,13 @@
           "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
           "startedAt": "2026-12-25T16:18:37.188Z",
           "finishedAt": "2026-12-25T16:18:40.400Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T16:19:17.394Z",
+          "finishedAt": "2026-12-25T16:19:20.899Z"
         }
       ]
     }
@@ -1699,6 +1696,137 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 422,
+      "at": "2026-12-25T16:19:20.956Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T16:19:17.394Z",
+            "finishedAt": "2026-12-25T16:19:20.899Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 423,
+      "at": "2026-12-25T16:19:21.048Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "a8a238ade6f3a281d8d04eff99904b14214e725a",
+        "integratedAt": "2026-12-25T16:19:21.048Z"
+      }
+    },
+    {
+      "sequence": 424,
+      "at": "2026-12-25T16:19:21.415Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "a8a238ade6f3a281d8d04eff99904b14214e725a",
+          "at": "2026-12-25T16:19:21.409Z",
+          "verified": false,
+          "owner": {
+            "tag": "mb7k2q9x",
+            "branch": "yammy/mb7k2q9x/2"
+          },
+          "checks": [
+            "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 425,
+      "at": "2026-12-25T16:19:21.538Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 426,
+      "at": "2026-12-25T16:19:22.254Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-25T16:19:22.254Z"
+      }
+    },
+    {
+      "sequence": 427,
+      "at": "2026-12-25T16:19:22.267Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "e9e68299-65eb-4fac-9c6f-cdd8060ccf21",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:17:56.398Z",
+          "stoppedAt": "2026-12-25T16:19:22.267Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
