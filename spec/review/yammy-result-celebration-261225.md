@@ -17,3 +17,9 @@ Yammy run muxtlg4p, candidate 4 (level product, focus: visual completeness with 
 - Expected effect: a picture of the dog matching the outcome (goal met, stamp earned, short walk) above a larger headline.
 - Checks: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js`; independent review of the final SHA. The look on a phone stays with the owner.
 - Measurement: not a performance change. Recorded instead: pixel size and bytes per image, build output size.
+- Result: T014 done. Worker codex/gpt-6.2-sol@high generated three WebP images with Codex image generation, using `default-dog.webp` as the character reference; reviewer claude/opus approved ea4c86f with no finding. The candidate 1 part of this branch is the tree reviewer claude/opus approved at c0aa625. Later commits change only spec files.
+- Measured on the candidate head: result-goal-met 1200x600 px 102,904 B; result-stamp-earned 100,272 B; result-short-walk 106,912 B (cap 131,072 B). Build against base 648d15a: JS 449.82 → 450.92 kB, CSS 22.24 → 22.37 kB, images 0 → 521.3 kB in seven files (211.2 kB of it from candidate 1). One build each. A result screen loads one of the three pictures, not all.
+- Checks on the candidate head, whole branch from the same base: lint, build, 172 tests in 23 files and the server syntax check pass.
+- Coordinator decision during the run: the two existing stamp tests narrow their image query to the stamp card and keep every assertion, because the new picture is a second decorative image on the screen.
+- Not done: the optional entry fade allowed by the acceptance was left out; the picture is static.
+- Left for the owner: the look on a phone (no browser was run here), and whether the picture pushes the stats too far down on a small phone.
