@@ -3,10 +3,11 @@ import { withName } from '../../domain/motivation/greetings.ts'
 import { localDayOf, type TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import { MOTIVE_CONFIG } from '../../domain/motivation/motivationConfig.ts'
 import { dayProgress, earnsStamp } from '../../domain/motivation/progress.ts'
+import type { TerritoryGain } from '../../domain/walk/territory.ts'
 import type { WalkRepository } from '../../domain/walk/walk.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
+import { formatApproxLength, formatDate, formatDuration, formatKm } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Screen } from '../../ui/Screen.tsx'
 import { Stats } from '../../ui/Stats.tsx'
@@ -53,7 +54,7 @@ export function WalkResultScreen({
     )
   }
 
-  const { walk, dogName } = result
+  const { walk, dogName, territoryGain } = result
   const day = dayProgress(result.walks, walk.goalMetersAtFinish, walk.startedAt, timezoneOffsetAt)
   // A walk finished from a saved session can belong to an earlier day (MOTIVE-7).
   const isToday =
@@ -66,6 +67,13 @@ export function WalkResultScreen({
       return `짧게 바람 쐬고 왔네요. ${withName(dogName)} 나간 것만으로도 좋아요!`
     }
     return `${withName(dogName)} 즐거운 산책이었어요!`
+  }
+
+  function territoryLine({ meters, isStart }: TerritoryGain) {
+    const length = formatApproxLength(meters)
+    return isStart
+      ? `${dogName}의 영역이 생겼어요. ${length}부터 시작해요.`
+      : `${dayName} ${dogName}의 영역이 ${length} 넓어졌어요.`
   }
 
   return (
@@ -87,6 +95,7 @@ export function WalkResultScreen({
       ) : (
         <Card>이번 산책은 지도에 그릴 길이 없어요.</Card>
       )}
+      {territoryGain && <Card>{territoryLine(territoryGain)}</Card>}
       <Card>
         <GoalProgress
           label={`${dayName} 목표`}

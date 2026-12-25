@@ -24,6 +24,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.territoryName {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
 .artwork {
   height: 160px;
   margin-bottom: var(--space-md);

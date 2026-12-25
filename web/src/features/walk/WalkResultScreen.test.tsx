@@ -104,6 +104,27 @@ describe('walk result (WALK-8)', () => {
     expect(shows(/오늘/)).toBe(false)
   })
 
+  it('words the first walk as the start of the territory (WALK-14)', async () => {
+    await open([walk(505)])
+    expect(shows('콩의 영역이 생겼어요. 약 50 m부터 시작해요.')).toBe(true)
+  })
+
+  it('says how much a later walk widened the territory', async () => {
+    const elsewhere = { ...walk(505), route: [pointAt(5_000, 0), pointAt(6_000, 0)] }
+    await open([walk(505, 23), elsewhere])
+    expect(shows('오늘 콩의 영역이 약 50 m 넓어졌어요.')).toBe(true)
+    expect(shows(/영역이 생겼어요/)).toBe(false)
+  })
+
+  it('says nothing about less than 50 m of new territory', async () => {
+    await open([walk(505, 23), walk(505)])
+    expect(shows(/영역/)).toBe(false)
+    cleanup()
+    const oneNewCell = { ...walk(505), route: [pointAt(0, 0), pointAt(5_000, 0)] }
+    await open([walk(505, 23), oneNewCell])
+    expect(shows(/영역/)).toBe(false)
+  })
+
   it('says so when the walk is not there', async () => {
     await open([walk(500)], 'gone')
     expect(shows('산책 기록을 찾지 못했어요.')).toBe(true)

@@ -7,6 +7,7 @@ import { Card } from '../../ui/Card.tsx'
 import { formatDate, formatDuration, formatKm } from '../../ui/format.ts'
 import { Screen } from '../../ui/Screen.tsx'
 import styles from './History.module.css'
+import { TerritoryCard } from './TerritoryCard.tsx'
 import { useHistory } from './useHistory.ts'
 
 type HistoryScreenProps = {
@@ -26,6 +27,7 @@ export function HistoryScreen({ walks, dog, walkHref, onStartWalk }: HistoryScre
         <Card>산책 기록을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</Card>
       ) : null
     }
+    const { territory, dogName } = history
     const { walks: list, unreadable } = history.list
     if (list.length === 0 && unreadable.length === 0) {
       return (
@@ -33,7 +35,7 @@ export function HistoryScreen({ walks, dog, walkHref, onStartWalk }: HistoryScre
           <Card>
             {/* Tinted block until the artwork exists (DESIGN-7). */}
             <div className={styles.artwork} />
-            <strong>{withName(history.dogName)} 첫 산책, 가볍게 시작해 볼까요?</strong>
+            <strong>{withName(dogName)} 첫 산책, 가볍게 시작해 볼까요?</strong>
             <p className={styles.note}>다녀온 산책이 여기에 차곡차곡 쌓여요.</p>
           </Card>
           <div className={styles.actions}>
@@ -44,6 +46,7 @@ export function HistoryScreen({ walks, dog, walkHref, onStartWalk }: HistoryScre
     }
     return (
       <>
+        {territory && <TerritoryCard dogName={dogName} territory={territory} />}
         {unreadable.length > 0 && <Card>읽지 못한 기록이 {unreadable.length}개 있어요.</Card>}
         <ul className={styles.list}>
           {list.map((walk) => (

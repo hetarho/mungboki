@@ -3,8 +3,16 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { DogRepository } from '../../domain/dog.ts'
+import type { TrackPoint } from '../../domain/walk/trackPoint.ts'
+import { pointAt } from '../../domain/walk/trackPointFixture.ts'
 import type { Walk, WalkList, WalkRepository } from '../../domain/walk/walk.ts'
 import { HistoryScreen } from './HistoryScreen.tsx'
+
+vi.mock('../../ui/RouteMap.tsx', () => ({
+  RouteMap: ({ route, otherRoutes = [] }: { route: TrackPoint[]; otherRoutes?: TrackPoint[][] }) => (
+    <p>지도 점 {[route, ...otherRoutes].map((line) => line.length).join('+')}개</p>
+  ),
+}))
 
 afterEach(cleanup)
 
@@ -63,6 +71,33 @@ describe('history (WALK-10)', () => {
       '/walk-24',
       '/walk-22',
     ])
+  })
+
+  it('opens with every saved route on one map and the territory size (WALK-14)', async () => {
+    const street = [0, 50, 100].map((north) => pointAt(north, 0))
+    const farAway = [pointAt(5_000, 0), pointAt(6_000, 0)]
+    await open(
+      saved({
+        walks: [
+          { ...walk(24, 100, 60_000), route: street },
+          walk(23, 0, 60_000),
+          { ...walk(22, 1_000, 60_000), route: farAway },
+        ],
+      }),
+    )
+    const title = screen.getByRole('heading', { name: '뭉치의 영역' })
+    expect(screen.getByText('지도 점 3+2개')).toBeDefined()
+    expect(screen.getByText(/^지금까지 약 \d+ m의 길을 밟아 봤어요\.$/)).toBeDefined()
+    expect(
+      title.compareDocumentPosition(screen.getByRole('list')) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
+  it('has no territory card before the first route', async () => {
+    await open(saved({ walks: [walk(24, 0, 60_000)] }))
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(screen.queryByText(/영역/)).toBeNull()
+    expect(screen.queryByText(/지도 점/)).toBeNull()
   })
 
   it('invites the first walk when there is none', async () => {
