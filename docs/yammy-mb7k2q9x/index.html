@@ -52,6 +52,7 @@
   .screen .where { font-size: 12px; color: var(--sub); margin: 0 0 6px; }
   .screen .say { margin: 0; font-size: 15px; line-height: 1.55; }
   .screen .say small { display: block; color: var(--sub); font-size: 12.5px; }
+  a.live { display: inline-block; margin-top: 16px; text-decoration: none; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 8px 18px; font-size: 14.5px; font-weight: 600; }
   .caption { font-size: 12.5px; color: var(--sub); margin: 8px 0 0; }
   dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; margin: 0; }
   dl.meta dt { color: var(--sub); }
@@ -74,7 +75,11 @@
   <p class="lead">차별점 후보 7개를 후보별 기획서로 정리했습니다. 모두 구현과 독립 검토까지 마친 상태이고, 아직 아무것도 제품에 반영하지 않았습니다.</p>
   <div class="notice">
     <b>읽기 전에</b>
-    화면 예시는 실제 화면 캡처가 아니라 화면에 나오는 문구를 옮긴 것입니다. 일곱 후보 모두 실제 휴대폰 화면에서는 확인하지 못했고, 동기부여 효과는 측정값이 없는 추정입니다.
+    기획서 안의 화면 예시는 캡처가 아니라 화면에 나오는 문구를 옮긴 것입니다. 실제로 구현된 화면은 후보마다 있는 "실제 화면 보기"로 여세요. 동기부여 효과는 측정값이 없는 추정입니다.
+  </div>
+  <div class="notice">
+    <b>실제 화면 보는 방법</b>
+    "실제 화면 보기"를 누르면 그 후보의 앱으로 바뀌고, 예시 데이터를 넣는 페이지가 열립니다. 상태를 하나 고른 뒤 화면을 여세요. 앱 오른쪽 위의 "후보 N번 · 바꾸기" 표시는 미리보기용이며 앱의 일부가 아닙니다. 후보는 저장된 커밋 그대로 빌드했습니다.
   </div>
 </header>
 
@@ -93,7 +98,7 @@
   <p class="sec-title">2. 한눈에 비교</p>
   <div class="scroll">
   <table>
-    <thead><tr><th>#</th><th>후보</th><th>사용자에게 달라지는 점</th><th>바뀌는 화면</th><th>단위 테스트</th></tr></thead>
+    <thead><tr><th>#</th><th>후보</th><th>사용자에게 달라지는 점</th><th>바뀌는 화면</th><th>단위 테스트</th><th>실제 화면</th></tr></thead>
     <tbody id="compare-rows"></tbody>
   </table>
   </div>
@@ -390,7 +395,7 @@ const toc = document.getElementById("toc");
 const plans = document.getElementById("plans");
 
 for (const p of PLANS) {
-  rows.appendChild(el("tr", `<td class="num">${p.no}</td><td><a href="#plan-${p.no}"><b>${p.name}</b></a></td><td>${p.change}</td><td>${p.where}</td><td class="num">${p.tests} 통과</td>`));
+  rows.appendChild(el("tr", `<td class="num">${p.no}</td><td><a href="#plan-${p.no}"><b>${p.name}</b></a></td><td>${p.change}</td><td>${p.where}</td><td class="num">${p.tests} 통과</td><td class="num"><a href="/c/${p.no}">열기</a></td>`));
   toc.appendChild(el("a", `${p.no} · ${p.name}`)).href = `#plan-${p.no}`;
 
   const tags = p.tags.map(t => `<span class="tag${t.startsWith("추천 1") ? " pick" : ""}">${t}</span>`).join("");
@@ -403,6 +408,7 @@ for (const p of PLANS) {
   const a = el("article", `
     <div class="plan-head"><div class="no">${p.no}</div><div><h2>${p.name}</h2><p class="one">${p.one}</p></div></div>
     <div>${tags}</div>
+    <a class="live" href="/c/${p.no}">${p.no}번 실제 화면 보기</a>
     <h3>왜 필요한가</h3>${list(p.why)}
     <h3>화면에 나오는 것</h3><div class="screens">${screens}</div>
     <p class="caption">문구 예시입니다. 강아지 이름은 "콩이", 숫자는 예로 든 값입니다.</p>

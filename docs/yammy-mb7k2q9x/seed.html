@@ -24,6 +24,10 @@
   #status { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--layer); font-size: 14.5px; }
   #status.ok { background: var(--primary); }
   #look { padding: 12px 14px; border-left: 3px solid var(--ink); background: var(--paper); font-size: 14.5px; }
+  .switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .switch a { text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: 14px; }
+  .switch a.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  a { color: inherit; text-underline-offset: 3px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -33,6 +37,10 @@
   <h1>예시 데이터를 넣고 실제 화면 보기</h1>
   <p class="sub">이 주소의 앱은 처음에는 비어 있습니다. 아래에서 상태를 하나 고르면 예시 강아지 "콩이"(말티즈, 하루 목표 1 km)와 지난 2주의 산책 기록을 이 브라우저에만 넣습니다. 서버로 보내는 것은 없습니다.</p>
   <p class="sub" id="look" hidden></p>
+
+  <h2>보고 있는 후보</h2>
+  <div class="switch" id="switch"></div>
+  <p class="sub"><a href="/plan">기획서로 돌아가기</a> · 후보를 바꿔도 넣어 둔 예시 데이터는 그대로 남습니다.</p>
 
   <h2>1. 상태 고르기</h2>
   <button class="main" data-seed="after"><b>오늘 산책을 마친 상태</b><span>오늘 1.3 km를 걸은 뒤. 결과 화면과 축하 문구를 볼 때</span></button>
@@ -191,7 +199,17 @@
     });
   });
 
-  const candidate = new URLSearchParams(location.search).get("c");
+  const SHORT = { 1: "멍보", 6: "멍보 + 비교", 2: "일기", 3: "영역", 4: "소원", 5: "걸음새", 7: "편지" };
+  const cookie = document.cookie.split(";").map((part) => part.trim().split("=")).find(([name]) => name === "mbc");
+  const candidate = cookie ? cookie[1] : null;
+  const switcher = document.getElementById("switch");
+  [1, 6, 2, 3, 4, 5, 7].forEach((id) => {
+    const link = document.createElement("a");
+    link.href = "/c/" + id;
+    link.textContent = id + " · " + SHORT[id];
+    if (String(id) === candidate) link.className = "on";
+    switcher.appendChild(link);
+  });
   if (LOOK[candidate]) {
     document.getElementById("eyebrow").textContent = `멍보기 · 후보 ${candidate}번 미리보기`;
     const look = document.getElementById("look");
