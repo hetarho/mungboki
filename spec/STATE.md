@@ -27,7 +27,7 @@ gusta-registered: true
 | VISION | 2 | 2 | - | 0 |
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 3 | 3 | - | 0 |
-| WALK | 3 | 3 | - | 1 |
+| WALK | 4 | 4 | - | 1 |
 | DOG | 2 | 2 | - | 0 |
 | MOTIVE | 2 | 2 | - | 0 |
 | AUTH | 1 | 1 | - | 1 |
@@ -41,10 +41,10 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T034 | Dog's steps today on Home | MOTIVE WALK DESIGN | T033 | todo |
-| T035 | Fix review findings of T033 | ARCH | - | doing@261225.lgn7mb2k |
+| T036 | Fix review findings of T035 | ARCH | - | doing@261225.lgn7mb2k |
 
 ## next
-- gusta-implement-task T035
+- gusta-implement-task T036
 - gusta-implement-task T034
 - Decide WALK-11 (deleting a walk record) with the owner.
 - Decide AUTH-6 (real authentication, accounts, personal-data policy) with the owner before the first outside user.
