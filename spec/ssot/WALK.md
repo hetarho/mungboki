@@ -32,4 +32,4 @@ gusta-first: [1, 2, 3]
 
 ## chg
 - r1 261224 initial
-- r2 261225 WALK-3✎ Walking screen adds today's wish; WALK-8✎ result screen adds a granted wish
+- r2 261225 WALK-3✎ goal progress→goal progress and today's wish; WALK-8✎ goal outcome and stamp→goal outcome, stamp and a granted wish

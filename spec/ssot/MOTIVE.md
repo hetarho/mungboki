@@ -22,7 +22,10 @@ gusta-first: [1, 2]
 - MOTIVE-12 [o] Today's wish (오늘의 소원): each day the dog asks for one small thing on today's walk. ← being asked by one's own dog for something small is easier to say yes to than a fixed target
   - One wish per local day →=MOTIVE-7, taken from a fixed list by the date: the same all day, a different one the next day.
   - Every wish can still be granted at any hour of its day and none asks more than the daily goal does.
-  - Starting list: just go out (the day earns its stamp) · walk 15 minutes together today · walk 0.5 km today · one walk of 20 minutes · one unhurried walk (10 minutes or more, slower than 20 minutes per km) · a little more than yesterday (only on a day after a day with a walk; otherwise the next wish in the list).
+  - Which wish a day has depends on its date alone, never on saved walks, so it cannot change during the day.
+  - Starting list of five: just go out (the day earns its stamp) · walk 15 minutes together today · walk 0.5 km today · one walk of 20 minutes · one unhurried walk (10 minutes or more with a measurable pace slower than 20 minutes per km).
+  - A daily goal below a distance wish lowers that wish to the goal.
+  - "Today" is the current local date on every screen, also for a walk that began on an earlier day.
   - Granted is judged from today's finished walks; while walking, the walk in progress is not counted yet.
   - Home shows the wish in the dog's words; the Walking screen shows it; once granted, Home and the result screen say so gladly.
   - A wish not granted is never mentioned again, and granted wishes are not counted or collected. →!MOTIVE-1 →~MOTIVE-9

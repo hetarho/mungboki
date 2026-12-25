@@ -16,5 +16,6 @@ Yammy run mb7k2q9x, candidate 4 (level product). The owner asked what sets 멍�
 - Allowed change: MOTIVE-12 (new), WALK-3✎, WALK-8✎; pure logic in web/src/domain/motivation, display in features home and walk.
 - Not allowed: storing wishes or their outcomes, a count or history of granted wishes (MOTIVE-9: no points or badges), any wording about a wish that was not granted, notifications.
 - Expected effect (inference, not measured): a small ask that differs each day lowers the bar to going out. No usage data exists to measure it.
-- Known limit: the wish list is short (six), so it repeats within a week.
+- Known limit: the wish list is short (five), so it repeats within a week.
+- Decision during the run: "a little more than yesterday" was dropped. It could ask more than the daily goal and, with nothing stored, a walk saved late could change the wish during its day.
 - Verification: unit tests for the choice and the granting of each wish, component tests for Home, Walking and the result screen, ARCH-9 task checks. Independent review by another session before saving.
