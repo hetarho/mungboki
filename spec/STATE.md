@@ -28,7 +28,7 @@ gusta-registered: true
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 4 | 4 | - | 0 |
 | WALK | 6 | 6 | - | 1 |
-| DOG | 2 | 2 | - | 0 |
+| DOG | 3 | 3 | - | 0 |
 | MOTIVE | 2 | 2 | - | 0 |
 | AUTH | 2 | 2 | - | 1 |
 
@@ -40,8 +40,10 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T042 | Breed select box | DOG ARCH DESIGN | - | todo |
 
 ## next
+- gusta-implement-task T042
 - Decide WALK-11 (deleting a walk record) with the owner.
 - Decide AUTH-6 (real authentication, accounts, personal-data policy) with the owner before the first outside user.
 - ideation dog-character stays ready: app icon, breed-specific pictures (DOG) and Yammy candidates 2 and 3 are undecided.

@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1]
 ---
 # DOG Dog profile, daily goal and step ratio
-> r2 | The dog the app is about, its daily walk goal and how many steps it takes per step of the owner.
+> r3 | The dog the app is about, its daily walk goal and how many steps it takes per step of the owner.
 
 ## decisions
 - DOG-1 [o] One dog per device in v1. The profile form requires name, breed and weight; birth year and photo are optional.
@@ -14,7 +14,11 @@ gusta-first: [1]
 - DOG-4 [o] Changing the goal applies from that day on. Past days keep the outcome they had.
 - DOG-5 [o] Not in v1: several dogs, weight history, health records, breed-based goal suggestions.
 - DOG-6 [o] Breed and weight entry
-  - Breed is text with suggestions from the breed list of DOG-7. An unlisted breed is accepted as typed; the form offers 믹스견 for a mixed or unknown breed.
+  - Breed is picked from a select box that lists every breed of DOG-7 when pressed. ← a text field with browser suggestions shows no breeds on phone browsers
+  - The breeds are in Korean alphabetical order. 믹스견 stands after them, for a mixed or unknown breed, and the hint under the field points to it.
+  - The last option, 직접 입력, shows a text field for a breed not in the list. The breed is saved as typed.
+  - Until a breed is picked the box shows a prompt to pick one. The prompt is not a breed and cannot be saved.
+  - A saved breed that matches a listed one ignoring spaces opens as that listed breed, and the next save writes the list's spelling. Any other saved breed opens as 직접 입력 with its text unchanged.
   - Weight is in kg, 0.5 to 100, with at most one decimal.
 - DOG-7 [o] Default step ratio: how many steps the dog takes while the owner takes one, from breed and weight.
   - One dog step is one landing of a front paw, left or right. ← it can be counted by eye the way the owner's own steps are
@@ -39,3 +43,4 @@ gusta-first: [1]
 ## chg
 - r1 261224 initial
 - r2 261225 DOG-1✎ breed optional → breed and weight required by the form, older saved dogs stay valid; DOG-5✎ weight records excluded → weight history excluded; DOG-6+ DOG-7+ DOG-8+ breed and weight entry, default and observed step ratio
+- r3 261225 DOG-6✎ breed as text with suggestions → select box of the listed breeds plus 직접 입력; list order, prompt and how saved breeds open
