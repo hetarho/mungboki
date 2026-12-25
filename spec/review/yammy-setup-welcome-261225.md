@@ -17,3 +17,8 @@ Yammy run muxtlg4p, candidate 5 (level product, focus: visual completeness with 
 - Expected effect: the dog greets a new owner above the setup form; the opening sentence sits in a soft bubble.
 - Checks: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js`; independent review of the final SHA. The look on a phone stays with the owner.
 - Measurement: not a performance change. Recorded instead: pixel size and bytes of the image, build output size.
+- Result: T016 done. Worker codex/gpt-6.2-sol@high generated the image with Codex image generation, using `default-dog.webp` as the character reference; reviewer claude/opus approved 39e6a84. The candidate 1 and 4 parts are the trees the same reviewer role approved at c0aa625 and ea4c86f. Later commits change only spec files.
+- Reviewer note left open (P3, optional): the welcome picture has square corners while the other wide pictures use the card radius; its backdrop is slightly peachier than the page, so the edge may show.
+- Measured on the candidate head: setup-welcome 1200x600 px 50,376 B (cap 131,072 B), shown at most 320x160 CSS px. Build against base 648d15a: JS 449.82 → 451.11 kB, CSS 22.24 → 22.61 kB, images 0 → 571.7 kB in eight files. One build each.
+- Checks on the candidate head, whole branch from the same base: lint, build, 174 tests in 24 files and the server syntax check pass.
+- Left for the owner: the look on a phone with the keyboard open (no browser was run here).
