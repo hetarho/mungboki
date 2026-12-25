@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T16:17:29.601Z",
-  "sourceCommit": "2bd8e9cab4e18e0b0c2bd5fb1dc309f967dd3908",
+  "snapshotAt": "2026-12-25T16:17:43.544Z",
+  "sourceCommit": "c3e4d58087355079ad5d348a27b7e3b91764f340",
   "group": {
     "id": "yammy-mb7k2q9x-2",
     "branch": "yammy/mb7k2q9x/2",
@@ -18,7 +18,7 @@
       "T024"
     ],
     "lastRun": {
-      "id": "6d934fd6-a8c2-4be1-a355-94981a7b644b",
+      "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,30 +39,19 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-25T16:10:56.993Z",
-      "stoppedAt": "2026-12-25T16:17:29.463Z",
-      "dispatched": 5,
+      "startedAt": "2026-12-25T16:17:43.115Z",
+      "stoppedAt": "2026-12-25T16:17:43.416Z",
+      "dispatched": 0,
       "outcome": "needs-attention",
       "failures": [
         {
           "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
-          "error": "worker retry limit"
+          "role": "worker",
+          "error": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2"
         }
       ],
       "autopilot": true,
-      "decisionWaitMs": 900000,
-      "decisionWait": {
-        "startedAt": "2026-12-25T16:16:59.189Z",
-        "deadlineAt": "2026-12-25T16:31:58.942Z",
-        "attempts": [
-          {
-            "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
-            "taskId": "T024",
-            "question": "같은 산책의 일기 문구는 어디까지 그대로여야 하나요? 지금은 저장하지 않고 매번 고르기 때문에, 읽지 못하는 기록이 생기거나 휴대폰 시간대가 바뀌면 문구가 바뀔 수 있습니다.",
-            "requestedAt": "2026-12-25T16:16:58.990Z"
-          }
-        ]
-      }
+      "decisionWaitMs": 900000
     }
   },
   "summary": {
@@ -91,12 +80,13 @@
         "T024"
       ],
       "lane": null,
-      "owner": "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
+      "owner": "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1",
       "contributors": [
-        "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1"
+        "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
+        "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1"
       ],
       "status": "blocked",
-      "reason": "worker retry limit; inspect review findings",
+      "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2",
       "createdAt": "2026-12-25T16:10:57.073Z",
       "startCommit": "49367a9c6b77c285d69b0c96b03fed40e977a421",
       "submittedBase": "49367a9c6b77c285d69b0c96b03fed40e977a421",
@@ -1202,6 +1192,134 @@
               }
             ]
           }
+        }
+      }
+    },
+    {
+      "sequence": 401,
+      "at": "2026-12-25T16:17:42.713Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 402,
+      "at": "2026-12-25T16:17:43.122Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:17:43.115Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 403,
+      "at": "2026-12-25T16:17:43.140Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1",
+        "contributors": [
+          "6d934fd6-a8c2-4be1-a355-94981a7b644b/worker-1",
+          "dfdebc9a-7512-4366-9fe6-7e623b24896d/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 404,
+      "at": "2026-12-25T16:17:43.212Z",
+      "type": "attempt",
+      "group": "yammy-mb7k2q9x-2",
+      "attemptId": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+      "taskId": "T024",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2"
+      }
+    },
+    {
+      "sequence": 405,
+      "at": "2026-12-25T16:17:43.416Z",
+      "type": "group",
+      "group": "yammy-mb7k2q9x-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "dfdebc9a-7512-4366-9fe6-7e623b24896d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T16:17:43.115Z",
+          "stoppedAt": "2026-12-25T16:17:43.416Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "f0b13cd2-eee5-4511-ae92-e27b081e29c3",
+              "role": "worker",
+              "error": "기획 브랜치를 워커 공간에 합치지 못했습니다: ed: git -C /srv/gusta/.gusta-worktrees/mungboki-a323a111/yammy-mb7k2q9x-2-T024-f0b13cd2 -c core.attributesFile=/srv/gusta/mungboki/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/opt/gusta-hyper-running/bin/node\" \"/opt/gusta-hyper-running/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/mb7k2q9x/2"
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
         }
       }
     }
