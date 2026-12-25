@@ -30,14 +30,50 @@
       "branch": "gusta-session-start-dsn-35eb5907",
       "head": "c0a5074683bf0e5b4dca2d3f95eb6c7e970b3578",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-25T17:57:37.997Z",
+      "status": "paused",
+      "at": "2026-12-25T17:57:39.750Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "merged"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "5fb0548b-b4c0-422b-ac75-242562d8dfc6",
+    "owner": "dsn",
+    "ownerId": "b569cd76eba35f62e7707a33",
+    "via": "merge",
+    "land": "main",
+    "base": "104a0bd646d984a0c8b0be1a6f004907f43f9f69",
+    "closing": {
+      "branch": "main-next",
+      "tip": "c0a5074683bf0e5b4dca2d3f95eb6c7e970b3578"
+    },
+    "at": "2026-12-25T17:57:39.750Z",
+    "deadline": "2026-12-25T18:57:32.331Z",
+    "executor": {
+      "host": "srv2304254",
+      "pid": 147932
+    },
+    "phase": "preparing",
+    "signal": "2026-12-25T17:57:39.750Z",
+    "cohort": [
+      {
+        "id": "b569cd76eba35f62e7707a33",
+        "tag": "dsn",
+        "host": "srv2304254",
+        "device": "srv2304254",
+        "branch": "gusta-session-start-dsn-35eb5907",
+        "head": "c0a5074683bf0e5b4dca2d3f95eb6c7e970b3578",
+        "agentChecks": [],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "f2bf8d50-fa7d-497f-8357-585d5c946f6d",
