@@ -30,10 +30,12 @@ gusta-registered: true
 | id | st |
 |---|---|
 | yammy-artwork-261225 | converted@261225 |
+| yammy-result-celebration-261225 | converted@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T014 | Walk result celebration artwork | MOTIVE ARCH DESIGN | T009 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
