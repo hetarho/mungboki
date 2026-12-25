@@ -21,8 +21,8 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - [x] Logos P1 and P2 (all syllables joined, ㅁ turning brown on its right side) ← owner chose P3
 - [o] Primary colour is a green ← owner: the first ten candidates look like default Google apps, not refined
 - [x] Primary colour candidates of the first round: orange #e9773a (current), terracotta #c2543a, honey yellow #e2a41f, grass green #5c9a4a, forest green #2f6b4f, sky blue #3a8fd0, sunset coral #ea6a5a, ballpoint blue #2f4fb5, leash red #d2423a, pen brown #3b2a20 ← owner: they look like default Google apps
-- [o] Primary colour is matcha green, lighter than the first candidate #8a9f45 ← owner: dark text must read well on it
-- [?] How much lighter: #8a9f45 (as shown, brown text 4.6:1), #9db353 (5.9:1, recommended) or #aec466 (7.1:1); lighter steps fade on thin lines over the grey background (2.6, 2.1, 1.7:1)
+- [o] Primary colour is matcha green #aec466 (brown text on it 7.1:1; on the warm grey background 1.7:1, so thin lines in it are faint) ← owner chose the lightest of three steps; dark text must read well on it
+- [x] Matcha steps #8a9f45 and #9db353 ← owner chose #aec466
 - [x] Greens moss olive #6b7a3c, sage #5f8468, jade #2f8a70, pine forest #2d5f47, evergreen #1e5952 ← owner chose matcha
 - [o] Background is warm grey #f4f2ee ← owner decided
 - [o] UI is led by dark brown; hierarchy comes from tonal steps of that brown, not from extra colours ← owner: it should look refined
