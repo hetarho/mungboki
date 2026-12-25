@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-25T06:20:24.816Z",
+  "sourceCommit": "e9c9d5d305da02dc1718380e6eabb071937eda2f",
+  "group": {
+    "id": "yammy-muxtlg4p-5",
+    "branch": "yammy/muxtlg4p/5",
+    "status": "active",
+    "createdAt": "2026-12-25T06:16:32.941Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T016"
+    ],
+    "runner": {
+      "id": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T06:16:36.476Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "group": "yammy-muxtlg4p-5",
+      "taskId": "T016",
+      "tasks": [
+        "T016"
+      ],
+      "lane": null,
+      "owner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96/worker-1",
+      "contributors": [
+        "ab1602c5-fba0-421b-a402-7e5ab26f4f96/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T06:16:36.530Z",
+      "startCommit": "e9c9d5d305da02dc1718380e6eabb071937eda2f",
+      "verifiedCommit": "39e6a840113d565b7eaf0db68daafcd408dba201",
+      "submittedBase": "e9c9d5d305da02dc1718380e6eabb071937eda2f",
+      "submissionId": "be27749e-a64f-4084-a583-a39e93dbc8f8",
+      "submittedAt": "2026-12-25T06:20:03.368Z",
+      "risk": null,
+      "dispatch": {
+        "id": "f2fe64b5-cb6a-4e5b-8f31-ff30b5df856b",
+        "runner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-25T06:20:03.618Z",
+        "finishedAt": "2026-12-25T06:20:24.606Z",
+        "error": null,
+        "summary": "T016 (39e6a84) meets its acceptance. New owners now see the companion dog waving above the setup form, with the opening sentence in a soft bubble.\n\n- Image: setup-welcome.webp is a 1200x600 WebP of 50,376 B, under the 131,072 B limit. I viewed it next to default-dog.webp: same character and gouache style, sitting, one paw raised, wagging tail, cream backdrop. The result records the Codex prompt.\n- Screen: DogSetupScreen renders it through the shared Artwork component with empty alt, above the unchanged sentence. MyDogScreen is untouched, and the new component test covers both cases.\n- Styling: the bubble uses the soft and ink tokens. The 320x160 display box is within the 400x200 limit.\n- Scope: the form, validation, save and redirect code is not in the diff. No SVG or dependency was added.\n- Evidence: the host's recorded gate on this commit passed lint, build, 174 tests and the server syntax check. I did not rerun it. Layout with the phone keyboard open is unverified, as the worker disclosed.\n\nOne optional P3 on corner rounding does not block approval."
+      },
+      "review": {
+        "id": "d91915f9-1ae3-4d24-adb2-bca5dee4e3ea",
+        "owner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T016 (39e6a84) meets its acceptance. New owners now see the companion dog waving above the setup form, with the opening sentence in a soft bubble.\n\n- Image: setup-welcome.webp is a 1200x600 WebP of 50,376 B, under the 131,072 B limit. I viewed it next to default-dog.webp: same character and gouache style, sitting, one paw raised, wagging tail, cream backdrop. The result records the Codex prompt.\n- Screen: DogSetupScreen renders it through the shared Artwork component with empty alt, above the unchanged sentence. MyDogScreen is untouched, and the new component test covers both cases.\n- Styling: the bubble uses the soft and ink tokens. The 320x160 display box is within the 400x200 limit.\n- Scope: the form, validation, save and redirect code is not in the diff. No SVG or dependency was added.\n- Evidence: the host's recorded gate on this commit passed lint, build, 174 tests and the server syntax check. I did not rerun it. Layout with the phone keyboard open is unverified, as the worker disclosed.\n\nOne optional P3 on corner rounding does not block approval.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T016 web/src/features/dog/Dog.module.css:1-3 (.welcomeArtwork)",
+            "message": "The welcome picture has no border-radius, while the other wide artworks do: Home .hero, History .artwork and Walk result .celebrationArtwork all use var(--radius-card). Its painted backdrop looks slightly peachier than the page background, so it is likely to show as a square-cornered rectangle above the rounded bubble. Optional fix: add `border-radius: var(--radius-card);` to .welcomeArtwork. No new test is needed."
+          }
+        ],
+        "commit": "39e6a840113d565b7eaf0db68daafcd408dba201",
+        "baseCommit": "e9c9d5d305da02dc1718380e6eabb071937eda2f",
+        "submissionId": "be27749e-a64f-4084-a583-a39e93dbc8f8",
+        "createdAt": "2026-12-25T06:20:03.499Z",
+        "finishedAt": "2026-12-25T06:20:24.599Z"
+      },
+      "steps": [
+        {
+          "taskId": "T016",
+          "commit": "39e6a840113d565b7eaf0db68daafcd408dba201",
+          "at": "2026-12-25T06:20:03.361Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T06:19:59.857Z",
+              "finishedAt": "2026-12-25T06:20:03.292Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T06:19:59.857Z",
+          "finishedAt": "2026-12-25T06:20:03.292Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 210,
+      "at": "2026-12-25T06:16:32.958Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-5",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yammy-muxtlg4p-5",
+        "branch": "yammy/muxtlg4p/5",
+        "status": "preparing",
+        "createdAt": "2026-12-25T06:16:32.941Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T016"
+        ]
+      }
+    },
+    {
+      "sequence": 211,
+      "at": "2026-12-25T06:16:32.986Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-5",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 212,
+      "at": "2026-12-25T06:16:36.481Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-5",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T06:16:36.476Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 213,
+      "at": "2026-12-25T06:16:36.530Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+        "group": "yammy-muxtlg4p-5",
+        "taskId": "T016",
+        "tasks": [
+          "T016"
+        ],
+        "lane": null,
+        "owner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96/worker-1",
+        "contributors": [
+          "ab1602c5-fba0-421b-a402-7e5ab26f4f96/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T06:16:36.530Z",
+        "startCommit": "e9c9d5d305da02dc1718380e6eabb071937eda2f"
+      }
+    },
+    {
+      "sequence": 214,
+      "at": "2026-12-25T06:16:40.025Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 215,
+      "at": "2026-12-25T06:16:40.258Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "04112686-f129-4697-a46f-4685652ab896",
+          "runner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:16:40.258Z"
+        }
+      }
+    },
+    {
+      "sequence": 216,
+      "at": "2026-12-25T06:16:40.272Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "04112686-f129-4697-a46f-4685652ab896",
+          "runner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-25T06:16:40.258Z"
+        }
+      }
+    },
+    {
+      "sequence": 217,
+      "at": "2026-12-25T06:19:59.686Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 218,
+      "at": "2026-12-25T06:19:59.791Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 219,
+      "at": "2026-12-25T06:19:59.807Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 220,
+      "at": "2026-12-25T06:20:03.368Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "39e6a840113d565b7eaf0db68daafcd408dba201",
+        "submittedBase": "e9c9d5d305da02dc1718380e6eabb071937eda2f",
+        "submissionId": "be27749e-a64f-4084-a583-a39e93dbc8f8",
+        "submittedAt": "2026-12-25T06:20:03.368Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T016",
+            "commit": "39e6a840113d565b7eaf0db68daafcd408dba201",
+            "at": "2026-12-25T06:20:03.361Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T06:19:59.857Z",
+                "finishedAt": "2026-12-25T06:20:03.292Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T06:19:59.857Z",
+            "finishedAt": "2026-12-25T06:20:03.292Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 221,
+      "at": "2026-12-25T06:20:03.375Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "04112686-f129-4697-a46f-4685652ab896",
+          "runner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:16:40.258Z",
+          "finishedAt": "2026-12-25T06:20:03.375Z",
+          "error": null,
+          "summary": "T016 완료. 첫 강아지 등록 화면에 Codex가 생성한 환영 그림을 추가하고 기존 안내 문구를 살구색 말풍선에 담았습니다. `web/src/assets/setup-welcome.webp`는 1200×600 px, 50,376 B이며 화면에서는 최대 320×160 CSS px로 표시됩니다. 타입 검사, 린트, 서버 구문 검사와 영향 범위 테스트 51개가 통과했습니다. 빌드와 전체 테스트, 통합 검증은 공동 최종 관문에 이관했습니다. 실기기에서 키보드를 열었을 때의 배치는 확인하지 않았습니다. 생성 프롬프트와 검증 결과는 T016에 기록했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 222,
+      "at": "2026-12-25T06:20:03.499Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "d91915f9-1ae3-4d24-adb2-bca5dee4e3ea",
+          "owner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96/reviewer-1",
+          "status": "reviewing",
+          "commit": "39e6a840113d565b7eaf0db68daafcd408dba201",
+          "baseCommit": "e9c9d5d305da02dc1718380e6eabb071937eda2f",
+          "submissionId": "be27749e-a64f-4084-a583-a39e93dbc8f8",
+          "createdAt": "2026-12-25T06:20:03.499Z"
+        }
+      }
+    },
+    {
+      "sequence": 223,
+      "at": "2026-12-25T06:20:03.618Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "f2fe64b5-cb6a-4e5b-8f31-ff30b5df856b",
+          "runner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:20:03.618Z"
+        }
+      }
+    },
+    {
+      "sequence": 224,
+      "at": "2026-12-25T06:20:03.627Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "f2fe64b5-cb6a-4e5b-8f31-ff30b5df856b",
+          "runner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T06:20:03.618Z"
+        }
+      }
+    },
+    {
+      "sequence": 225,
+      "at": "2026-12-25T06:20:24.599Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "d91915f9-1ae3-4d24-adb2-bca5dee4e3ea",
+          "owner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T016 (39e6a84) meets its acceptance. New owners now see the companion dog waving above the setup form, with the opening sentence in a soft bubble.\n\n- Image: setup-welcome.webp is a 1200x600 WebP of 50,376 B, under the 131,072 B limit. I viewed it next to default-dog.webp: same character and gouache style, sitting, one paw raised, wagging tail, cream backdrop. The result records the Codex prompt.\n- Screen: DogSetupScreen renders it through the shared Artwork component with empty alt, above the unchanged sentence. MyDogScreen is untouched, and the new component test covers both cases.\n- Styling: the bubble uses the soft and ink tokens. The 320x160 display box is within the 400x200 limit.\n- Scope: the form, validation, save and redirect code is not in the diff. No SVG or dependency was added.\n- Evidence: the host's recorded gate on this commit passed lint, build, 174 tests and the server syntax check. I did not rerun it. Layout with the phone keyboard open is unverified, as the worker disclosed.\n\nOne optional P3 on corner rounding does not block approval.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T016 web/src/features/dog/Dog.module.css:1-3 (.welcomeArtwork)",
+              "message": "The welcome picture has no border-radius, while the other wide artworks do: Home .hero, History .artwork and Walk result .celebrationArtwork all use var(--radius-card). Its painted backdrop looks slightly peachier than the page background, so it is likely to show as a square-cornered rectangle above the rounded bubble. Optional fix: add `border-radius: var(--radius-card);` to .welcomeArtwork. No new test is needed."
+            }
+          ],
+          "commit": "39e6a840113d565b7eaf0db68daafcd408dba201",
+          "baseCommit": "e9c9d5d305da02dc1718380e6eabb071937eda2f",
+          "submissionId": "be27749e-a64f-4084-a583-a39e93dbc8f8",
+          "createdAt": "2026-12-25T06:20:03.499Z",
+          "finishedAt": "2026-12-25T06:20:24.599Z"
+        }
+      }
+    },
+    {
+      "sequence": 226,
+      "at": "2026-12-25T06:20:24.606Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "f2fe64b5-cb6a-4e5b-8f31-ff30b5df856b",
+          "runner": "ab1602c5-fba0-421b-a402-7e5ab26f4f96",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:20:03.618Z",
+          "finishedAt": "2026-12-25T06:20:24.606Z",
+          "error": null,
+          "summary": "T016 (39e6a84) meets its acceptance. New owners now see the companion dog waving above the setup form, with the opening sentence in a soft bubble.\n\n- Image: setup-welcome.webp is a 1200x600 WebP of 50,376 B, under the 131,072 B limit. I viewed it next to default-dog.webp: same character and gouache style, sitting, one paw raised, wagging tail, cream backdrop. The result records the Codex prompt.\n- Screen: DogSetupScreen renders it through the shared Artwork component with empty alt, above the unchanged sentence. MyDogScreen is untouched, and the new component test covers both cases.\n- Styling: the bubble uses the soft and ink tokens. The 320x160 display box is within the 400x200 limit.\n- Scope: the form, validation, save and redirect code is not in the diff. No SVG or dependency was added.\n- Evidence: the host's recorded gate on this commit passed lint, build, 174 tests and the server syntax check. I did not rerun it. Layout with the phone keyboard open is unverified, as the worker disclosed.\n\nOne optional P3 on corner rounding does not block approval."
+        }
+      }
+    },
+    {
+      "sequence": 227,
+      "at": "2026-12-25T06:20:24.638Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-5",
+      "attemptId": "f1135bbe-97e9-4eb6-a03b-bfe52b105386",
+      "taskId": "T016",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
