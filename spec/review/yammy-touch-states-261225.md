@@ -2,7 +2,7 @@
 gusta-kind: review
 ---
 # REVIEW yammy-touch-states-261225
-> st:ready@261225 | scope:web/src/ui web/src/features | at:648d15a | base:ARCH@3
+> st:converted@261225 | scope:web/src/ui web/src/features | at:648d15a | base:ARCH@3
 
 ## summary
 Yammy run muxtlg4p, candidate 3 (level product, focus: visual completeness). Controls give only the browser's default feedback and the secondary action is a feature-local class that reads as grey text.
@@ -18,3 +18,7 @@ Yammy run muxtlg4p, candidate 3 (level product, focus: visual completeness). Con
 - Expected effect: visible response to touch, a clear secondary button, tappable-looking history rows, a smooth goal bar.
 - Checks: `npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js`; independent review of the final SHA. The look and feel on a phone stays with the owner.
 - Measurement: not a performance change. Recorded instead: CSS bundle size before and after.
+- Result: T013 and T015 done. T013: worker codex, reviewer codex/gpt-6.1-terra in a separate session (two change requests, then approved e841f22). The reviewer read the 200 ms limit as covering the map library, and the worker switched the map's zoom animation off to satisfy it. That was not the intent of this candidate, so T015 restored `RouteMap.tsx` to the base file: worker claude/opus, reviewer codex/gpt-6.1-terra approved b094c63. Later commits change only spec files.
+- Measured on the candidate head: CSS 22.24 → 23.05 kB (gzip 8.14 → 8.40 kB), JS 449.82 → 450.17 kB. One build each.
+- Checks on the candidate head: lint, build, 161 tests in 21 files and the server syntax check pass; `RouteMap.tsx` and `RouteMap.module.css` are identical to base.
+- Left for the owner: the feel of presses and focus on a phone (no browser was run here); F2 (contrast of `sub` and of white on `accent`) and F3 (map zoom under reduced motion).

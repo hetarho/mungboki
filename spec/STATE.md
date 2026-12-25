@@ -29,7 +29,7 @@ gusta-registered: true
 ## review
 | id | st |
 |---|---|
-| yammy-touch-states-261225 | ready@261225 |
+| yammy-touch-states-261225 | converted@261225 |
 
 ## tasks
 | id | title | ssot | dep | st |
