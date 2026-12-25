@@ -95,6 +95,20 @@ describe('home', () => {
     )
   })
 
+  it("shows the dog's wish until it is granted, then the granted line (MOTIVE-12)", async () => {
+    const ask = '어제보다 딱 한 걸음만 더 걷고 싶어요.'
+    const granted = '어제보다 더 걸었어요. 소원을 이뤘어요!'
+    await open([walk(24, 400), walk(23, 400)])
+    expect(within(card('뭉치')).getByText('뭉치의 오늘 소원')).toBeDefined()
+    expect(screen.getByText(ask)).toBeDefined()
+    expect(screen.queryByText(granted)).toBeNull()
+
+    cleanup()
+    await open([walk(24, 401), walk(23, 400)])
+    expect(screen.getByText(granted)).toBeDefined()
+    expect(screen.queryByText(ask)).toBeNull()
+  })
+
   it('celebrates a met goal (MOTIVE-3)', async () => {
     await open([walk(24, 2_100)])
     expect(greeting()).toBe('뭉치랑 오늘 목표를 다 걸었어요. 정말 멋져요!')

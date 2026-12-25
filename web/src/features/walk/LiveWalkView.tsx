@@ -7,6 +7,7 @@ import { formatDuration, formatKm, formatPace } from '../../ui/format.ts'
 import { RouteMap } from '../../ui/RouteMap.tsx'
 import { Stats } from '../../ui/Stats.tsx'
 import { GoalProgress } from '../../ui/GoalProgress.tsx'
+import { TodayWish } from '../../ui/TodayWish.tsx'
 import styles from './WalkingScreen.module.css'
 
 const SIGNAL_LABELS: Record<SignalState, string> = {
@@ -21,6 +22,8 @@ type LiveWalkViewProps = {
   clock: number
   /** Distance walked today, this walk included, against the goal. `null` while unknown. */
   today: { distanceMeters: number; goalMeters: number } | null
+  /** What the dog wished for on the day of this walk. `null` while unknown. */
+  wish: { dogName: string; text: string } | null
   onPause: () => void
   onResume: () => void
   onFinish: () => void
@@ -30,6 +33,7 @@ export function LiveWalkView({
   session,
   clock,
   today,
+  wish,
   onPause,
   onResume,
   onFinish,
@@ -57,6 +61,11 @@ export function LiveWalkView({
       {today && (
         <Card>
           <GoalProgress label="오늘 목표" {...today} />
+        </Card>
+      )}
+      {wish && (
+        <Card highlighted>
+          <TodayWish {...wish} />
         </Card>
       )}
       <div className={styles.actions}>

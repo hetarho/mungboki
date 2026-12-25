@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { dailyGoalMetersOf, dogNameOf, type DogRepository } from '../../domain/dog.ts'
+import { isWishGranted, wishOfDay } from '../../domain/motivation/dogWish.ts'
 import { GREETINGS } from '../../domain/motivation/greetings.ts'
 import type { TimezoneOffsetAt } from '../../domain/motivation/localDay.ts'
 import { bestWalkMeters, dayProgress, weekDistanceMeters } from '../../domain/motivation/progress.ts'
 import { selectGreeting } from '../../domain/motivation/selectGreeting.ts'
 import { weekStamps } from '../../domain/motivation/stamps.ts'
 import { walkStreak } from '../../domain/motivation/streak.ts'
+import { WISHES } from '../../domain/motivation/wishes.ts'
 import type { WalkList, WalkRepository } from '../../domain/walk/walk.ts'
 
 function summarize(
@@ -15,8 +17,11 @@ function summarize(
   offsetAt: TimezoneOffsetAt,
 ) {
   const { key, dogName } = selectGreeting(walks, dog, now, offsetAt)
+  const wish = wishOfDay(walks, now, offsetAt)
   return {
     greeting: GREETINGS[key](dogName),
+    /** The dog asks for its wish until it is granted (MOTIVE-12). */
+    wishText: WISHES[wish][isWishGranted(wish, walks, now, offsetAt) ? 'granted' : 'ask'],
     /** Nothing has been walked yet; records that cannot be read still count as walks. */
     firstDay: walks.length === 0 && unreadable.length === 0,
     today: dayProgress(walks, dog.goalMeters, now, offsetAt),

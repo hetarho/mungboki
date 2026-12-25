@@ -104,6 +104,22 @@ describe('walk result (WALK-8)', () => {
     expect(shows(/오늘/)).toBe(false)
   })
 
+  it("gladly says that today's wish is granted (MOTIVE-12)", async () => {
+    await open([walk(300, 23), walk(400)])
+    expect(shows('콩의 오늘 소원')).toBe(true)
+    expect(shows('어제보다 더 걸었어요. 소원을 이뤘어요!')).toBe(true)
+  })
+
+  it.each([
+    ['today, while the wish is open', [walk(500, 23), walk(400)]],
+    // The wish of the 23rd is 0.5 km, which this walk granted.
+    ['an earlier day', [walk(600, 23)]],
+  ])('has no wish line for a walk of %s', async (_, walks) => {
+    await open(walks)
+    expect(shows('산책 결과')).toBe(true)
+    expect(shows(/소원|어제/)).toBe(false)
+  })
+
   it('says so when the walk is not there', async () => {
     await open([walk(500)], 'gone')
     expect(shows('산책 기록을 찾지 못했어요.')).toBe(true)

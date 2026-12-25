@@ -6,4 +6,12 @@ export const MOTIVE_CONFIG = {
   afternoonFromHour: 12,
   eveningFromHour: 18,
   nightFromHour: 22,
+  /** What grants the dog's wishes (MOTIVE-12). */
+  wishTogetherMinutes: 15,
+  /** Never more than the smallest daily goal, `DOG_CONFIG.goalMinKm`. */
+  wishDistanceMeters: 500,
+  wishSingleWalkMinutes: 20,
+  /** An unhurried walk lasts at least this long and is slower than this pace. */
+  wishUnhurriedMinutes: 10,
+  wishUnhurriedPaceMinutesPerKm: 20,
 } as const

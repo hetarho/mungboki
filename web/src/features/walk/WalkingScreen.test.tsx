@@ -61,6 +61,7 @@ async function open(memory = memoryRepositories({ dog }), source?: PositionSourc
       positions={source ?? positions.source}
       keepScreenAwake={keepScreenAwake}
       now={() => Date.now()}
+      timezoneOffsetAt={(at) => new Date(at).getTimezoneOffset()}
       onFinished={onFinished}
       onLeave={() => {}}
     />,
@@ -176,6 +177,20 @@ describe('live numbers (WALK-3)', () => {
     expect(stat('시간')).toBe('00:40')
     expect(progress()).toBe('35')
     expect(keepScreenAwake).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe("today's wish while walking (MOTIVE-12)", () => {
+  it('is shown once the walk is under way, also during a pause', async () => {
+    const memory = memoryRepositories({ dog, walks: [walkBefore(24, 900)] })
+    const { reading } = await open(memory)
+    expect(shows('뭉치의 오늘 소원')).toBe(false)
+    await tap('산책 시작')
+    await reading(0)
+    expect(shows('뭉치의 오늘 소원')).toBe(true)
+    expect(shows('어제보다 딱 한 걸음만 더 걷고 싶어요.')).toBe(true)
+    await tap('일시정지')
+    expect(shows('어제보다 딱 한 걸음만 더 걷고 싶어요.')).toBe(true)
   })
 })
 
