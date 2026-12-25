@@ -48,6 +48,7 @@ gusta-kind: sessions
 - 261225 decided DOG-6: 믹스견 안내 문구는 남길까? → 남기되 고르는 말로 바꿈: 잘 모르겠으면 믹스견을 골라 주세요 (대안: 문구 삭제). 이유: 믹스견이 목록 끝 쪽에 있어 견종을 모르는 사람에게 길잡이가 필요함
 
 ## log
+- 261225 gusta-create-task DOG r3 → T042 (breed select box)
 - 261225 gusta-update-ssot DOG start
 - 261225 T041 done
 - 261225 WALK r6 WALK-8✎ → T041 (owner confirmed both decisions of T038/T039)
@@ -67,4 +68,3 @@ gusta-kind: sessions
 - 261225 T035 done
 - 261225 gusta-update-ssot WALK r3: WALK-8 finish with unreadable profile / finish again (implemented in T035)
 - 261225 T033 done
-- 261225 T032 done
