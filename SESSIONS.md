@@ -28,6 +28,7 @@ gusta-kind: sessions
 - 261225 suggest -: Yammy mb7k2q9x left two differentiators unbuilt because they change the stored walk or dog record: 킁킁 타임 (sniff stops counted live; a saved route cannot tell a stop from a pause or lost signal) and a dog size choice of its own for 멍보 (now inferred from the breed text). Both need the owner's decision on the storage format.
 
 ## log
+- 261225 gusta-update-ssot VISION ARCH DESIGN DOG WALK MOTIVE + gusta-create-ssot AUTH start
 - 261225 T022 done
 - 261225 T021 done
 - 261225 T009 done
@@ -47,4 +48,3 @@ gusta-kind: sessions
 - 261224 T001 done
 - 261224 sketch walk-design-concept converted; ssot DESIGN WALK DOG MOTIVE r1, ARCH r3; tasks T001-T009
 - 261224 gusta-create-ssot DESIGN WALK DOG MOTIVE start
-- 261224 gusta-create-architecture start (spec init); ARCH r1 written, 3 open
