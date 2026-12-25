@@ -46,7 +46,7 @@ gusta-registered: true
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
 |---|---|---|---|---|---|---|---|---|---|
 | yammy-mb7k2q9x-1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T16:07:21.054Z | [history](work/yammy-mb7k2q9x-1.json) |
-| yammy-mb7k2q9x-6 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T16:59:45.475Z | [history](work/yammy-mb7k2q9x-6.json) |
+| yammy-mb7k2q9x-6 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-25T16:59:54.010Z | [history](work/yammy-mb7k2q9x-6.json) |
 
 ## next
 - inspect work board for remaining tasks
