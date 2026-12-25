@@ -411,12 +411,27 @@ describe('finishing while the dog profile cannot be read (WALK-8)', () => {
     expect(memory.savedWalks()[0]).not.toHaveProperty('stepRatio')
     expect(onFinished).toHaveBeenCalledExactlyOnceWith(String(START))
   })
+
+  it('saves without the dog’s steps as chosen, even when the profile can be read again', async () => {
+    const memory = memoryRepositories({ dog: kong })
+    const { walkTo } = await startWalk(memory)
+    await walkTo(51)
+    const load = vi.spyOn(memory.repositories.dog, 'load').mockResolvedValue(unreadable)
+    await tap('산책 끝내기')
+    load.mockRestore()
+    await tap('강아지 걸음 없이 저장하기')
+    expect(memory.savedWalks()).toMatchObject([{ goalMetersAtFinish: 2_000, ownerSteps: 72 }])
+    expect(memory.savedWalks()[0]).not.toHaveProperty('stepRatio')
+  })
 })
 
 describe('finishing a saved walk again (WALK-8)', () => {
   const profile = { ...dog, observedStepRatio: 3 }
 
-  /** Finishes a walk whose unfinished copy cannot be cleared, then changes the profile. */
+  /**
+   * Finishes a walk whose unfinished copy cannot be cleared, then changes the profile. The copy
+   * is from 51 m and 10 s; the record has the 4 m and 4 s after it too.
+   */
   async function leftBehind() {
     const memory = memoryRepositories({ dog: profile })
     const first = await startWalk(memory)
@@ -425,8 +440,11 @@ describe('finishing a saved walk again (WALK-8)', () => {
       .spyOn(memory.repositories.activeWalk, 'clear')
       .mockResolvedValue({ ok: false, error: 'unavailable' })
     await pass(2_000)
+    await first.reading(55)
+    await pass(2_000)
     await tap('산책 끝내기')
     expect(first.onFinished).toHaveBeenCalledTimes(1)
+    expect(memory.savedActiveWalk()).toMatchObject({ durationMs: 10_000 })
     first.unmount()
     clear.mockRestore()
     vi.spyOn(memory.repositories.dog, 'load').mockResolvedValue({
@@ -440,32 +458,62 @@ describe('finishing a saved walk again (WALK-8)', () => {
     const { memory, record } = await leftBehind()
     const { onFinished } = await open(memory)
     await tap('여기까지 저장하기')
-    expect(record).toMatchObject({ stepRatio: 3, goalMetersAtFinish: 1_000, durationMs: 12_000 })
+    expect(record).toMatchObject({ stepRatio: 3, goalMetersAtFinish: 1_000, durationMs: 14_000 })
+    expect(record.distanceMeters).toBeCloseTo(55, 0)
     expect(memory.savedWalks()).toEqual([record])
     expect(memory.savedActiveWalk()).toBeNull()
     expect(onFinished).toHaveBeenCalledExactlyOnceWith(String(START))
   })
 
-  it('adds what was walked since, with the goal and ratio of the first finish', async () => {
+  // Three seconds is less than the copy lags behind the record.
+  it.each([
+    ['briefly', 3, 510, 65],
+    ['for longer', 10, 551, 106],
+  ])('adds what was walked %s since to the whole record', async (_, seconds, to, meters) => {
     const { memory, record } = await leftBehind()
     const again = await open(memory)
+    expect(shows('0.05 km · 00:14')).toBe(true)
     await tap('이어서 걷기')
     await again.reading(500)
-    await again.walkTo(551)
+    await pass(seconds * 1_000)
+    await again.reading(to)
     await tap('산책 끝내기')
     expect(memory.savedWalks()).toHaveLength(1)
     const [extended] = memory.savedWalks()
-    expect(extended).toMatchObject({ stepRatio: 3, goalMetersAtFinish: 1_000 })
-    expect(extended.distanceMeters).toBeGreaterThan(record.distanceMeters)
+    expect(extended).toMatchObject({
+      stepRatio: 3,
+      goalMetersAtFinish: 1_000,
+      durationMs: record.durationMs + seconds * 1_000,
+    })
+    expect(extended.distanceMeters).toBeCloseTo(meters, 0)
+    expect(extended.route.slice(0, record.route.length)).toEqual(record.route)
+    expect(extended.route).toHaveLength(record.route.length + 2)
+  })
+
+  it('counts the walk once in today’s progress when it is continued', async () => {
+    const { memory } = await leftBehind()
+    const again = await open(memory)
+    await tap('이어서 걷기')
+    await again.reading(500)
+    expect(progress()).toBe('1')
+    await again.walkTo(551)
+    expect(progress()).toBe('2')
   })
 
   it('does not write over a record that cannot be reached', async () => {
     const { memory, record } = await leftBehind()
     vi.spyOn(memory.repositories.walks, 'find').mockResolvedValue({ ok: false, error: 'unavailable' })
     await open(memory)
+    expect(shows(/이미 저장한 산책인지 확인하지 못해서/)).toBe(true)
+    expect(screen.queryByRole('button', { name: '이어서 걷기' })).toBeNull()
     await tap('여기까지 저장하기')
     expect(shows(/산책을 저장하지 못했어요/)).toBe(true)
     expect(memory.savedWalks()).toEqual([record])
     expect(memory.savedActiveWalk()).not.toBeNull()
+
+    vi.mocked(memory.repositories.walks.find).mockRestore()
+    await tap('여기까지 저장하기')
+    expect(memory.savedWalks()).toEqual([record])
+    expect(memory.savedActiveWalk()).toBeNull()
   })
 })

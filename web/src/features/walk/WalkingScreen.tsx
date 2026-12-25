@@ -53,8 +53,7 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
           }
           today={
             day && {
-              distanceMeters:
-                distanceOnDayMeters(day.walks, session.startedAt) + session.distanceMeters,
+              distanceMeters: distanceOnDayMeters(day.walks, session),
               goalMeters: day.goalMeters,
             }
           }
@@ -79,7 +78,7 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
     }
     if (saved.status === 'loading') return null
     if (saved.status === 'found') {
-      const { activeWalk } = saved
+      const { activeWalk, canContinue } = saved
       return (
         <>
           <Card>
@@ -87,13 +86,21 @@ export function WalkingScreen({ screenNotice, onFinished, onLeave, ...deps }: Wa
             <p className={styles.line}>
               {formatKm(activeWalk.distanceMeters)} km · {formatDuration(activeWalk.durationMs)}
             </p>
+            {!canContinue && (
+              <p className={styles.line}>
+                이미 저장한 산책인지 확인하지 못해서 지금은 이어서 걸을 수 없어요. 화면을 다시 열어
+                주세요.
+              </p>
+            )}
           </Card>
           <FinishProblemCard
             problem={walk.finishProblem}
             onSaveWithoutProfile={() => walk.finishSaved(activeWalk, true)}
           />
           <div className={styles.actions}>
-            <Button onClick={() => walk.continueSaved(activeWalk)}>이어서 걷기</Button>
+            {canContinue && (
+              <Button onClick={() => walk.continueSaved(activeWalk)}>이어서 걷기</Button>
+            )}
             <button
               type="button"
               className={styles.secondary}

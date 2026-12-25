@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { dailyGoalMetersOf, type DogRepository } from '../../domain/dog.ts'
+import { dailyGoalMetersOf, type Dog, type DogRepository } from '../../domain/dog.ts'
 import { stepRatioInForce } from '../../domain/dogSteps.ts'
+import type { Result } from '../../domain/result.ts'
+import type { StorageError } from '../../domain/storageError.ts'
 import type { ActiveWalk, ActiveWalkRepository } from '../../domain/walk/activeWalk.ts'
-import { finishAgain } from '../../domain/walk/finishAgain.ts'
+import { catchUpWithRecord, finishAgain } from '../../domain/walk/finishAgain.ts'
 import type { PositionFailure, PositionSource } from '../../domain/walk/positionSource.ts'
 import type { StepSource } from '../../domain/walk/stepSource.ts'
 import type { Walk, WalkRepository } from '../../domain/walk/walk.ts'
@@ -31,10 +33,25 @@ export type WalkRecordingDeps = {
 /** What was found saved when the screen opened. */
 type SavedWalk =
   | { status: 'loading' | 'none' | 'unreadable' }
-  | { status: 'found'; activeWalk: ActiveWalk }
+  /** Without knowing whether the walk has a record, it can be finished but not continued (WALK-8). */
+  | { status: 'found'; activeWalk: ActiveWalk; canContinue: boolean }
 
 /** Why a finished walk is not saved yet. */
 export type FinishProblem = 'notSaved' | 'profileUnreadable'
+
+const NO_PROFILE: Result<Dog | null, StorageError> = { ok: true, value: null }
+
+/** A walk has one start, so finishing it again finds its record instead of adding one. */
+const recordIdOf = ({ startedAt }: Pick<Walk, 'startedAt'>) => String(startedAt)
+
+/** The record saved under `id`, if any. A broken one counts as none: it is replaced. */
+async function findRecord(
+  walks: WalkRepository,
+  id: string,
+): Promise<Result<Walk | null, StorageError>> {
+  const found = await walks.find(id)
+  return !found.ok && found.error === 'invalid' ? { ok: true, value: null } : found
+}
 
 /** Wires the position source, the clock and storage to the walk session. */
 export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: string) => void) {
@@ -51,16 +68,24 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
 
   useEffect(() => {
     let cancelled = false
-    void activeWalk.load().then((result) => {
-      if (cancelled) return
-      if (!result.ok) setSaved({ status: 'unreadable' })
-      else if (result.value) setSaved({ status: 'found', activeWalk: result.value })
-      else setSaved({ status: 'none' })
+    async function look(): Promise<SavedWalk> {
+      const loaded = await activeWalk.load()
+      if (!loaded.ok) return { status: 'unreadable' }
+      if (!loaded.value) return { status: 'none' }
+      const record = await findRecord(walks, recordIdOf(loaded.value))
+      return {
+        status: 'found',
+        activeWalk: catchUpWithRecord(loaded.value, record.ok ? record.value : null),
+        canContinue: record.ok,
+      }
+    }
+    void look().then((found) => {
+      if (!cancelled) setSaved(found)
     })
     return () => {
       cancelled = true
     }
-  }, [activeWalk])
+  }, [activeWalk, walks])
 
   useEffect(() => () => stopWatching.current(), [])
 
@@ -141,15 +166,15 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
       setFinishProblem(problem)
     }
     const { startedAt, durationMs, distanceMeters, route } = finished
-    // A walk has one start, so finishing it again finds its record instead of adding one.
-    const id = String(startedAt)
-    const earlier = await walks.find(id)
-    // A broken record is replaced; one that cannot be reached may hold an earlier finish.
-    if (!earlier.ok && earlier.error !== 'invalid') return giveUp('notSaved')
-    const saved = earlier.ok ? earlier.value : null
+    const id = recordIdOf(finished)
+    const earlier = await findRecord(walks, id)
+    // A record that cannot be reached may hold an earlier finish.
+    if (!earlier.ok) return giveUp('notSaved')
+    const saved = earlier.value
     // The goal and the step ratio in force now stay with the walk, whatever the profile says later.
-    const loadedDog = await dog.load()
-    if (!saved && !loadedDog.ok && !withoutProfile) return giveUp('profileUnreadable')
+    // The owner's choice to go without the profile holds even if it can be read again by now.
+    const loadedDog = withoutProfile ? NO_PROFILE : await dog.load()
+    if (!saved && !loadedDog.ok) return giveUp('profileUnreadable')
     const stepRatio = stepRatioInForce(loadedDog)
     const walk: Walk = {
       id,

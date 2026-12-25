@@ -1,14 +1,17 @@
 import type { Walk } from './walk.ts'
 
-/** Distance of the walks that started on the same local date as `at` (MOTIVE-7). */
-export function distanceOnDayMeters(
-  walks: readonly Pick<Walk, 'startedAt' | 'distanceMeters'>[],
-  at: number,
-): number {
-  const day = new Date(at).toDateString()
-  return walks
-    .filter((walk) => new Date(walk.startedAt).toDateString() === day)
-    .reduce((total, walk) => total + walk.distanceMeters, 0)
+type Walked = Pick<Walk, 'startedAt' | 'distanceMeters'>
+
+/**
+ * Distance walked on the local date `live` started on (MOTIVE-7): the saved walks and `live`
+ * itself. A walk continued after it was saved (WALK-8) is among the saved ones too, and counts once.
+ */
+export function distanceOnDayMeters(saved: readonly Walked[], live: Walked): number {
+  const day = new Date(live.startedAt).toDateString()
+  return saved
+    .filter(({ startedAt }) => startedAt !== live.startedAt)
+    .filter(({ startedAt }) => new Date(startedAt).toDateString() === day)
+    .reduce((total, walk) => total + walk.distanceMeters, live.distanceMeters)
 }
 
 /** Whole percent of the goal walked, rounded down so that 100 means the goal is met. */
