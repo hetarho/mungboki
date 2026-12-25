@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-25T06:37:14.180Z",
-  "sourceCommit": "6a52bfde1f2bc270477b47dab0aa88f12e1ce153",
+  "snapshotAt": "2026-12-25T06:42:19.026Z",
+  "sourceCommit": "12a347a111b1545814dc5d75d3113a9f22a37441",
   "group": {
     "id": "yammy-muxtlg4p-7",
     "branch": "yammy/muxtlg4p/7",
@@ -34,8 +34,35 @@
     "push": null,
     "review": "all",
     "taskScope": [
-      "T018"
+      "T018",
+      "T019"
     ],
+    "runner": {
+      "id": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-25T06:41:24.121Z",
+      "autopilot": true,
+      "decisionWaitMs": 30000
+    },
     "lastRun": {
       "id": "6e9938c4-4bde-4b1a-a4ec-fa6c452ebccc",
       "adapter": "builtin",
@@ -68,8 +95,8 @@
     }
   },
   "summary": {
-    "total": 1,
-    "completed": 1,
+    "total": 2,
+    "completed": 2,
     "remaining": 0,
     "running": 0,
     "review": 0,
@@ -160,6 +187,75 @@
           "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
           "startedAt": "2026-12-25T06:37:09.232Z",
           "finishedAt": "2026-12-25T06:37:12.892Z"
+        }
+      ]
+    },
+    {
+      "id": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "group": "yammy-muxtlg4p-7",
+      "taskId": "T019",
+      "tasks": [
+        "T019"
+      ],
+      "lane": null,
+      "owner": "d41ad499-19fa-43fa-a180-c281c8abbd32/worker-1",
+      "contributors": [
+        "d41ad499-19fa-43fa-a180-c281c8abbd32/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-25T06:41:24.191Z",
+      "startCommit": "12a347a111b1545814dc5d75d3113a9f22a37441",
+      "verifiedCommit": "384e1f2584a9d36463daaffc707b521ba20a9f5e",
+      "submittedBase": "12a347a111b1545814dc5d75d3113a9f22a37441",
+      "submissionId": "b8cf97fe-70aa-4733-896d-18548a17359b",
+      "submittedAt": "2026-12-25T06:41:54.510Z",
+      "risk": null,
+      "dispatch": {
+        "id": "f56ba63f-41d3-4fef-9409-d7c2fbc7999b",
+        "runner": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-25T06:41:54.759Z",
+        "finishedAt": "2026-12-25T06:42:18.759Z",
+        "error": null,
+        "summary": "T019 at 384e1f2 meets the acceptance criteria: alternative location instructions now use a spaced, unnumbered list, while single-step help and the existing wording, image, and alert remain unchanged. The worker’s recorded checks passed, including lint, build, 177 tests, and the server syntax check. Real-phone appearance was not checked; the final gate remains with the coordinator host."
+      },
+      "review": {
+        "id": "c0e12082-0769-4129-adff-52206c7900da",
+        "owner": "d41ad499-19fa-43fa-a180-c281c8abbd32/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T019 at 384e1f2 meets the acceptance criteria: alternative location instructions now use a spaced, unnumbered list, while single-step help and the existing wording, image, and alert remain unchanged. The worker’s recorded checks passed, including lint, build, 177 tests, and the server syntax check. Real-phone appearance was not checked; the final gate remains with the coordinator host.",
+        "findings": [],
+        "commit": "384e1f2584a9d36463daaffc707b521ba20a9f5e",
+        "baseCommit": "12a347a111b1545814dc5d75d3113a9f22a37441",
+        "submissionId": "b8cf97fe-70aa-4733-896d-18548a17359b",
+        "createdAt": "2026-12-25T06:41:54.646Z",
+        "finishedAt": "2026-12-25T06:42:18.745Z"
+      },
+      "steps": [
+        {
+          "taskId": "T019",
+          "commit": "384e1f2584a9d36463daaffc707b521ba20a9f5e",
+          "at": "2026-12-25T06:41:54.501Z",
+          "verification": [
+            {
+              "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+              "startedAt": "2026-12-25T06:41:50.958Z",
+              "finishedAt": "2026-12-25T06:41:54.434Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+          "startedAt": "2026-12-25T06:41:50.958Z",
+          "finishedAt": "2026-12-25T06:41:54.434Z"
         }
       ]
     }
@@ -688,6 +784,373 @@
           "autopilot": true,
           "decisionWaitMs": 60000
         }
+      }
+    },
+    {
+      "sequence": 282,
+      "at": "2026-12-25T06:41:23.744Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T018",
+          "T019"
+        ]
+      }
+    },
+    {
+      "sequence": 283,
+      "at": "2026-12-25T06:41:24.127Z",
+      "type": "group",
+      "group": "yammy-muxtlg4p-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-25T06:41:24.121Z",
+          "autopilot": true,
+          "decisionWaitMs": 30000
+        }
+      }
+    },
+    {
+      "sequence": 284,
+      "at": "2026-12-25T06:41:24.191Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+        "group": "yammy-muxtlg4p-7",
+        "taskId": "T019",
+        "tasks": [
+          "T019"
+        ],
+        "lane": null,
+        "owner": "d41ad499-19fa-43fa-a180-c281c8abbd32/worker-1",
+        "contributors": [
+          "d41ad499-19fa-43fa-a180-c281c8abbd32/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-25T06:41:24.191Z",
+        "startCommit": "12a347a111b1545814dc5d75d3113a9f22a37441"
+      }
+    },
+    {
+      "sequence": 285,
+      "at": "2026-12-25T06:41:27.593Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 286,
+      "at": "2026-12-25T06:41:27.856Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "fcf08b3b-8c9c-4a8f-8114-30f7355f9531",
+          "runner": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:41:27.856Z"
+        }
+      }
+    },
+    {
+      "sequence": 287,
+      "at": "2026-12-25T06:41:27.877Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "fcf08b3b-8c9c-4a8f-8114-30f7355f9531",
+          "runner": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-25T06:41:27.856Z"
+        }
+      }
+    },
+    {
+      "sequence": 288,
+      "at": "2026-12-25T06:41:50.750Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 289,
+      "at": "2026-12-25T06:41:50.876Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 290,
+      "at": "2026-12-25T06:41:50.895Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 291,
+      "at": "2026-12-25T06:41:54.510Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "384e1f2584a9d36463daaffc707b521ba20a9f5e",
+        "submittedBase": "12a347a111b1545814dc5d75d3113a9f22a37441",
+        "submissionId": "b8cf97fe-70aa-4733-896d-18548a17359b",
+        "submittedAt": "2026-12-25T06:41:54.510Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T019",
+            "commit": "384e1f2584a9d36463daaffc707b521ba20a9f5e",
+            "at": "2026-12-25T06:41:54.501Z",
+            "verification": [
+              {
+                "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+                "startedAt": "2026-12-25T06:41:50.958Z",
+                "finishedAt": "2026-12-25T06:41:54.434Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm --prefix web run lint && npm --prefix web run build && npm --prefix web test && node --check server/src/index.js",
+            "startedAt": "2026-12-25T06:41:50.958Z",
+            "finishedAt": "2026-12-25T06:41:54.434Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 292,
+      "at": "2026-12-25T06:41:54.518Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "fcf08b3b-8c9c-4a8f-8114-30f7355f9531",
+          "runner": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:41:27.856Z",
+          "finishedAt": "2026-12-25T06:41:54.518Z",
+          "error": null,
+          "summary": "T019: 위치 도움말의 여러 단계 안내를 번호 목록(`ol`)에서 번호 없는 목록(`ul`)으로 바꿨습니다. 이제 번호 대신 기본 글머리표가 붙습니다. 항목 간격, 문구, 그림, `role=\"alert\"`와 한 단계 문단은 그대로입니다. 제품 코드는 `web/src/features/walk/LocationHelp.tsx`만 고쳤습니다.\n\n`vibe check --tier task`로 돌린 산책 관련 테스트 29개, lint, 타입 검사가 모두 통과했습니다. `npm --prefix web run build`와 전체 테스트는 돌리지 않았고 공동 최종 관문에 맡깁니다. 실제 휴대폰 화면도 확인하지 않았습니다. spec lint는 오류 없이 cfg level이 정해지지 않았다는 경고 1건만 냈고, 이번 변경과는 무관합니다."
+        }
+      }
+    },
+    {
+      "sequence": 293,
+      "at": "2026-12-25T06:41:54.646Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c0e12082-0769-4129-adff-52206c7900da",
+          "owner": "d41ad499-19fa-43fa-a180-c281c8abbd32/reviewer-1",
+          "status": "reviewing",
+          "commit": "384e1f2584a9d36463daaffc707b521ba20a9f5e",
+          "baseCommit": "12a347a111b1545814dc5d75d3113a9f22a37441",
+          "submissionId": "b8cf97fe-70aa-4733-896d-18548a17359b",
+          "createdAt": "2026-12-25T06:41:54.646Z"
+        }
+      }
+    },
+    {
+      "sequence": 294,
+      "at": "2026-12-25T06:41:54.759Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "f56ba63f-41d3-4fef-9409-d7c2fbc7999b",
+          "runner": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-25T06:41:54.759Z"
+        }
+      }
+    },
+    {
+      "sequence": 295,
+      "at": "2026-12-25T06:41:54.776Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "f56ba63f-41d3-4fef-9409-d7c2fbc7999b",
+          "runner": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-25T06:41:54.759Z"
+        }
+      }
+    },
+    {
+      "sequence": 296,
+      "at": "2026-12-25T06:42:18.745Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c0e12082-0769-4129-adff-52206c7900da",
+          "owner": "d41ad499-19fa-43fa-a180-c281c8abbd32/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T019 at 384e1f2 meets the acceptance criteria: alternative location instructions now use a spaced, unnumbered list, while single-step help and the existing wording, image, and alert remain unchanged. The worker’s recorded checks passed, including lint, build, 177 tests, and the server syntax check. Real-phone appearance was not checked; the final gate remains with the coordinator host.",
+          "findings": [],
+          "commit": "384e1f2584a9d36463daaffc707b521ba20a9f5e",
+          "baseCommit": "12a347a111b1545814dc5d75d3113a9f22a37441",
+          "submissionId": "b8cf97fe-70aa-4733-896d-18548a17359b",
+          "createdAt": "2026-12-25T06:41:54.646Z",
+          "finishedAt": "2026-12-25T06:42:18.745Z"
+        }
+      }
+    },
+    {
+      "sequence": 297,
+      "at": "2026-12-25T06:42:18.759Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "f56ba63f-41d3-4fef-9409-d7c2fbc7999b",
+          "runner": "d41ad499-19fa-43fa-a180-c281c8abbd32",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-25T06:41:54.759Z",
+          "finishedAt": "2026-12-25T06:42:18.759Z",
+          "error": null,
+          "summary": "T019 at 384e1f2 meets the acceptance criteria: alternative location instructions now use a spaced, unnumbered list, while single-step help and the existing wording, image, and alert remain unchanged. The worker’s recorded checks passed, including lint, build, 177 tests, and the server syntax check. Real-phone appearance was not checked; the final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 298,
+      "at": "2026-12-25T06:42:18.808Z",
+      "type": "attempt",
+      "group": "yammy-muxtlg4p-7",
+      "attemptId": "39b800ef-25e7-49a9-9407-fba6af7e346a",
+      "taskId": "T019",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

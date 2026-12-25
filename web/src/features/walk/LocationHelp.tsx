@@ -30,11 +30,11 @@ export function LocationHelp({ failure }: { failure: PositionFailure }) {
         <Artwork name="locationHelp" className={styles.walkArtwork} />
         <strong>{title}</strong>
         {steps.length > 1 ? (
-          <ol className={styles.helpSteps}>
+          <ul className={styles.helpSteps}>
             {steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
-          </ol>
+          </ul>
         ) : (
           <p className={styles.line}>{steps[0]}</p>
         )}
