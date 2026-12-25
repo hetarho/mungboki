@@ -186,7 +186,10 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
     const first = earlier.value
     const replacesRecord = saved.status === 'found' && saved.replacesRecord
     const reconciled = first && !replacesRecord ? reconcile(first, finished) : null
-    if (first && reconciled?.kind === 'choice') return ask(first, live, finished, at)
+    if (first && reconciled?.kind === 'choice') {
+      const asked = await ask(first, live, finished, at)
+      return asked ? undefined : giveUp('notSaved')
+    }
     if (first && reconciled?.kind === 'record') return store(first)
     const { durationMs, distanceMeters, route } =
       reconciled?.kind === 'joined' ? reconciled : finished
@@ -208,8 +211,16 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
     return store(first ? finishAgain(first, walk) : walk)
   }
 
-  /** Closes the walk under way, if there is one, and asks which of the two to keep (WALK-8). */
-  async function ask(first: Walk, live: LiveWalkSession, finished: FinishedWalkSession, at: number) {
+  /**
+   * Closes the walk under way, if there is one, and asks which of the two to keep (WALK-8).
+   * Returns false, with the walk still under way, when its latest state cannot be saved.
+   */
+  async function ask(
+    first: Walk,
+    live: LiveWalkSession,
+    finished: FinishedWalkSession,
+    at: number,
+  ): Promise<boolean> {
     const { startedAt, durationMs, distanceMeters, route } = finished
     const copy: ActiveWalk = {
       status: live.status,
@@ -220,13 +231,15 @@ export function useWalkRecording(deps: WalkRecordingDeps, onFinished: (walkId: s
       route,
     }
     if (isLive) {
-      stopWatching.current()
       // The autosave may be seconds behind, and there is nothing left for it to save from.
-      await activeWalk.save(copy)
+      const written = await activeWalk.save(copy)
+      if (!written.ok) return false
+      stopWatching.current()
       setSession(IDLE_WALK_SESSION)
     }
     finishing.current = false
     setSaved(offerBack(first, copy))
+    return true
   }
 
   return {

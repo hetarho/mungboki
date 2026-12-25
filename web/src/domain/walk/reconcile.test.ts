@@ -29,7 +29,7 @@ describe('joining a record and a copy that each hold their own route (WALK-8)', 
       'at length',
       walked(30, 153, ...shared, pointAt(500, 600), pointAt(551, 610), pointAt(602, 620)),
       168,
-      31,
+      30,
     ],
   ])('counts the shared part once when the copy was walked on %s', (_, longer, meters, seconds) => {
     const both = joined(reconcile(record, longer))
@@ -38,20 +38,18 @@ describe('joining a record and a copy that each hold their own route (WALK-8)', 
     expect(both.durationMs).toBe(seconds * 1000)
   })
 
-  it('leaves out time standing still that the copy may hold already', () => {
-    // Stood from 10 s to 72 s. The copy was saved up to 70 s and walked on for 3 s.
+  it('leaves out time that the copy may hold already', () => {
+    // Stood from 10 s to 72 s. The copy was saved somewhere before 75 s and walked on.
     const stoodStill = walked(75, 66, ...shared, pointAt(66, 72))
     const both = joined(reconcile(stoodStill, walked(73, 61, ...shared, ...later)))
-    expect(both.durationMs).toBe(76_000)
+    expect(both.durationMs).toBe(75_000)
   })
 
-  it('joins a copy left before any distance was counted', () => {
-    // Stood at the first point until 60 s. The copy was saved at 58 s and walked on for 10 s.
-    const late = walked(65, 20, pointAt(0, 0), pointAt(20, 62))
-    const both = joined(reconcile(late, walked(68, 10, ...later)))
-    expect(both.route).toEqual([...late.route, ...later])
-    expect(both.distanceMeters).toBeCloseTo(30, 0)
-    expect(both.durationMs).toBe(71_000)
+  it('counts no second twice when a position arrived long after it was measured', () => {
+    // The point measured at 14 s arrived at 31 s. The copy was saved at 30 s and walked on for 3 s,
+    // so 17 of the record's 32 s after that measurement are in the copy too.
+    const both = joined(reconcile({ ...record, durationMs: 32_000 }, { ...copy, durationMs: 33_000 }))
+    expect(both.durationMs).toBe(33_000)
   })
 
   it('never ends up with less time than the longer of the two', () => {
@@ -121,6 +119,7 @@ describe('asking when the shared part is uncertain (WALK-8)', () => {
       walked(15, 15, pointAt(0, 0), pointAt(300, 10), pointAt(315, 14)),
       walked(13, 10, pointAt(0, 0), pointAt(300, 10), ...later),
     ],
+    ['the copy holds nothing of the beginning', record, walked(20, 10, ...later)],
     ['the beginnings differ', record, walked(13, 60, pointAt(1, 0), pointAt(51, 10), ...later)],
     [
       'they meet again after going apart',

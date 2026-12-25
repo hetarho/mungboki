@@ -70,18 +70,14 @@ function join(
     recordRest.length === onlyInRecord.size && copyRest.length === onlyInCopy.size
   const recordEnd = recordRest.at(-1)
   const copyStart = copyRest.at(0)
-  if (!sharesOnlyStart || !recordEnd || !copyStart) return null
+  if (sharedCount === 0 || !sharesOnlyStart || !recordEnd || !copyStart) return null
   if (copyStart.timestamp <= recordEnd.timestamp || !isUnbroken(record)) return null
 
-  // The copy was last saved before this point added distance, so the record's time from here on
-  // is surely not in the copy. A route opens with the point counting started from.
-  const firstCounted = recordRest.at(sharedCount === 0 ? 1 : 0)
-  const restMs = firstCounted
-    ? Math.max(0, record.durationMs - (firstCounted.timestamp - record.startedAt))
-    : 0
   const sharedMeters = sum(stepsAlong(record.route.slice(0, sharedCount)))
   return {
-    durationMs: Math.max(record.durationMs, copy.durationMs + restMs),
+    // Nothing tells how much of the record's time the copy holds too: a point can arrive long after
+    // its timestamp. Only the longer time is surely not counted twice.
+    durationMs: Math.max(record.durationMs, copy.durationMs),
     distanceMeters: record.distanceMeters + copy.distanceMeters - sharedMeters,
     route: [...record.route, ...copyRest],
   }

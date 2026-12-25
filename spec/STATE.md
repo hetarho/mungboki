@@ -40,7 +40,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T038 | Fix review findings of T037 | ARCH | - | todo |
+| T038 | Fix review findings of T037 | ARCH | - | doing@261225.lgn7mb2k |
 
 ## next
 - gusta-implement-task T038
