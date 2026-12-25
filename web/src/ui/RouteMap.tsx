@@ -46,9 +46,7 @@ export function RouteMap({ route, position }: RouteMapProps) {
         }
       : { center: toLatLng(focus), zoom: WALK_CONFIG.mapZoom }
   return (
-    // Leaflet times its animated zoom at a fixed 250 ms, longer than our transitions and also under
-    // reduced motion, so the map zooms in one step.
-    <MapContainer {...view} className={styles.map} zoomAnimation={false}>
+    <MapContainer {...view} className={styles.map}>
       <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
       <Polyline positions={points} className={styles.route} />
       {position !== undefined && (
