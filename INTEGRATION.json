@@ -48,10 +48,11 @@
       "branch": "gusta-session-start-lgn7mb2k-404bf6a4",
       "head": "adf160a379281a37cd7cfbb0b873892f9702f1f2",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-25T19:22:45.840Z",
+      "status": "paused",
+      "at": "2026-12-25T19:22:47.453Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "unfinished"
     }
   },
   "gate": null,
