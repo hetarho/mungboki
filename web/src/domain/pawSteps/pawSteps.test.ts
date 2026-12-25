@@ -12,8 +12,15 @@ describe('paw steps of a distance (MOTIVE-10)', () => {
     expect(pawSteps(0, size)).toBe(0)
   })
 
-  it('leaves out a step that is not finished', () => {
-    expect(pawSteps(0.47, 'large')).toBe(1)
+  it.each([
+    ['small', 100.8, 1_008],
+    ['small', 100.7999, 1_007],
+    ['medium', 0.48, 3],
+    ['medium', 0.4799, 2],
+    ['large', 0.72, 3],
+    ['large', 0.7199, 2],
+  ] as const)('counts only finished steps of a %s dog over %d m', (size, meters, steps) => {
+    expect(pawSteps(meters, size)).toBe(steps)
   })
 })
 

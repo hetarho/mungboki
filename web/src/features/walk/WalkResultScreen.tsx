@@ -58,9 +58,12 @@ export function WalkResultScreen({
 
   const { walk, dogName, dogSize } = result
   const day = dayProgress(result.walks, walk.goalMetersAtFinish, walk.startedAt, timezoneOffsetAt)
+  const openedAt = now()
   // A walk finished from a saved session can belong to an earlier day (MOTIVE-7).
   const isToday =
-    localDayOf(walk.startedAt, timezoneOffsetAt) === localDayOf(now(), timezoneOffsetAt)
+    localDayOf(walk.startedAt, timezoneOffsetAt) === localDayOf(openedAt, timezoneOffsetAt)
+  // 만보 is about today, whichever day the shown walk belongs to (MOTIVE-10).
+  const today = dayProgress(result.walks, walk.goalMetersAtFinish, openedAt, timezoneOffsetAt)
   const dayName = isToday ? '오늘' : '이날'
 
   function headline() {
@@ -79,9 +82,7 @@ export function WalkResultScreen({
       <Card>
         <p className={styles.date}>{formatDate(walk.startedAt)}</p>
         <PawSteps label="이번 산책 멍보" steps={pawSteps(walk.distanceMeters, dogSize)} />
-        {isToday && (
-          <PawStepCelebration dogName={dogName} steps={pawSteps(day.distanceMeters, dogSize)} />
-        )}
+        <PawStepCelebration dogName={dogName} steps={pawSteps(today.distanceMeters, dogSize)} />
         <Stats
           items={[
             { label: '거리 (km)', value: formatKm(walk.distanceMeters) },

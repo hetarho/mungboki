@@ -114,9 +114,19 @@ describe('walk result (WALK-8)', () => {
   })
 
   it.each([
+    { meters: 1_000, lines: 1 },
+    { meters: 999, lines: 0 },
+  ])("judges 만보 by today's $meters m on an earlier walk's result", async ({ meters, lines }) => {
+    const earlier = walk(300, 23)
+    await open([earlier, walk(meters)], earlier.id)
+    expect(stat('이번 산책 멍보')).toBe('약 3,000')
+    expect(screen.queryAllByText(/만보/)).toHaveLength(lines)
+  })
+
+  it.each([
     { why: 'the day is just short of it', walks: [walk(600, 24, 8), walk(399)], breed: undefined },
     { why: 'a larger dog takes fewer steps', walks: [walk(1_000)], breed: '비글' },
-    { why: 'the walk belongs to an earlier day', walks: [walk(1_200, 23)], breed: undefined },
+    { why: 'only an earlier day reached it', walks: [walk(1_200, 23)], breed: undefined },
   ])('says nothing about 만보 when $why', async ({ walks, breed }) => {
     await open(walks, walks.at(-1)?.id, breed)
     expect(shows(/만보/)).toBe(false)

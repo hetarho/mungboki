@@ -54,6 +54,8 @@ export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: H
   return (
     <Screen title={home.greeting}>
       <DogCard name={home.dogName} photoDataUrl={home.photoDataUrl}>
+        <PawSteps label="오늘 멍보" steps={home.todayPawSteps} />
+        <PawStepCelebration dogName={home.dogName} steps={home.todayPawSteps} />
         {home.firstDay ? (
           <>
             <p className={styles.line}>오늘 목표는 {formatKm(today.goalMeters)} km예요.</p>
@@ -66,8 +68,6 @@ export function HomeScreen({ walks, dog, now, timezoneOffsetAt, onStartWalk }: H
           </>
         ) : (
           <>
-            <PawSteps label="오늘 멍보" steps={home.todayPawSteps} />
-            <PawStepCelebration dogName={home.dogName} steps={home.todayPawSteps} />
             <GoalProgress
               label="오늘 목표"
               distanceMeters={today.distanceMeters}

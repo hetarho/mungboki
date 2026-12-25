@@ -125,10 +125,12 @@ describe('home', () => {
     expect(card('이번 주 거리').textContent).toBe('이번 주 거리첫 산책을 기다려요최고 산책 0.50 km')
   })
 
-  it('invites a first-day owner instead of showing zeros', async () => {
+  it('invites a first-day owner, with the paw steps as the only zero', async () => {
     await open([])
 
     expect(greeting()).toBe('뭉치랑 첫 산책, 가볍게 시작해 볼까요?')
+    expect(todayPawSteps()).toBe('약 0')
+    expect(screen.queryByText(/만보/)).toBeNull()
     expect(screen.getByText('0.30 km만 걸어도 첫 도장을 받아요.')).toBeDefined()
     expect(card('이번 주 거리').textContent).toBe('이번 주 거리첫 산책을 기다려요')
     expect(card('연속 산책').textContent).toBe('연속 산책첫 도장을 기다려요')
