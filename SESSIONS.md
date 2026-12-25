@@ -46,6 +46,7 @@ gusta-kind: sessions
 | T033 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | e0c644ec3bec | 2026-12-25T19:08Z |
 
 ## log
+- 261225 gusta-update-ssot WALK r3: WALK-8 finish with unreadable profile / finish again (implemented in T035)
 - 261225 T033 done
 - 261225 T032 done
 - 261225 T031 done
@@ -65,4 +66,3 @@ gusta-kind: sessions
 - 261224 T004 done
 - 261224 T011 done
 - 261224 T006 done
-- 261224 T010 done
