@@ -35,6 +35,7 @@ gusta-registered: true
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T009 | Generated artwork for dog avatar, empty states and stamp | ARCH DESIGN | T008 | todo |
+| T015 | Keep the route map's zoom animation as it was | DESIGN | T013 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
