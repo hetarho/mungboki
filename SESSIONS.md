@@ -56,6 +56,7 @@ gusta-kind: sessions
 | T040 | lgn7mb2k | gusta-session-start-lgn7mb2k-404bf6a4 | 9187e2636f1e | 2026-12-25T21:27Z |
 
 ## log
+- 261225 gusta-update-ssot WALK start
 - 261225 owner confirmed in chat 261225: with no shared start the two records are not joined and the owner is asked which to keep; a joined walk takes the longer of the two times
 - 261225 T040 done
 - 261225 gusta-create-task AUTH r2 DESIGN r4 → T040
@@ -75,4 +76,3 @@ gusta-kind: sessions
 - 261225 T031 done
 - 261225 T030 done
 - 261225 gusta-create-task T030 T031 T032 T033 T034 from VISION@2 ARCH@4 DESIGN@3 WALK@2 DOG@2 MOTIVE@2 AUTH@1
-- 261225 gusta-update-ssot VISION ARCH DESIGN DOG WALK MOTIVE + gusta-create-ssot AUTH start
