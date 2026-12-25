@@ -4,6 +4,11 @@ gusta-kind: sessions
 # SESSIONS
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
+## active
+| tag | host | mode | since | at | doing | branch | commit | session |
+|---|---|---|---|---|---|---|---|---|
+| lgn7mb2k | srv2304254 | autopilot | 2026-12-25T23:41Z | 2026-12-25T23:41Z | - | gusta-session-start-lgn7mb2k-404bf6a4 | ebff495489b3 | 2c30c9e7719fcc21868467dc |
+
 ## inbox
 - 261224 decided T001: 시작 파비콘 제거를 위해 touches 밖 web/index.html 수정 여부: 파비콘 링크 삭제, lang=ko, 제목 "강아지 산책"으로 결정(대안: 시작 로고 유지). 이유: 시작 콘텐츠 제거가 완료기준이며 UI가 한국어이고 쉽게 되돌릴 수 있음
 - 261224 decided T002: 저장값이 깨졌을 때(검증 실패) 새 저장이 덮어쓰게 할지: 덮어씀(깨진 걷기 목록 색인은 저장된 걷기에서 재구성). 대안: 그대로 두고 저장 거절. 이유: 거절하면 앱이 계속 저장 불가 상태가 됨. 더 새 버전의 값은 덮지 않음
