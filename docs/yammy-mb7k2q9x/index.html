@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>멍보기 차별점 후보 기획서 · Yammy mb7k2q9x</title>
+<style>
+  :root {
+    --bg: #efece7; --paper: #f8f6f2; --layer: #e6e1d9; --line: #d8d1c6;
+    --ink: #3b2a20; --sub: #7a6a5d; --primary: #aec466;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.7 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 96px; }
+  header.cover { padding: 40px 0 28px; border-bottom: 2px solid var(--ink); }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; color: var(--sub); margin: 0 0 8px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 12px; }
+  h1 span { background: linear-gradient(transparent 62%, var(--primary) 62%); }
+  h2 { font-size: 24px; line-height: 1.35; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 28px 0 8px; color: var(--sub); font-weight: 700; letter-spacing: .02em; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: var(--layer); padding: 1px 5px; border-radius: 4px; }
+  .lead { font-size: 17px; color: var(--sub); margin: 0; }
+  .notice { margin: 24px 0 0; padding: 14px 16px; background: var(--layer); border-radius: 10px; font-size: 14.5px; }
+  .notice b { display: block; margin-bottom: 2px; }
+  section { margin-top: 56px; }
+  .sec-title { font-size: 13px; letter-spacing: .08em; color: var(--sub); margin: 0 0 12px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--sub); font-weight: 600; white-space: nowrap; }
+  td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  a { color: inherit; text-underline-offset: 3px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  nav.toc a { text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: 14px; }
+  article.plan { margin-top: 56px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px 24px; }
+  .plan-head { display: flex; gap: 14px; align-items: flex-start; }
+  .no { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; }
+  .one { color: var(--sub); margin: 2px 0 0; }
+  .tag { display: inline-block; margin: 14px 6px 0 0; font-size: 12.5px; padding: 2px 10px; border-radius: 999px; background: var(--layer); color: var(--sub); }
+  .tag.pick { background: var(--primary); color: var(--ink); font-weight: 700; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .screen { background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+  .screen .where { font-size: 12px; color: var(--sub); margin: 0 0 6px; }
+  .screen .say { margin: 0; font-size: 15px; line-height: 1.55; }
+  .screen .say small { display: block; color: var(--sub); font-size: 12.5px; }
+  .caption { font-size: 12.5px; color: var(--sub); margin: 8px 0 0; }
+  dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; margin: 0; }
+  dl.meta dt { color: var(--sub); }
+  dl.meta dd { margin: 0; }
+  .decide { border-left: 3px solid var(--ink); padding: 2px 0 2px 14px; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; font-size: 14.5px; color: var(--sub); }
+  .lines { font-size: 14.5px; }
+  .lines td:first-child { white-space: nowrap; color: var(--sub); }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--sub); }
+  @media (max-width: 560px) { h1 { font-size: 26px; } article.plan { padding: 22px 16px 18px; } dl.meta { grid-template-columns: 1fr; } dl.meta dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="cover">
+  <p class="eyebrow">멍보기 · 기획서 · Yammy 실행 mb7k2q9x · 2026-12-25</p>
+  <h1>다른 산책앱에는 없는 <span>멍보기만의 것</span></h1>
+  <p class="lead">차별점 후보 7개를 후보별 기획서로 정리했습니다. 모두 구현과 독립 검토까지 마친 상태이고, 아직 아무것도 제품에 반영하지 않았습니다.</p>
+  <div class="notice">
+    <b>읽기 전에</b>
+    화면 예시는 실제 화면 캡처가 아니라 화면에 나오는 문구를 옮긴 것입니다. 일곱 후보 모두 실제 휴대폰 화면에서는 확인하지 못했고, 동기부여 효과는 측정값이 없는 추정입니다.
+  </div>
+</header>
+
+<section id="overview">
+  <p class="sec-title">1. 배경</p>
+  <p>요청은 "우리 앱이 다른 산책앱과 다른 특장점이 뭘지"였고, 예로 "만보기에서 따온 이름이니 걸음수를 추측으로라도 재미요소로"를 드셨습니다.</p>
+  <p>지금 멍보기가 보여주는 숫자는 거리·시간·페이스로, 어느 산책 기록 앱에나 있는 것입니다. 후보들은 두 방향에서 차별점을 찾았습니다.</p>
+  <ul>
+    <li><b>강아지의 숫자</b>: 보호자가 아닌 강아지에게 속한 수치를 만든다 (1·6·3·5번).</li>
+    <li><b>강아지의 목소리</b>: 강아지가 직접 말하고 부탁하고 돌아본다 (2·4·7번).</li>
+  </ul>
+  <p>공통 조건: 저장 형식을 바꾸지 않습니다. 모든 후보는 이미 저장된 산책 기록(시작 시각·시간·거리·경로)과 강아지 정보에서 그때그때 계산하고, 못한 날을 탓하는 문구는 넣지 않습니다.</p>
+</section>
+
+<section id="compare">
+  <p class="sec-title">2. 한눈에 비교</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>#</th><th>후보</th><th>사용자에게 달라지는 점</th><th>바뀌는 화면</th><th>단위 테스트</th></tr></thead>
+    <tbody id="compare-rows"></tbody>
+  </table>
+  </div>
+  <nav class="toc" id="toc" aria-label="후보 바로가기"></nav>
+</section>
+
+<section id="recommend">
+  <p class="sec-title">3. 추천과 조합</p>
+  <p><b>추천 순서는 6번 → 2번 → 3번입니다.</b></p>
+  <ul>
+    <li><b>6번 멍보 + 보호자 걸음 비교</b>: "추측으로라도 재미요소"에 가장 가깝고 앱 이름을 그대로 기능으로 만듭니다. 비율이 크기별 고정값이라 싱겁게 느껴지면 1번만 고르면 됩니다.</li>
+    <li><b>2번 강아지 일기</b>: "강아지가 주인공"이라는 콘셉트를 기록 화면까지 넓힙니다.</li>
+    <li><b>3번 우리 강아지 영역</b>: 거리를 늘리지 않아도 새 골목을 가면 보상받습니다. 실기기 확인이 가장 필요한 후보입니다.</li>
+  </ul>
+  <p>조합할 때 걸리는 점:</p>
+  <ul>
+    <li>1번과 6번은 둘 중 하나만 고를 수 있습니다. 6번이 1번 전체를 포함합니다.</li>
+    <li>2·4·7번을 모두 넣으면 홈과 기록 화면이 글로 빽빽해집니다.</li>
+    <li>5번을 고르면 산책 중 화면에서 페이스 숫자가 사라집니다.</li>
+  </ul>
+</section>
+
+<div id="plans"></div>
+
+<section id="not-built">
+  <p class="sec-title">4. 만들지 않고 제안으로만 남긴 것</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>제안</th><th>내용</th><th>만들지 않은 이유</th></tr></thead>
+    <tbody>
+      <tr><td><b>킁킁 타임</b></td><td>냄새 맡느라 멈춘 횟수와 시간을 축하</td><td>가장 독특하지만, 저장된 경로로는 멈춤과 일시정지·신호 끊김을 구분할 수 없어 산책 기록 저장 형식을 바꿔야 합니다.</td></tr>
+      <tr><td><b>강아지 크기 직접 선택</b></td><td>견종 추정 대신 소형·중형·대형을 직접 고름</td><td>1·6번의 정확도를 높이지만 강아지 정보 저장 형식이 바뀝니다.</td></tr>
+      <tr><td><b>함께 걸은 길</b></td><td>누적 거리와 다음 목표</td><td>근거는 있지만 다른 앱에도 흔해 차별점이 아닙니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption">앞의 둘은 저장 형식 결정이 필요해 inbox에 제안으로 적어 두었습니다.</p>
+</section>
+
+<footer>
+  <p>출처: 각 후보 브랜치의 기획 문서 변경(<code>spec/ssot</code>), 태스크(<code>spec/tasks/done</code>), 검토 기록(<code>spec/review</code>).</p>
+  <p>공통 검증: 후보마다 lint · 빌드 · 단위 테스트 · 서버 구문 검사 통과. 구현은 claude/opus, 독립 검토는 codex/gpt-6.1-terra. 저장 데이터 코드(<code>web/src/data/</code>)는 변경 없음.</p>
+</footer>
+
+</main>
+
+<script>
+const PLANS = [
+{
+  no: 1, name: "멍보", tags: ["강아지의 숫자"],
+  one: "걸은 거리로 강아지의 발걸음 수를 어림해 보여준다. 앱 이름이 그대로 기능이 된다.",
+  change: "산책 중·결과·홈에 \"약 N 멍보\". 하루 만보를 채우면 한 줄 축하",
+  where: "산책 중 · 결과 · 홈 · 내 강아지", tests: 204,
+  why: [
+    "앱 이름은 만보기에서 왔는데 화면에는 거리·시간·페이스만 있어, 강아지에게 속한 숫자가 하나도 없습니다.",
+    "소형견의 1 km는 약 10,000 멍보여서 평범한 산책으로 '만보'에 닿습니다. 빨리 커지는 숫자가 조금 더 걸을 이유가 됩니다 (추정).",
+  ],
+  screens: [
+    ["산책 중", "이번 산책 멍보<small>약 3,240 · 거리와 함께 실시간으로 늘어남</small>"],
+    ["산책 결과", "이번 산책 멍보 약 10,000<small>오늘 합계가 만보 이상이면</small>콩이랑 오늘 만보를 채웠어요. 대단한 발걸음이에요!"],
+    ["홈", "오늘 멍보 약 12,400<small>첫 산책 전에는 약 0</small>"],
+    ["내 강아지", "멍보는 소형견 걸음으로 어림해서 세요."],
+  ],
+  rules: [
+    "멍보 = 걸은 거리 ÷ 크기별 발걸음 길이, 소수점 아래 버림. 네 발이 땅을 디딜 때마다 1 멍보.",
+    "발걸음 길이: 소형 0.10 m · 중형 0.16 m · 대형 0.24 m. 1 km는 각각 10,000 · 6,250 · 4,166 멍보.",
+    "크기는 이미 입력한 견종 글자에서 추정합니다. 말티즈·푸들·포메라니안 등은 소형, 웰시코기·비글·시바 등은 중형, 리트리버·허스키·사모예드 등은 대형. 모르는 견종과 빈칸은 소형.",
+    "항상 \"약\"을 붙여 추정으로 표시합니다. 센서는 쓰지 않습니다.",
+    "오늘 멍보가 10,000 이상이면 홈과 결과에 축하 한 줄. 못 채우면 아무 말도 하지 않습니다.",
+    "지난 산책도 저장된 거리와 현재 크기로 셉니다.",
+  ],
+  out: ["센서로 걸음 재기", "강아지 크기를 직접 고르는 항목 (저장 형식 변경)", "기록 탭의 산책 상세에는 멍보를 넣지 않음"],
+  spec: "MOTIVE-10 신설 · WALK-3, WALK-8에 멍보 표시 추가 · WALK-13 \"걸음 수 세기 제외\"를 \"센서로 걸음 수 세기 제외\"로 변경",
+  limits: [
+    "발걸음 길이는 실측이 아닌 시작값입니다. 실제 강아지에게 맞게 느껴지는지 확인하지 못했습니다.",
+    "믹스견과 목록에 없는 견종은 소형으로 셉니다.",
+    "하루 합계가 발걸음 경계 바로 아래에 걸리면 1 멍보 적게 나올 수 있습니다.",
+  ],
+  decide: "VISION-2는 \"걸음 수는 세지 않는다\"입니다. 이 후보는 VISION-2를 그대로 두고 \"센서가 아닌 추정\"으로 구분했습니다. 추정도 안 된다고 보시면 1·6번은 제외입니다.",
+  task: "T023", branch: "yammy/mb7k2q9x/1", sha: "9e7674c673fb390748b456c1334f7453518ab6dc", rounds: "검토 3회 (지적 5건 수정 후 승인)",
+},
+{
+  no: 6, name: "멍보 + 보호자 걸음 비교", tags: ["강아지의 숫자", "추천 1순위", "1번 포함"],
+  one: "1번 전체에 더해, 같은 산책에서 강아지가 보호자보다 몇 배 더 디뎠는지 알려준다.",
+  change: "1번 전체 + 결과 화면에 보호자 걸음과 \"약 6.5배\" 한 줄",
+  where: "1번의 화면 + 산책 결과", tests: 222,
+  why: [
+    "멍보 숫자만 있으면 견줄 대상이 없습니다.",
+    "\"같은 산책에서 우리 강아지가 나보다 6.5배 더 디뎠다\"는 숫자를 웃기게 만들고 남에게 말하고 싶게 만드는 사실입니다 (추정).",
+  ],
+  screens: [
+    ["산책 결과 · 100 m 이상", "보호자 약 1,538보 · 콩이 약 10,000 멍보<small>이어서</small>콩이가 보호자보다 약 6.5배 더 많이 디뎠어요!"],
+    ["산책 결과 · 100 m 미만", "이번 산책 멍보 약 640<small>비교는 나오지 않음</small>"],
+  ],
+  rules: [
+    "1번의 규칙 전부.",
+    "보호자 걸음 = 걸은 거리 ÷ 0.65 m, 소수점 아래 버림. 1 km는 약 1,538보.",
+    "배수 = 멍보 ÷ 보호자 걸음, 소수 첫째 자리까지. 소형 약 6.5배 · 중형 약 4.1배 · 대형 약 2.7배.",
+    "100 m보다 짧은 산책에는 비교를 보여주지 않습니다.",
+    "이름 뒤 조사(가/이)는 이름의 받침에 맞춥니다.",
+  ],
+  out: ["보호자의 키나 보폭을 묻기", "센서 사용", "산책 중·홈 화면의 비교"],
+  spec: "1번의 변경 + MOTIVE-10에 보호자 걸음 비교 추가",
+  limits: [
+    "두 숫자가 같은 거리에서 나오므로 배수는 크기별 고정값입니다. 매번 같은 숫자가 나옵니다.",
+    "보호자 보폭 0.65 m는 성인 보행의 시작값이며 실측이 아닙니다.",
+    "결과 카드에 강아지 멍보가 두 번 나옵니다 (기존 줄과 비교 줄).",
+  ],
+  decide: "1번의 VISION-2 판단이 그대로 적용됩니다. 매번 같은 배수가 싱겁다고 보시면 1번을 고르세요.",
+  task: "T023 + T028", branch: "yammy/mb7k2q9x/6", sha: "749eef878a212d23d358f63868ea6533b54782a0", rounds: "T028 검토 1회 승인 (T023은 1번과 동일)",
+},
+{
+  no: 2, name: "강아지 일기", tags: ["강아지의 목소리", "추천 2순위"],
+  one: "산책마다 강아지가 그 산책에 대해 한 줄을 쓴다. 기록 탭이 강아지의 일기장이 된다.",
+  change: "산책마다 강아지 목소리의 한 줄. 기록 탭 제목이 \"○○의 산책 일기\"",
+  where: "산책 결과 · 기록 목록 · 산책 상세", tests: 196,
+  why: [
+    "강아지가 주인공인 앱인데 끝난 산책은 날짜·km·시간으로만 남아 일반 기록 앱의 로그와 같습니다.",
+    "돌아보는 곳이 강아지의 목소리로 채워지면 다음 장을 더할 이유가 생깁니다 (추정).",
+  ],
+  screens: [
+    ["산책 결과", "<small>콩이의 일기</small>지금까지 중에 제일 멀리 가 봤어요. 발바닥이 뿌듯해요."],
+    ["기록 목록", "<small>콩이의 산책 일기 · 2026년 12월 24일 (목)</small>오늘 또 나갔어요! 이런 날은 정말 최고예요.<small>1.24 km · 23:10</small>"],
+    ["산책 상세", "<small>콩이의 일기</small>하루 끝에 같이 걸으니 마음이 편안해요."],
+  ],
+  rules: [
+    "산책의 사실에서 상황을 고르고, 먼저 해당하는 것이 이깁니다: 첫 산책 → 가장 멀리 간 산책 → 하루 목표를 채운 산책 → 그날 두 번째 이후 산책 → 짧은 산책 → 새벽(07시 전) → 밤(21시 이후) → 오래(45분 이상) → 느긋하게(20분 이상, 1 km에 25분보다 느림) → 아침·낮·저녁.",
+    "상황마다 문구가 두 개 이상이고, 같은 산책은 언제 봐도 같은 문구입니다. 무작위나 시계를 쓰지 않습니다.",
+    "기록에 있는 것만 말합니다. 날씨·주변·다른 강아지 같은 지어낸 일은 없습니다.",
+    "짧은 산책도 포함해 모든 문구가 산책을 기뻐합니다.",
+    "문구는 저장하지 않고 볼 때마다 기록에서 만듭니다.",
+  ],
+  lines: [
+    ["첫 산책", "처음으로 같이 나간 날이에요. 오늘을 오래오래 기억할래요.", "우리의 첫 산책이에요. 벌써 다음이 기다려져요."],
+    ["가장 멀리", "지금까지 중에 제일 멀리 가 봤어요. 발바닥이 뿌듯해요.", "이렇게 멀리 온 건 처음이에요. 세상이 조금 더 넓어졌어요."],
+    ["목표 달성", "오늘 걷기로 한 만큼 다 걸었어요. 꼬리가 멈추질 않아요.", "약속한 만큼 꽉 채워 걸었어요. 오늘은 완벽한 하루예요."],
+    ["또 나감", "오늘 또 나갔어요! 이런 날은 정말 최고예요.", "오늘 한 번 더 같이 나가서 신났어요."],
+    ["짧은 산책", "가볍게 나갔다 왔어요. 그것만으로도 참 좋았어요.", "짧은 산책도 같이라서 행복했어요."],
+    ["새벽", "새벽에 같이 걸었어요. 비밀 모험 같아서 설렜어요.", "새벽 산책이라니, 하루를 같이 시작해서 기뻐요."],
+    ["밤", "밤에 같이 걸었어요. 곁에 있어서 든든했어요.", "하루 끝에 같이 걸으니 마음이 편안해요."],
+    ["오래", "오래오래 걸었어요. 오늘은 꿀잠 잘 것 같아요.", "한참을 같이 걸었어요. 이런 날이 제일 좋아요."],
+    ["느긋하게", "오늘은 천천히 걸었어요. 같이 있는 시간이 참 좋았어요.", "서두르지 않고 느긋하게 걸어서 좋았어요."],
+    ["아침", "아침에 같이 걸었어요. 하루가 기분 좋게 시작됐어요.", "아침부터 같이 나가서 신났어요."],
+    ["낮", "낮에 같이 걸었어요. 발걸음이 가벼웠어요.", "오후 산책, 오늘 하루 중에 제일 좋은 시간이었어요."],
+    ["저녁", "저녁 산책을 다녀왔어요. 오늘 하루도 잘 마무리했어요.", "저녁에 같이 걸었어요. 또 가고 싶어요."],
+  ],
+  out: ["문구를 저장하기", "기록에 없는 사실(날씨, 냄새 맡기, 다른 강아지) 말하기", "못 나간 날 언급"],
+  spec: "MOTIVE-11 신설 · DESIGN-4에 \"일기 한 줄은 강아지가 1인칭으로 말한다\" 추가 · WALK-8, WALK-10에 일기 한 줄 추가",
+  limits: [
+    "문구를 저장하지 않아서, 기록이 읽히지 않게 되거나 휴대폰 시간대가 바뀌면 같은 산책의 문구가 달라질 수 있습니다.",
+    "읽히지 않는 기록이 하나라도 있으면 어떤 산책도 '첫 산책'이나 '가장 멀리'로 부르지 않습니다.",
+    "나중에 문구 표를 고치면 지난 일기도 함께 바뀝니다.",
+    "지난 날의 산책에도 문구에 \"오늘\"이 나올 수 있습니다 (그날 쓴 일기라는 설정).",
+  ],
+  decide: "이 후보의 가치는 문구가 정합니다. 아래 전체 문구 24개를 읽고 판단해 주세요. 문구가 바뀌지 않기를 원하시면 문구 저장이 필요하고, 그것은 저장 형식 결정입니다.",
+  task: "T024", branch: "yammy/mb7k2q9x/2", sha: "0d5dd0e6072d77fd574e1271d11a98f0e369e775", rounds: "검토 2회 (지적 5건 해결 후 승인)",
+},
+{
+  no: 3, name: "우리 강아지 영역", tags: ["강아지의 숫자", "추천 3순위"],
+  one: "모든 산책 경로를 한 지도에 모아 강아지의 영역으로 보여주고, 처음 밟은 길을 알려준다.",
+  change: "기록 탭 맨 위에 모든 경로를 한 지도로. 결과 화면에 \"영역이 약 120 m 넓어졌어요\"",
+  where: "기록 탭 · 산책 결과", tests: 181,
+  why: [
+    "강아지는 동네를 영역으로 아는데, 앱은 경로를 산책 하나씩만 보여주고 새 골목에는 아무 보상이 없습니다.",
+    "\"영역이 넓어졌다\"는 거리를 늘리라는 요구 없이 다른 길로 가 볼 이유가 됩니다 (추정).",
+  ],
+  screens: [
+    ["산책 결과 · 새 길 50 m 이상", "오늘 콩이의 영역이 약 120 m 넓어졌어요."],
+    ["산책 결과 · 첫 산책", "콩이의 영역이 생겼어요. 약 840 m부터 시작해요."],
+    ["기록 탭 맨 위", "<small>콩이의 영역 · 모든 경로를 그린 지도</small>지금까지 약 3.20 km의 길을 밟아 봤어요."],
+  ],
+  rules: [
+    "땅을 약 25 m 칸으로 나누고, 저장된 경로가 지나간 칸이 영역이 됩니다. 같은 곳은 어느 산책에서나 같은 칸입니다.",
+    "연속한 두 지점이 60 m 이내면 그 사이 직선 위의 칸도 셉니다. 더 멀면 양 끝만 셉니다.",
+    "길이 = 칸 수 × 칸 크기, 10 m 단위로 내림, 항상 \"약\".",
+    "새 영역이 50 m 미만이면 아무 말도 하지 않습니다. 같은 길을 다시 걸으면 새 영역은 0입니다.",
+    "기록 탭의 영역 카드는 저장된 경로가 없으면 나오지 않습니다.",
+    "매번 저장된 경로에서 계산하며, 기기 밖으로 나가는 것은 없습니다.",
+  ],
+  out: ["영역을 저장하기", "새 탭 추가", "경로 공유·업로드"],
+  spec: "WALK-14 신설 · WALK-8에 넓어진 영역 추가 · WALK-10에 영역 카드 추가",
+  limits: [
+    "GPS 오차(최대 30 m)가 25 m 칸에 잡히면 가지 않은 곳이 영역으로 셀 수 있습니다. 실기기·실외 확인이 가장 필요한 후보입니다.",
+    "합친 지도는 화면을 보는 사람에게 집 주변을 보여줍니다.",
+    "읽히지 않는 기록이 하나라도 있으면 결과 화면에 영역 문구가 나오지 않습니다.",
+    "지난 날의 산책에는 \"오늘\" 대신 \"이날\"로 나옵니다.",
+  ],
+  decide: "후보의 검토 기록에 \"거리 계산이 180° 자오선을 가로지르게 바뀌었다\"는 문장이 있는데 잘못 적힌 것입니다. 실제 변경은 기존 함수의 export뿐이고 거리 계산은 그대로입니다. 반영할 때 바로잡습니다.",
+  task: "T025", branch: "yammy/mb7k2q9x/3", sha: "4bd4c72a41dc1449e31143bef9dd29e4dde4d727", rounds: "검토 4회 (지적 4건 수정 후 승인)",
+},
+{
+  no: 4, name: "오늘의 소원", tags: ["강아지의 목소리"],
+  one: "강아지가 매일 작은 부탁 하나를 한다. 들어주면 기뻐하고, 못 들어준 소원은 다시 꺼내지 않는다.",
+  change: "매일 다른 작은 부탁 하나(\"오늘은 15분만 같이 걷고 싶어요\"). 들어주면 축하",
+  where: "홈 · 산책 중 · 산책 결과", tests: 185,
+  why: [
+    "지금 매일의 요구는 앱의 목소리로 말하는 같은 거리 목표 하나뿐입니다.",
+    "산책이 귀찮은 사람에게는 고정 목표보다 내 강아지가 하는 작고 매일 다른 부탁이 들어주기 쉽습니다 (추정).",
+  ],
+  screens: [
+    ["홈 · 들어주기 전", "<small>콩이의 오늘 소원</small>오늘은 15분만 같이 걷고 싶어요."],
+    ["홈·결과 · 들어준 뒤", "15분, 같이 걸어 줘서 소원을 이뤘어요!"],
+    ["산책 중", "<small>콩이의 오늘 소원</small>오늘은 15분만 같이 걷고 싶어요."],
+  ],
+  rules: [
+    "소원은 하루에 하나, 날짜로만 정해집니다. 하루 종일 같고 다음 날은 다릅니다. 저장된 산책에 따라 바뀌지 않습니다.",
+    "어떤 소원도 하루 목표보다 많이 요구하지 않습니다. 하루 목표가 거리 소원보다 작으면 소원이 목표만큼 낮아집니다.",
+    "들어줬는지는 오늘 끝낸 산책으로 판단합니다. 진행 중인 산책은 아직 세지 않습니다.",
+    "못 들어준 소원은 다시 언급하지 않고, 들어준 소원을 세거나 모으지 않습니다.",
+  ],
+  lines: [
+    ["나가기만", "오늘은 같이 나가기만 해도 좋아요.", "같이 나가 줘서 고마워요. 오늘 소원을 이뤘어요!"],
+    ["15분 함께", "오늘은 15분만 같이 걷고 싶어요.", "15분, 같이 걸어 줘서 소원을 이뤘어요!"],
+    ["0.5 km", "오늘은 0.5 km만 같이 걸어요.", "0.5 km를 같이 걸었어요. 오늘 소원을 이뤘어요!"],
+    ["한 번에 20분", "오늘은 한 번에 20분 걷고 싶어요.", "한 번에 20분이나 걸었어요. 소원을 이뤘어요!"],
+    ["천천히", "오늘은 천천히 걷고 싶어요.", "천천히 걸어 줘서 소원을 이뤘어요. 참 좋았어요!"],
+  ],
+  linesHead: ["소원", "부탁", "들어준 뒤"],
+  out: ["소원과 결과 저장", "들어준 소원의 개수·모음 (포인트·배지 없음)", "알림", "\"어제보다 조금 더\" 소원 (하루 목표보다 많이 요구할 수 있어 검토에서 뺌)"],
+  spec: "MOTIVE-12 신설 · WALK-3, WALK-8에 오늘의 소원 추가",
+  limits: [
+    "소원이 다섯 가지뿐이라 일주일 안에 반복됩니다.",
+    "소원을 이미 들어준 날에도 다음 산책 중 화면에는 부탁 문구가 그대로 나옵니다.",
+    "15분·20분 소원은 시간만 보므로 거리가 없는 산책으로도 이뤄집니다.",
+    "\"나가기만\" 소원은 하루 목표와 상관없이 도장 기준 0.3 km에 묶여 있습니다.",
+  ],
+  decide: "문구 다섯 쌍을 읽고 판단해 주세요. 2·7번과 함께 넣으면 홈에 글이 많아집니다.",
+  task: "T026", branch: "yammy/mb7k2q9x/4", sha: "024f19ae1071082e58b1b92cf0b9e6a3ca25888a", rounds: "검토 3회 (지적 6건 해결 후 승인)",
+},
+{
+  no: 5, name: "걸음새", tags: ["강아지의 숫자"],
+  one: "산책 중 화면의 페이스 숫자를 강아지의 걸음새 한 단어로 바꾼다.",
+  change: "\"페이스(/km)\" 숫자 대신 느긋느긋 · 총총총 · 우다다",
+  where: "산책 중", tests: 168,
+  why: [
+    "페이스는 달리기 앱의 숫자입니다. 강아지가 머물고 구경할수록 숫자가 나빠 보입니다.",
+    "느린 산책을 채점하지 않고, 화면에서 유일하게 운동 기록 앱에서 가져온 숫자를 앱의 콘셉트에 맞는 말로 바꿉니다.",
+  ],
+  screens: [
+    ["산책 중 · 세 번째 항목", "<small>걸음새</small>총총총"],
+    ["산책 중 · 50 m 전", "<small>걸음새</small>–"],
+  ],
+  rules: [
+    "지금까지의 페이스로 한 단어를 정합니다: 1 km에 20분보다 느리면 느긋느긋 · 20분에서 12분 사이면 총총총 · 12분보다 빠르면 우다다. 정확히 20분과 12분은 총총총.",
+    "50 m를 걷기 전에는 걸음새를 보여주지 않습니다.",
+    "페이스 숫자는 어디에도 나오지 않습니다.",
+  ],
+  out: ["거리·시간·목표 규칙 변경", "결과·기록 화면 변경 (지금도 페이스가 없음)"],
+  spec: "WALK-3의 \"km당 페이스\"를 \"강아지의 걸음새\"로 변경",
+  limits: [
+    "12분과 20분 기준이 실제 강아지 산책을 잘 가르는지 확인하지 못했습니다.",
+    "가장 작은 변경이라 단독으로는 차별점이 약합니다.",
+  ],
+  decide: "이 후보를 고르면 산책 중 화면에서 페이스 숫자가 사라집니다. 숫자를 유지하려면 고르지 않으면 됩니다.",
+  task: "T027", branch: "yammy/mb7k2q9x/5", sha: "67e93ce557ea994cd1926a7f00dbfcb0deb67de7", rounds: "검토 3회 (지적 2건 수정 후 승인)",
+},
+{
+  no: 7, name: "지난주 편지", tags: ["강아지의 목소리"],
+  one: "새 주가 시작되면 강아지가 지난주를 돌아보는 짧은 편지를 홈에 남긴다.",
+  change: "홈에 강아지가 쓴 지난주 돌아보기 (횟수·거리·도장·가장 멀리 간 요일)",
+  where: "홈", tests: 182,
+  why: [
+    "월요일마다 주간 도장과 주간 거리가 빈 채로 다시 시작해, 끝난 한 주가 홈에서 사라집니다. 빈 주는 잃어버린 것처럼 읽힙니다.",
+    "그 자리를 받은 편지로 바꿉니다. 차트가 아닌 강아지 목소리의 주간 돌아보기입니다 (추정).",
+  ],
+  screens: [
+    ["홈 · 주간 도장 아래", "<small>콩이의 지난주 편지</small>지난주에 우리 4번 나가서 6.20 km를 걸었어요. 도장은 3개 받았고, 제일 멀리 간 날은 토요일이에요. 이번 주에도 같이 걸어요."],
+    ["홈 · 지난주에 산책이 없을 때", "<small>편지 카드가 나오지 않음</small>"],
+  ],
+  rules: [
+    "한 주는 월요일부터 일요일까지, 휴대폰 현지 날짜 기준입니다.",
+    "편지는 지난주의 사실을 말합니다: 산책 횟수, 총 거리, 도장 개수, 가장 멀리 간 요일.",
+    "맺음말은 먼저 해당하는 하나입니다: 7일 모두 도장 → \"매일매일 같이 나간, 꿈같은 한 주였어요.\" · 그 전 주보다 많이 걸음 → \"그 전 주보다 더 많이 걸었어요. 점점 더 신나요!\" · 그 밖 → \"이번 주에도 같이 걸어요.\"",
+    "지난주에 산책이 없으면 편지도 없습니다. 덜 걸은 주에는 비교하지 않고 초대 문구만 나옵니다.",
+    "카드는 한 주 내내 주간 도장 아래에 있고 닫을 수 없습니다.",
+  ],
+  out: ["편지나 읽음 상태 저장", "알림", "산책이 없던 주나 덜 걸은 것에 대한 문장"],
+  spec: "MOTIVE-13 신설 · DESIGN-4에 \"주간 편지는 강아지가 1인칭으로 쓴다\" 추가",
+  limits: [
+    "지난주에 도장이 없으면 \"도장은 0개여도 같이 걸어서 정말 좋았고\"라는 어색한 문장이 나옵니다.",
+    "지난주 합계가 10 m 미만이면 \"0.00 km\"로 나옵니다.",
+    "홈을 열어 둔 채 자정을 넘기면 최대 10초 뒤에 새 날짜를 따라갑니다.",
+  ],
+  decide: "고르신다면 도장이 0개인 주에는 도장 구절을 빼는 쪽으로 다듬기를 권합니다. 2·4번과 함께 넣으면 홈에 글이 많아집니다.",
+  task: "T029", branch: "yammy/mb7k2q9x/7", sha: "15e6a94ef174a67684de260c8ad1d3e15f4197ee", rounds: "검토 2회 (지적 2건 수정 후 승인)",
+},
+];
+
+const el = (tag, html, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
+const list = items => "<ul>" + items.map(i => `<li>${i}</li>`).join("") + "</ul>";
+
+const rows = document.getElementById("compare-rows");
+const toc = document.getElementById("toc");
+const plans = document.getElementById("plans");
+
+for (const p of PLANS) {
+  rows.appendChild(el("tr", `<td class="num">${p.no}</td><td><a href="#plan-${p.no}"><b>${p.name}</b></a></td><td>${p.change}</td><td>${p.where}</td><td class="num">${p.tests} 통과</td>`));
+  toc.appendChild(el("a", `${p.no} · ${p.name}`)).href = `#plan-${p.no}`;
+
+  const tags = p.tags.map(t => `<span class="tag${t.startsWith("추천 1") ? " pick" : ""}">${t}</span>`).join("");
+  const screens = p.screens.map(([w, s]) => `<div class="screen"><p class="where">${w}</p><p class="say">${s}</p></div>`).join("");
+  let lines = "";
+  if (p.lines) {
+    const head = p.linesHead || ["상황", "문구 1", "문구 2"];
+    lines = `<details ${p.lines.length <= 5 ? "open" : ""}><summary>전체 문구 ${p.lines.length * 2}개 보기</summary><div class="scroll"><table class="lines"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${p.lines.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+  }
+  const a = el("article", `
+    <div class="plan-head"><div class="no">${p.no}</div><div><h2>${p.name}</h2><p class="one">${p.one}</p></div></div>
+    <div>${tags}</div>
+    <h3>왜 필요한가</h3>${list(p.why)}
+    <h3>화면에 나오는 것</h3><div class="screens">${screens}</div>
+    <p class="caption">문구 예시입니다. 강아지 이름은 "콩이", 숫자는 예로 든 값입니다.</p>
+    <h3>규칙</h3>${list(p.rules)}${lines}
+    <h3>하지 않는 것</h3>${list(p.out)}
+    <h3>한계와 확인하지 못한 것</h3>${list(p.limits.concat(["실제 휴대폰 화면에서 확인하지 못했습니다."]))}
+    <h3>결정이 필요한 점</h3><p class="decide">${p.decide}</p>
+    <h3>기록</h3>
+    <dl class="meta">
+      <dt>기획 문서 변경</dt><dd>${p.spec}</dd>
+      <dt>태스크 · 검토</dt><dd>${p.task} · ${p.rounds}</dd>
+      <dt>검증</dt><dd>lint · 빌드 · 단위 테스트 ${p.tests}개 · 서버 구문 검사 통과</dd>
+      <dt>브랜치</dt><dd><code>${p.branch}</code> · <code>${p.sha.slice(0, 12)}</code></dd>
+    </dl>`, "plan");
+  a.id = `plan-${p.no}`;
+  plans.appendChild(a);
+}
+</script>
+</body>
+</html>
