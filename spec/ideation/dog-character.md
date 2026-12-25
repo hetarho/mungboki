@@ -2,7 +2,7 @@
 gusta-kind: ideation
 ---
 # IDEATION dog-character
-> st:open@261225 | stage:1 | Pick one cute dog character for the app's artwork, or drop the artwork.
+> st:ready@261225 | stage:3 | Pick one cute dog character for the app's artwork, or drop the artwork.
 
 ## vision
 The dog is the main character of the app (DESIGN-1). The owner saw the generated artwork of Yammy run muxtlg4p and rejected its look: it reads as AI-made illustration. They want a cute character instead and would rather have no artwork than that style. Audience and protected value: VISION-1..3@1.
@@ -13,7 +13,7 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - [o] A logo for the product name 멍보기 (mungboki) in the same one-line hand ← owner asked for it
 - [o] Breeds kept: maltese, toy poodle, pomeranian, jindo, dachshund, bichon frise, chihuahua, french bulldog (round 4 ids 01-04, 06, 07, 09, 10 on branches ab/dog-character-4/a to e) ← owner adopted all but two
 - [x] Welsh corgi and golden retriever drawings (round 4 ids 05, 08) ← owner dropped them
-- [o] Logos kept: L1 (dog head whose line writes 멍보기, small mungboki below) and L3 (stacked dog head over 멍보기, for the app icon), on branch ab/dog-character-4/f ← owner adopted both
+- [x] Logos L1 (dog head whose line writes 멍보기, small mungboki below) and L3 (stacked dog head over 멍보기, for the app icon), on branch ab/dog-character-4/f ← owner later chose P3 as the logo; the app icon is undecided
 - [x] Logos L2 (cursive Latin wordmark) and L4 (dog inside the letter) ← owner kept L1 and L3
 - [x] Logos M1-M4 (dog joined to block-print 멍보기 by an added underline, branch ab/dog-character-4/f) ← owner: joining dog and Korean letters made the quality drop
 - [x] Logos N1-N4, the join kept and the letters as thin pen handwriting in the dog's line weight: N1 (leash writes 멍보기) and N2 (walking dog, tail writes 멍보기) read correctly; N3 (stacked) and N4 (signature) read 엉보기 and are reference only. The Codex session rejected its own takes, so they exist only in the sketch page, not on a branch. Owner asked for Gemini first; it is not installed or signed in on this server
@@ -32,29 +32,28 @@ The dog is the main character of the app (DESIGN-1). The owner saw the generated
 - [x] Flat sticker, pixel art and geometric logo mascots (round 1 a, d, e) ← owner kept only the hand-drawn-looking styles
 - [x] Round minimal blobs and clean monoline (round 1 b, f; round 2 01-04, 07-10) ← owner liked only the pen doodles of rounds 1 and 2
 - [x] The other pen doodles of round 3 (01-08, 10) ← owner chose 09
-- [?] No artwork at all ← not needed if a set is kept; stays open until the owner accepts the breed set
+- [x] No artwork at all ← the owner kept the one-line set
 
 ## shape
 - flow: six character candidates shown in the real Home and setup screens → owner keeps one or none → artwork tasks redone in the kept style
 - v1: one-line style for every picture and the logo; several breeds / not: animation
 
 ## views
-- -
+- [o] Colour rule mock (login canvas and Home example in matcha, warm grey and brown steps) with the logo candidates below it → index.html
+- [x] Rounds 1-4 character sheets and the first logo page (round1.html to round4.html, logo.html) ← their kept pictures live on the ab/dog-character branches
 
 ## prototype
-- -
+- [o] Maltese pictures → ab/dog-character-4/a; logo P3 → ab/dog-character-4/f
+- [x] Other variants of rounds 1-4 ← not chosen; breeds 03, 04, 06, 07, 09, 10 stay on ab/dog-character-4/b to e for a later breed choice
 
 ## domains
-- [?] DESIGN: character style rule next to DESIGN-7, and what replaces the artwork if none is kept
-- [?] ARCH: ARCH-8 says generated high-quality raster; a flat mascot may suit vector output, to be decided with the kept candidate
+- [o] DESIGN: colour tokens, one-line artwork rule, primary-colour limit, brown hierarchy, name and logo →DESIGN
+- [x] ARCH: ARCH-8 stays as it is ← the chosen pictures are generated raster, which ARCH-8 already requires
+- [?] DOG: a breed field that picks the dog's picture among the eight kept breeds
+- [?] DESIGN: the square app icon
 
 ## open
-- Which brown tonal steps become tokens? The mock uses #3b2a20, #5c483b, #7a685b, #b9aca1, #e4ddd5; the owner has not reviewed the values.
-- What counts as a special case that may exceed three primary-colour places per screen?
-- Does P3 replace L1 as the horizontal logo, and what is the square app icon now: L3 as kept, or a stacked version redrawn in the P3 hand?
-- Which primary color is kept? It replaces DESIGN-2 `accent` and decides the accent stroke of every picture and of both logos.
-- Which kept breed stands where one picture is needed (default avatar, Home hero, History empty state, stamp)?
-- Does the owner's dog breed pick the picture, which would add a breed field to the dog profile (DOG)?
-- Is 멍보기 the product name shown in the app? The page title is currently 강아지 산책.
-- Is a login page wanted in the product? It was only the canvas for the color comparison; the app has no accounts (ARCH-5).
-- Do Yammy candidates 2 (app icon) and 3 (touch states) still land? The icon would be redrawn from logo L3.
+- Square app icon: keep the current one, reuse L3, or draw a stacked mark in the P3 hand? Out of v1 for now (DESIGN-8).
+- Does the owner's dog breed pick the picture, which would add a breed field to the dog profile (DOG)? v1 shows the Maltese only (DESIGN-7).
+- Do Yammy candidates 2 (app icon) and 3 (touch states) still land?
+- The five brown step values in DESIGN-2 are a draft the owner has not reviewed one by one.
