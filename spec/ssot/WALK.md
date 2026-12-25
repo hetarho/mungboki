@@ -4,7 +4,7 @@ gusta-parent: VISION
 gusta-first: [1, 2, 3]
 ---
 # WALK Walk session and records
-> r5 | Recording a walk by GPS, keeping its record, the dog's steps and the territory the walks add up to.
+> r6 | Recording a walk by GPS, keeping its record, the dog's steps and the territory the walks add up to.
 
 ## decisions
 - WALK-1 [o] A walk is one session: start → walking → (paused ↔ walking) → finished. Only one session runs at a time.
@@ -23,8 +23,9 @@ gusta-first: [1, 2, 3]
   - While the dog profile cannot be read, the walk is not saved yet and stays unfinished. The owner tries again, or chooses to save it without the dog's steps and with the default goal →= DOG-2.
   - A saved walk whose unfinished copy is still offered back →= WALK-7 can be finished again. It stays one record and keeps the goal and the step ratio of its first finish. It never loses route or gets shorter, unless the owner chooses so below.
   - Continuing such a walk goes on from everything already walked: the saved record and what only the copy holds. While it cannot be checked whether the walk was saved, it can be finished but not continued. ← the copy may lack the last seconds of the record
-  - When the record and the copy each hold route the other lacks, they are joined into one walk before it is offered: the record's route, then the copy's own part. The part they share counts once. Time that cannot be told apart is left out, never counted twice.
-  - They are joined only when the length of the shared part is certain: both begin with the same route, the copy's own part was walked after the record ended, and the record ran without a break (pause, hidden page, jump). Otherwise the owner is asked which of the two to keep. ← a guess would record distance nobody walked
+  - When the record and the copy each hold route the other lacks, they are joined into one walk before it is offered: the record's route, then the copy's own part. The part they share counts once.
+  - A joined walk takes the longer of the two walking times, so no time is counted twice. ← nothing tells how much of the record's last seconds the copy holds too, so a few seconds (normally up to 5 s) can be missing
+  - They are joined only when the length of the shared part is certain: both begin with the same route, the copy's own part was walked after the record ended, and the record ran without a break (pause, hidden page, jump). Otherwise, also when they share no beginning at all, the owner is asked which of the two to keep. ← a guess would record distance nobody walked
   - The question shows for each of the two its distance, its time and roughly how much route only it holds, and says that the other one's own part is lost. Neither is preselected, and both stay stored until the owner continues or finishes with the chosen one.
 - WALK-9 [o] A walk shorter than the minimum counted distance is saved to History but earns nothing. →= MOTIVE-2
 - WALK-10 [o] History opens with the territory card →=WALK-14 and lists finished walks, newest first: date, distance, duration. A walk opens to its route on the map.
@@ -61,3 +62,4 @@ gusta-first: [1, 2, 3]
 - r3 261225 WALK-8✎ finishing always saves and replaces → not saved while the profile cannot be read, and a second finish keeps the first goal and ratio
 - r4 261225 WALK-8✎ a saved walk offered back continues from its unfinished copy → from the saved record
 - r5 261225 WALK-8✎ a saved walk offered back continues from its saved record → from the record joined with what only the copy holds; the owner chooses when they cannot be joined
+- r6 261225 WALK-8✎ time of a joined walk: what cannot be told apart is left out → the longer of the two times; no shared beginning: covered by "both begin with the same route" → named as a case for asking

@@ -27,7 +27,7 @@ gusta-registered: true
 | VISION | 2 | 2 | - | 0 |
 | ARCH | 4 | 4 | - | 0 |
 | DESIGN | 4 | 4 | - | 0 |
-| WALK | 5 | 5 | - | 1 |
+| WALK | 6 | 6 | - | 1 |
 | DOG | 2 | 2 | - | 0 |
 | MOTIVE | 2 | 2 | - | 0 |
 | AUTH | 2 | 2 | - | 1 |
@@ -46,6 +46,7 @@ gusta-registered: true
 | T036 | Fix review findings of T035 | ARCH | - | doing@261225.lgn7mb2k |
 | T037 | Join a saved walk with its unfinished copy | WALK | T033 T035 T036 | todo |
 | T040 | ID and password fields on the login page | AUTH DESIGN | - | todo |
+| T041 | Record the owner's confirmation of how a saved walk and its copy are joined | WALK | T037 T038 T039 | todo |
 
 ## next
 - Decide WALK-11 (deleting a walk record) with the owner.
@@ -56,3 +57,4 @@ gusta-registered: true
 - gusta-implement-task T033
 - gusta-implement-task T037
 - gusta-implement-task T040
+- gusta-implement-task T041
