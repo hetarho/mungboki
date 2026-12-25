@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Artwork } from '../../ui/Artwork.tsx'
 import { Card } from '../../ui/Card.tsx'
 import styles from './Home.module.css'
 
@@ -16,8 +17,7 @@ export function DogCard({ name, photoDataUrl, children }: DogCardProps) {
         {photoDataUrl ? (
           <img className={styles.avatar} src={photoDataUrl} alt={`${name} 사진`} />
         ) : (
-          // Tinted block until the artwork exists (DESIGN-7).
-          <div className={styles.avatar} />
+          <Artwork name="defaultDog" alt="기본 강아지 그림" className={styles.avatar} />
         )}
         <h2 className={styles.name}>{name}</h2>
       </div>

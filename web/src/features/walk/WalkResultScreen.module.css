@@ -16,13 +16,6 @@
   gap: var(--space-md);
 }
 
-.stampMark {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-pill);
-  background: var(--color-leaf);
-}
-
 .hint {
   margin: 0;
   color: var(--color-sub);
