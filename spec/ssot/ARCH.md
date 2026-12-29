@@ -4,7 +4,7 @@ gusta-parent: none
 gusta-first: [1, 2, 3, 5, 7, 13, 9]
 ---
 # ARCH Architecture
-> r4 | Stack, structure, conventions and verification for the dog-walk web app.
+> r5 | Stack, structure, conventions and verification for the dog-walk web app.
 
 ## decisions
 - ARCH-1 [o] Product stage and support scope
@@ -17,7 +17,7 @@ gusta-first: [1, 2, 3, 5, 7, 13, 9]
   - validation-baseline: unresolved until the actual Chrome and Safari versions are checked
 - ARCH-2 [o] Stack ← the owner restarted from React web + Node.js server
   - web: React 19 + TypeScript + Vite, in `web/`
-  - server: Node.js (ESM) + Express 5, in `server/`. No v1 feature calls it; it stays for the later Supabase-backed API.
+  - server: Node.js (ESM) + Express 5, in `server/`. It serves the built web app →= ARCH-11. No v1 feature calls its API; that stays for the later Supabase-backed API.
   - routing: React Router
   - package manager: npm, one lockfile per package
 - ARCH-3 [o] Location and distance: browser Geolocation API (`watchPosition`) only.
@@ -36,7 +36,7 @@ gusta-first: [1, 2, 3, 5, 7, 13, 9]
   - `web/src/features/<name>/`: one folder per screen group (login, home, walk, history, dog)
   - `web/src/ui/`: shared presentational components and design tokens
   - `web/src/app/`: routing, composition point, app shell
-  - `server/src/`: HTTP API
+  - `server/src/`: HTTP API and delivery of the built `web/dist/`
   - `spec/`: planning source of truth
 - ARCH-7 [o] Module boundaries
   - Pure logic (distance math, walk-session state, goal and streak rules) takes plain data and returns plain data.
@@ -53,9 +53,10 @@ gusta-first: [1, 2, 3, 5, 7, 13, 9]
   - prepare: `npm --prefix web ci && npm --prefix server ci`
   - No automated E2E before production.
 - ARCH-10 [o] Test policy: Vitest unit tests for pure logic that lint and type checks cannot prove (distance math, walk-session transitions, stamp and streak rules, stored-data versioning). No tests that only mirror markup or source strings.
-- ARCH-11 [o] Deployment: no hosting for the MVP. Testers open a GUSTA hyper preview of the branch under test.
-  - The preview is served over HTTPS, which the Geolocation API requires.
-  - Hosting is chosen before the first user outside the team.
+- ARCH-11 [o] Deployment: the GUSTA server hosts the product live from the release branch. ← the owner asked to run it live
+  - One process, the server of ARCH-2, serves `web/dist/` and answers every app address with the app's page. It listens on 127.0.0.1 at `$PORT`, behind the host's HTTPS proxy.
+  - Live is served over HTTPS, which the Geolocation API requires.
+  - Each publishing is approved by the owner. Branches under test are still opened as GUSTA previews.
 - ARCH-12 [o] CI/CD: none for the prototype.
 - ARCH-13 [o] Code conventions
   - TypeScript strict; no `any`, no non-null assertion on external data. Data read from storage or the browser is validated before use.
@@ -73,3 +74,4 @@ gusta-first: [1, 2, 3, 5, 7, 13, 9]
 - r2 261224 ARCH-1 supports both Chrome on Android and Safari on iOS; ARCH-2 drops the no-paid-service rule (the free requirement covers the map only, ARCH-4); ARCH-11 decided: preview-only testing for the MVP
 - r3 261224 ARCH-5 decided: device storage behind repository interfaces, Supabase later; ARCH-2 adds routing and marks the server unused in v1; ARCH-6 ARCH-7 folder layout and dependency direction; ARCH-9 adds unit tests; ARCH-10 Vitest; ARCH-13+ code conventions
 - r4 261225 ARCH-3✎ no step counting → owner's steps from one replaceable step source, derived from distance in v1; ARCH-5✎ no sign-in → no accounts, signed-in state on the device; ARCH-6✎ + login feature folder; ARCH-13✎ abstraction exception + step source; constraint on the step counter follows ARCH-3
+- r5 261229 ARCH-11✎ preview only, no hosting → hosted live by the GUSTA server; ARCH-2✎ ARCH-6✎ the server serves the built web app
